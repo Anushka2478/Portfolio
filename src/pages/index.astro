@@ -352,6 +352,8 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
   .contact__email a { color: var(--as-text-primary); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .thanks { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .thanks__avatar { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; background: var(--as-folder-yellow); border: 1.5px solid var(--as-border-ink); }
+  .thanks__avatar :global(.character) { transform: scale(1.75); transform-origin: 50% 6%; }
+  .about__portrait :global(.character) { margin: 8px auto 0; }
   .thanks__text { font-size: clamp(28px, 3.4vw, 44px); }
   @media (max-width: 767px) { .thanks__avatar { width: 88px; height: 88px; } }
 </style>

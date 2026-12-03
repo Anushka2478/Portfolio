@@ -41,34 +41,20 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
   targets.forEach((t) => io.observe(t));
 }
 
-/* ---------- character: eyes follow the pointer, blink, react to keys ---------- */
+/* ---------- character: turns very slightly toward the pointer (max 5°) ---------- */
 const character = $('.character--live');
-if (character) {
-  const pupils = $$<SVGGElement>('.expr--follow .pupils', character);
-  const svg = $('svg', character)!;
+if (character && !reduce && matchMedia('(hover: hover)').matches) {
   let raf = 0;
-  if (!reduce) {
-    addEventListener('pointermove', (ev) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = svg.getBoundingClientRect();
-        const eyeX = r.left + r.width * 0.5, eyeY = r.top + r.height * 0.36;
-        const dx = Math.max(-6, Math.min(6, (ev.clientX - eyeX) / 40));
-        const dy = Math.max(-4, Math.min(4, (ev.clientY - eyeY) / 40));
-        pupils.forEach((p) => p.setAttribute('transform', `translate(${dx} ${dy})`));
-      });
-    }, { passive: true });
-    const blink = () => { character.classList.add('is-blinking'); setTimeout(() => character.classList.remove('is-blinking'), 140); setTimeout(blink, 3500 + Math.random() * 1500); };
-    setTimeout(blink, 3000);
-  }
-  const setEyes = (e: string) => (character.dataset.eyes = e);
-  $$<HTMLElement>('[data-eyes-on]').forEach((el) => {
-    const e = el.dataset.eyesOn!;
-    el.addEventListener('pointerenter', () => setEyes(e));
-    el.addEventListener('focus', () => setEyes(e));
-    el.addEventListener('pointerleave', () => setEyes('follow'));
-    el.addEventListener('blur', () => setEyes('follow'));
-  });
+  addEventListener('pointermove', (ev) => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = character.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / innerWidth * 2));
+      const dy = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height * 0.3)) / innerHeight * 2));
+      character.style.setProperty('--tilt-x', `${(dx * 5).toFixed(2)}deg`);
+      character.style.setProperty('--tilt-y', `${(-dy * 3).toFixed(2)}deg`);
+    });
+  }, { passive: true });
 }
 
 /* ---------- keyboard shortcuts F1 / F2 / F3 (home only) ---------- */
