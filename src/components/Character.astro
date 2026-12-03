@@ -38,7 +38,7 @@ const eager = interactive;
     user-select: none;
   }
   .character--live { perspective: 900px; }
-  .character--live .character__float { animation: float 6s ease-in-out infinite; }
+  .character--live .character__float { animation: float 6s ease-in-out infinite; will-change: transform; }
   .character--live .character__img { transform: rotateY(var(--tilt-x, 0deg)) rotateX(var(--tilt-y, 0deg)); transition: transform 400ms cubic-bezier(.2,.7,.2,1); will-change: transform; }
   @keyframes float { 50% { transform: translateY(-8px); } }
   @media (prefers-reduced-motion: reduce) {

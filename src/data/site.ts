@@ -11,11 +11,24 @@ export const PROFILE = {
   positioning: 'Designing intuitive digital experiences and scalable enterprise products through UX architecture, interaction design and design systems.',
 };
 
+export const SITE_NAME = 'Anushka Srivastava — UI/UX Designer Portfolio';
+/** Titles people search for. The headline stays UI/UX Designer; the rest are honest synonyms of the same work. */
+export const RELATED_TITLES = ['Product Designer', 'User Experience Designer', 'User Interface Designer'];
+/** From the resume's Core Skills (plus Design Thinking, which Anushka listed herself). */
+export const SKILLS = ['Figma', 'UX research', 'Wireframing', 'Prototyping', 'Design systems', 'Design tokens', 'Figma Variables', 'Dashboard design', 'Responsive design', 'Information architecture', 'Interaction design', 'Accessibility (WCAG)', 'Design thinking', 'AI-assisted design', 'Developer handoff'];
+/**
+ * Google Search Console: paste the content value of the "HTML tag" verification method here
+ * (only the token, e.g. 'AbC123…'), rebuild and push. Leave empty until you have it.
+ */
+export const GOOGLE_SITE_VERIFICATION = '';
+
 export const EMAIL = 'anushkasrivastava.2478@gmail.com';
 export const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent('Hello from your portfolio')}`;
 export const LINKEDIN = 'https://www.linkedin.com/in/anushka-srivastava-010a69297/';
 export const RESUME = 'Anushka-Srivastava-Resume.pdf';
 export const RESUME_NAME = 'Anushka-Srivastava-UI-UX-Designer-Resume.pdf';
+/** Public profiles that are definitely Anushka's (used for schema.org sameAs). Add Dribbble/Behance here when you have them. */
+export const PROFILES = [LINKEDIN];
 
 /** Global navigation. Hrefs are relative to the site base. */
 export const NAV = [

@@ -10,13 +10,18 @@ import WorkNav from '../../components/WorkNav.astro';
 import Viewer from '../../components/Viewer.astro';
 import { stories, type Story } from '../../data/stories';
 import { PROFILE } from '../../data/site';
-import { url, hasAsset } from '../../lib/asset';
+import { url, hasAsset, webpSize, srcsetFor } from '../../lib/asset';
 
 export function getStaticPaths() { return stories.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props as { s: Story };
 const n2 = (n: number) => String(n).padStart(2, '0');
 const A = (k: string) => `assets/${s.slug}/${k}.webp`;
-const img = (k: string, alt: string, cls = '') => hasAsset(A(k)) ? `<img class="${cls}" src="${url(A(k))}" alt="${alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />` : `<div class="img-missing ${cls}">${k}</div>`;
+const img = (k: string, alt: string, cls = '') => {
+  if (!hasAsset(A(k))) return `<div class="img-missing ${cls}">${k}</div>`;
+  const [w, h] = webpSize(A(k)) ?? [0, 0];
+  const set = srcsetFor(A(k));
+  return `<img class="${cls}" src="${url(A(k))}"${set ? ` srcset="${set}" sizes="(max-width: 480px) 92vw, 560px"` : ''} alt="${alt.replace(/"/g, '&quot;')}"${w ? ` width="${w}" height="${h}"` : ''} loading="lazy" decoding="async" />`;
+};
 const CH: [string, string][] = [['overview', 'Overview'], ['research', 'Research & evidence'], ['journey', 'Journey & IA'], ['process', 'Process'], ['final-ui', 'Final UI'], ['outcomes', 'Decisions & outcomes']];
 const jtbd = (t: string) => { const m = t.match(/^(When .*?), (I want .*?), (so .*)$/); return m ? [m[1] + ',', m[2] + ',', m[3]] : ['', t, '']; };
 const phone = s.platform === 'phone';
@@ -33,9 +38,14 @@ const evidence: [string, 'done' | 'none' | 'hypothesis' | 'planned', string][] =
   ['Future validation', 'planned', s.ch5.next.join(' ')],
 ];
 const LABEL = { done: 'Done', none: 'Not done', hypothesis: 'Hypothesis', planned: 'Planned' };
-const jsonld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${s.name} — concept case study`, description: s.hook, author: { '@type': 'Person', name: PROFILE.name } };
+const SEO_TYPE: Record<string, string> = { kosh: 'Fintech App UX/UI Case Study', relay: 'AI Workflow Platform UX Case Study', pulsewise: 'Healthcare App UX Case Study', hyra: 'HR Dashboard UI/UX Case Study', promptjuice: 'Learning Website UX Case Study' };
+const seoTitle = `${s.name} — ${SEO_TYPE[s.slug] ?? 'UX Case Study'} | ${PROFILE.name}`;
+const seoDesc = (() => { const d = `${s.hook} A concept UX case study by ${PROFILE.name}, UI/UX Designer: research plan, IA, design system and prototype.`; return d.length > 160 ? `${s.hook} Concept case study by ${PROFILE.name}, UI/UX Designer.`.slice(0, 160) : d; })();
+const heroKey = s.heroShots[0].replace(/^[@%]/, '');
+const site = Astro.site!; const abs = (p: string) => new URL(url(p), site).toString();
+const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case-study`, name: `${s.name} — ${SEO_TYPE[s.slug] ?? 'UX case study'}`, headline: s.hook, description: s.desc, url: abs(`work/${s.slug}/`), image: abs(`assets/${s.slug}/${heroKey}.webp`), genre: 'UX case study (concept project)', inLanguage: 'en', author: { '@id': `${abs('')}#person` }, creator: { '@id': `${abs('')}#person` }, copyrightHolder: { '@id': `${abs('')}#person` }, isPartOf: { '@id': `${abs('')}#website` }, keywords: ['UX case study', 'UI/UX design', s.type, 'Figma', 'design system', 'prototype'].join(', ') };
 ---
-<Base title={`${s.name} — concept case study · ${PROFILE.name}, ${PROFILE.title}`} description={`${s.type} concept by ${PROFILE.name}. ${s.hook}`.slice(0, 158)} status={`Concept ${n2(s.order)} of ${n2(total)}`} jsonld={jsonld} current="work">
+<Base title={seoTitle} description={seoDesc} status={`Concept ${n2(s.order)} of ${n2(total)}`} jsonld={jsonld} current="work" ogType="article" ogImage={`og/${s.slug}.png`} ogImageAlt={`${s.name} concept case study by ${PROFILE.name}`} crumbs={[{ name: 'Work', path: '#work' }, { name: s.name, path: `work/${s.slug}/` }]}>
   <StoryHeader slot="header" path={`~/anushka/work/concepts/${s.slug}`} chapters={CH} figmaUrl={s.figmaUrl} color={s.color} />
 
   <article class="story container" style={`--app:${s.color}`}>
@@ -132,7 +142,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
       <div class="grid grid--2 reveal">{s.ch2.interactions.map(([h, d]) => <div class="card"><strong>{h}</strong><p class="muted">{d}</p></div>)}</div>
       {s.ch2.flowMap && hasAsset(A('flow')) && (
         <Fragment><h3 class="h2">The full user flow map</h3>
-        <Window path={`~/${s.slug}/user-flow-map`} bodyClass="flush"><a href={url(A('flow'))} class="zoom" data-viewer={`~/${s.slug}/user-flow-map`} aria-label="View the full user flow map"><Fragment set:html={img('flow', `${s.name} user flow map`, 'flowmap')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full flow map</span></a></Window>
+        <Window path={`~/${s.slug}/user-flow-map`} bodyClass="flush"><a href={url(A('flow'))} class="zoom" data-viewer={`~/${s.slug}/user-flow-map`}><Fragment set:html={img('flow', `${s.name} user flow map`, 'flowmap')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full flow map</span><span class="sr-only">View the full user flow map</span></a></Window>
         <p class="note">Every path from launch to task complete, with the tap that moves you to each screen. Open the map to see all of it.</p></Fragment>
       )}
     </section>
@@ -159,7 +169,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name
       ))}</div>
       {s.ch3.foundations && hasAsset(A('foundations')) && (
         <Fragment><h3 class="h2">The design system underneath</h3>
-        <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(A('foundations'))} class="zoom" data-viewer={`~/${s.slug}/design-system/foundations`} aria-label="View the full design system"><Fragment set:html={img('foundations', `${s.name} design-system foundations`, 'foundations')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full design system</span></a></Window></Fragment>
+        <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(A('foundations'))} class="zoom" data-viewer={`~/${s.slug}/design-system/foundations`}><Fragment set:html={img('foundations', `${s.name} design-system foundations`, 'foundations')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full design system</span><span class="sr-only">View the full design system</span></a></Window></Fragment>
       )}
       <p class="lead">{s.ch3.dsNote}</p>
     </section>

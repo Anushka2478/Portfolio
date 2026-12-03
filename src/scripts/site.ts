@@ -95,3 +95,15 @@ if (counters.length && !reduce && 'IntersectionObserver' in window) {
   }), { threshold: 0.6 });
   counters.forEach((c) => io.observe(c));
 }
+
+/* ---------- discourage casual image copying ----------
+ * Blocks the right-click menu and dragging on images only. Right-click on a page link that wraps an image
+ * (e.g. a case-study card) still works, so "open in new tab" is kept. Text, scrolling and keyboard are untouched. */
+document.addEventListener('contextmenu', (e) => {
+  const t = e.target;
+  if (!(t instanceof HTMLImageElement)) return;
+  const link = t.closest('a');
+  if (link && !/\.(webp|png|jpe?g|avif)(\?|#|$)/i.test(link.getAttribute('href') || '')) return;
+  e.preventDefault();
+});
+document.addEventListener('dragstart', (e) => { if (e.target instanceof HTMLImageElement) e.preventDefault(); });

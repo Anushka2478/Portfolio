@@ -5,17 +5,30 @@ import Character from '../components/Character.astro';
 import Window from '../components/Window.astro';
 import Folder from '../components/Folder.astro';
 import { stories } from '../data/stories';
-import { PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, EXPERIENCE, EDUCATION } from '../data/site';
-import { url, hasAsset } from '../lib/asset';
+import { PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, EXPERIENCE, EDUCATION, RELATED_TITLES, SKILLS, PROFILES } from '../data/site';
+import { url, hasAsset, srcsetFor, webpSize } from '../lib/asset';
 
 const specialisms = ['Product design', 'Enterprise UX & SaaS', 'UX architecture', 'Design systems', 'Dashboard design', 'AI-assisted design workflows', 'Developer collaboration'];
 const skills = ['UX architecture', 'Information architecture', 'Interaction design', 'Design systems', 'Design tokens', 'Figma Variables', 'Dashboard design', 'Enterprise UX', 'Accessibility (WCAG)', 'Prototyping', 'Developer handoff', 'AI-assisted design', 'UX writing'];
 const shot = (app: string, k: string) => `assets/${app}/${k}.webp`;
 const n2 = (n: number) => String(n).padStart(2, '0');
-const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: PROFILE.name, jobTitle: PROFILE.title, worksFor: { '@type': 'Organization', name: PROFILE.company }, address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressCountry: 'IN' }, email: `mailto:${EMAIL}`, sameAs: [LINKEDIN] };
+const site = Astro.site!;
+const abs = (p: string) => new URL(url(p), site).toString();
+const jsonld = [
+  { '@type': 'ProfilePage', '@id': `${abs('')}#profile`, url: abs(''), name: `${PROFILE.name} — ${PROFILE.title} portfolio`, isPartOf: { '@id': `${abs('')}#website` }, mainEntity: { '@id': `${abs('')}#person` }, inLanguage: 'en', dateModified: new Date().toISOString().slice(0, 10), primaryImageOfPage: abs('assets/character/anushka-3d-800.webp') },
+  {
+    '@type': 'Person', '@id': `${abs('')}#person`, name: PROFILE.name, url: abs(''), image: abs('assets/character/anushka-3d-800.webp'),
+    jobTitle: PROFILE.title, description: PROFILE.positioning,
+    hasOccupation: { '@type': 'Occupation', name: PROFILE.title, alternateName: RELATED_TITLES, occupationLocation: { '@type': 'City', name: 'Lucknow' }, skills: SKILLS.join(', ') },
+    worksFor: { '@type': 'Organization', name: PROFILE.company },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Lucknow' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
+    knowsAbout: SKILLS, email: `mailto:${EMAIL}`, sameAs: PROFILES,
+  },
+];
 const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONNECT · colour tokens and status trios'], ['kosh', 'foundations', 'Kosh · tokens and components'], ['relay', 'foundations', 'Relay · materials, motion and components']];
 ---
-<Base title={`${PROFILE.name} — ${PROFILE.title} · Enterprise UX, dashboards & design systems`} description={`${PROFILE.name} is a ${PROFILE.title} (${PROFILE.experience}) and ${PROFILE.designation} at ${PROFILE.company}, designing enterprise HRMS products, dashboards and design systems.`} jsonld={jsonld} current="home">
+<Base title={`${PROFILE.name} — UI/UX & Product Designer Portfolio`} description={`${PROFILE.name}, UI/UX Designer in Lucknow, India (${PROFILE.experience}): SaaS dashboards, enterprise HRMS products and design systems in Figma, with AI-assisted design.`} jsonld={jsonld} current="home" ogType="profile" ogImageAlt={`${PROFILE.name}, UI/UX Designer — portfolio home`}>
 
   <!-- HERO -->
   <section class="hero container" aria-labelledby="hero-title">
@@ -63,7 +76,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
           <span class="key key--blue key--sm" aria-hidden="true"><span class="key__cap"><span class="key__label">View case study →</span></span></span>
         </span>
         <span class="flagship__peek" aria-hidden="true">
-          <img class="flagship__desk" src={url(shot('habot', 'h-dashboard'))} alt="" loading="lazy" decoding="async" width="1600" height="1160" />
+          <img class="flagship__desk" src={url(shot('habot', 'h-dashboard'))} srcset={srcsetFor(shot('habot', 'h-dashboard'))} sizes="(max-width: 899px) 90vw, 600px" alt="" loading="lazy" decoding="async" width="1600" height="1160" />
           <img class="flagship__phone" src={url(shot('habot', 'u-teamdash'))} alt="" loading="lazy" decoding="async" width="720" height="2808" />
         </span>
       </a>
@@ -90,7 +103,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
                 <span class="key key--blue key--sm" aria-hidden="true"><span class="key__cap"><span class="key__label">View case study →</span></span></span>
               </span>
               <span class:list={['story-card__peek', s.platform === 'phone' && 'is-phone']}>
-                {hasAsset(shot(s.slug, s.heroShots[0])) ? <img src={url(shot(s.slug, s.heroShots[0]))} alt="" loading="lazy" /> : <span class="img-missing" />}
+                {hasAsset(shot(s.slug, s.heroShots[0])) ? <img src={url(shot(s.slug, s.heroShots[0]))} srcset={srcsetFor(shot(s.slug, s.heroShots[0]))} sizes="220px" alt="" loading="lazy" decoding="async" width={webpSize(shot(s.slug, s.heroShots[0]))?.[0]} height={webpSize(shot(s.slug, s.heroShots[0]))?.[1]} /> : <span class="img-missing" />}
               </span>
             </a>
           </li>
@@ -105,7 +118,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
         <div class="window__bar"><span class="window__dots"><button class="popup__close" data-close aria-label="Close preview"></button><span></span><span></span></span><span class="window__path">{s.popup.path.replace('creativity', 'work/concepts')}</span></div>
         <div class="popup__body">
           <div class="popup__collage" aria-hidden="true">
-            {s.popup.collage.map((k, j) => <span class={`tile tile--${j + 1}`}>{hasAsset(shot(s.slug, k)) ? <img src={url(shot(s.slug, k))} alt="" loading="lazy" /> : null}</span>)}
+            {s.popup.collage.map((k, j) => <span class={`tile tile--${j + 1}`}>{hasAsset(shot(s.slug, k)) ? <img src={url(shot(s.slug, k))} srcset={srcsetFor(shot(s.slug, k))} sizes="260px" alt="" loading="lazy" decoding="async" /> : null}</span>)}
             <span class="tape"></span>
           </div>
           <div class="popup__info">
@@ -153,7 +166,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
     </div>
     <ul class="ds-thumbs reveal">
       {dsThumbs.map(([app, k, label]) => (
-        <li><a class="ds-thumb" href={url('design-systems/')}><span class="ds-thumb__img">{hasAsset(shot(app, k)) && <img src={url(shot(app, k))} alt="" loading="lazy" decoding="async" />}</span><span class="ds-thumb__label">{label}</span></a></li>
+        <li><a class="ds-thumb" href={url('design-systems/')}><span class="ds-thumb__img">{hasAsset(shot(app, k)) && <img src={url(shot(app, k))} srcset={srcsetFor(shot(app, k))} sizes="(max-width: 899px) 90vw, 400px" alt="" loading="lazy" decoding="async" width={webpSize(shot(app, k))?.[0]} height={webpSize(shot(app, k))?.[1]} />}</span><span class="ds-thumb__label">{label}</span></a></li>
       ))}
     </ul>
     <p class="center"><Key label="Open the design-systems showcase →" fn="DS" tone="yellow" href={url('design-systems/')} /></p>
@@ -170,7 +183,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
         <div class="about">
           <div class="about__portrait"><Character size={220} expression="happy" label="Illustration of Anushka laughing" /></div>
           <div class="about__copy">
-            <p class="about__intro">I’m a {PROFILE.title} with {PROFILE.experience} of experience, currently {PROFILE.designation} at {PROFILE.company}.</p>
+            <p class="about__intro">I’m a {PROFILE.title} — product, user experience and user interface design — with {PROFILE.experience} of experience, currently {PROFILE.designation} at {PROFILE.company}.</p>
             <p class="lead">I work where design meets engineering: I structure complex HR and operations workflows into clear interfaces, build the Figma design system behind them, and work with developers until the components ship. A commerce, accounts and mathematics background makes me comfortable with data-heavy screens.</p>
           </div>
         </div>
@@ -182,6 +195,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
           <div class="card card--soft"><span class="pixel c-folder">● Process improvement</span><p class="muted small">Replaced manual workflow steps with automated ones; brought AI-assisted tools into the team’s design process.</p></div>
           <div class="card card--soft"><span class="pixel c-folder">● Team leadership</span><p class="muted small">Plan and review the design team’s work, manage timelines and explain design decisions to stakeholders.</p></div>
         </div>
+        <div class="toolbox"><span class="mono faint">Skills:</span>{SKILLS.map((t) => <span class="chip">{t}</span>)}</div>
         <div class="toolbox"><span class="mono faint">On my desktop:</span>{['Figma', 'Figma AI', 'Framer', 'WordPress', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'].map((t) => <span class="chip chip--tool">{t}</span>)}</div>
       </Window>
     </div>
@@ -234,7 +248,7 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
   }
 
   .marquee { background: var(--as-system-blue); border-block: 1.5px solid var(--as-border-ink); overflow: hidden; padding: 22px 0; }
-  .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+  .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; }
   .marquee:hover .marquee__track { animation-play-state: paused; }
   .marquee__group { display: flex; gap: 28px; padding-right: 28px; }
   .marquee__item { display: inline-flex; align-items: center; gap: 28px; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 28px); color: #fff; white-space: nowrap; }

@@ -1,0 +1,13 @@
+{
+  "name": "Anushka Srivastava — UI/UX Designer Portfolio",
+  "short_name": "Anushka.OS",
+  "start_url": "/Portfolio/",
+  "scope": "/Portfolio/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/Portfolio/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/Portfolio/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

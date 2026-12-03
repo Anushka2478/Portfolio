@@ -42,7 +42,7 @@
   --as-app-hyra: #8f87f8;
 
   /* type */
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-ui: 'Geist', system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
   --font-pixel: 'Silkscreen', var(--font-mono);
