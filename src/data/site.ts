@@ -54,7 +54,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    role: 'Subtrack Owner & Team Manager', org: '', when: '2024 – 2025',
+    role: 'Subtrack Owner & Team Manager', org: 'HABOT CONNECT', when: '2024 – 2025',
     points: ['Owned a product sub-track end to end and managed its team: priorities, planning and tracking against deadlines.', 'Coordinated design and development to deliver features on time and improve team processes.'],
   },
   {
