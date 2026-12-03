@@ -1,0 +1,70 @@
+// Facts used across the site. Source of truth: Anushka's resume (public/Anushka-Srivastava-Resume.pdf).
+// Keep these in sync with the resume — recruiters compare the two.
+
+export const PROFILE = {
+  name: 'Anushka Srivastava',
+  title: 'UI/UX Designer',
+  designation: 'Deputy Team Lead – UX Engineering',
+  company: 'HABOT CONNECT',
+  experience: '3+ years',
+  location: 'Lucknow, India',
+  positioning: 'Designing intuitive digital experiences and scalable enterprise products through UX architecture, interaction design and design systems.',
+};
+
+export const EMAIL = 'anushkasrivastava.2478@gmail.com';
+export const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent('Hello from your portfolio')}`;
+export const LINKEDIN = 'https://www.linkedin.com/in/anushka-srivastava-010a69297/';
+export const RESUME = 'Anushka-Srivastava-Resume.pdf';
+export const RESUME_NAME = 'Anushka-Srivastava-UI-UX-Designer-Resume.pdf';
+
+/** Global navigation. Hrefs are relative to the site base. */
+export const NAV = [
+  { id: 'home', label: 'Home', href: '' },
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'design-systems', label: 'Design systems', href: 'design-systems/' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
+];
+
+/** Reading order for case studies: professional work first, then concepts by relevance. */
+export const WORK_ORDER = [
+  { slug: 'habot-connect', name: 'HABOT CONNECT', kind: 'Professional' as const, type: 'Enterprise HRMS & team workspace' },
+  { slug: 'kosh', name: 'Kosh', kind: 'Concept' as const, type: 'Mobile app · Fintech' },
+  { slug: 'relay', name: 'Relay', kind: 'Concept' as const, type: 'Web app · AI workflows' },
+  { slug: 'pulsewise', name: 'Pulsewise', kind: 'Concept' as const, type: 'Health · App + console' },
+  { slug: 'hyra', name: 'Hyra', kind: 'Concept' as const, type: 'Web app · HR dashboard' },
+  { slug: 'promptjuice', name: 'Promptjuice', kind: 'Concept' as const, type: 'Website · Learning' },
+];
+export const neighbours = (slug: string) => {
+  const i = WORK_ORDER.findIndex((w) => w.slug === slug);
+  const n = WORK_ORDER.length;
+  return { prev: WORK_ORDER[(i - 1 + n) % n], next: WORK_ORDER[(i + 1) % n] };
+};
+
+export const EXPERIENCE = [
+  {
+    role: 'Deputy Team Lead – UX Engineering', org: 'HABOT CONNECT', when: '2025 – present', current: true,
+    points: [
+      'Lead UI/UX design for the HRMS Portal and internal workflow tools, from requirements and user research to wireframes, high-fidelity UI and developer handoff.',
+      'Redesigned internal workflows to replace manual steps with automated ones, for HR and operations users.',
+      'Introduced AI-assisted tools (Figma AI, Gemini, ChatGPT) into the team’s design process and documented the workflow; designs were delivered 30% faster.',
+      'Design and maintain Figma design systems, and work with developers to ship them as reusable, consistent UI components.',
+      'Plan and review the team’s design work, manage timelines and communicate design decisions to stakeholders.',
+    ],
+  },
+  {
+    role: 'Subtrack Owner & Team Manager', org: '', when: '2024 – 2025',
+    points: ['Owned a product sub-track end to end and managed its team: priorities, planning and tracking against deadlines.', 'Coordinated design and development to deliver features on time and improve team processes.'],
+  },
+  {
+    role: 'Freelance UI/UX Designer', org: 'Self-employed', when: '2022 – 2024',
+    points: ['Designed websites, mobile apps and dashboards for clients, from discovery and wireframes to final UI.', 'Built and launched client websites in Framer and WordPress; managed scope, communication and timelines.'],
+  },
+  { role: 'UI/UX Design Intern', org: 'Two internships', when: '', points: ['Supported user research, wireframing and UI design alongside senior designers.'] },
+];
+
+export const EDUCATION = [
+  ['Bachelor of Commerce (B.Com), Accounts & Mathematics', 'University of Lucknow'],
+  ['Class XII', 'City Montessori School, Lucknow'],
+];

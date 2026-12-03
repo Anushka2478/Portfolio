@@ -1,0 +1,26 @@
+---
+// Previous / next case study, plus a way back to the full list. Same on every case study.
+import Key from './Key.astro';
+import { url } from '../lib/asset';
+import { neighbours, WORK_ORDER } from '../data/site';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const { prev, next } = neighbours(slug);
+const pos = WORK_ORDER.findIndex((w) => w.slug === slug) + 1;
+---
+<nav class="work-nav" aria-label="More case studies">
+  <a class="work-nav__card" href={url(`work/${prev.slug}/`)} rel="prev">
+    <span class="pixel faint">← Previous · {prev.kind}</span>
+    <span class="work-nav__name">{prev.name}</span>
+    <span class="muted small">{prev.type}</span>
+  </a>
+  <div class="work-nav__middle">
+    <span class="mono faint small">Case study {pos} of {WORK_ORDER.length}</span>
+    <Key label="All work" fn="ESC" href={url('#work')} size="sm" />
+  </div>
+  <a class="work-nav__card work-nav__card--next" href={url(`work/${next.slug}/`)} rel="next">
+    <span class="pixel c-blue">Next · {next.kind} →</span>
+    <span class="work-nav__name">{next.name}</span>
+    <span class="muted small">{next.type}</span>
+  </a>
+</nav>

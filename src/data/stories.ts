@@ -16,19 +16,22 @@ export type Story = {
     modesTitle: string; modes: [string, string][]; protoNote: string };
   ch5: { intro: string; decisions: [string, string, string, string][]; validation: [string, string, string][];
     targets: [string, string][]; targetNote?: string; next: string[] };
+  // Added for evidence and ownership. Every field is factual about the concept's process — nothing here claims research or results that did not happen.
+  secondary: string; handoff: string; deliverables: string[];
+  outcome: { intervention: string; result: string };
 };
 
-const ROLE = 'My role · User Interface / User Experience Designer — IA, UI, design system, prototype';
+const ROLE = 'My role · UI/UX Designer (solo concept) — research plan, IA, UI, design system, prototype';
 const TOOLS = 'Tools · Figma (variables, components, prototyping)';
 
-export const stories: Story[] = [
+const raw: Omit<Story, 'secondary' | 'handoff' | 'deliverables' | 'outcome'>[] = [
   {
     slug: 'kosh', order: 1, name: 'Kosh', type: 'Mobile app · Fintech', color: 'var(--as-app-kosh)', platform: 'phone', domain: 'kosh.app',
     figmaUrl: 'https://www.figma.com/design/wLbcL3YUWFObmOZrWHMt9N/KOSH-APPLICATION?node-id=23-4&p=f&t=QxqFioYSRsE42ffF-0',
     prototypeUrl: 'https://www.figma.com/proto/wLbcL3YUWFObmOZrWHMt9N/KOSH-APPLICATION?node-id=23-4&p=f&t=QxqFioYSRsE42ffF-0&scaling=min-zoom&content-scaling=fixed&page-id=23%3A4&starting-point-node-id=40%3A4648&show-proto-sidebar=1',
     hook: 'Money apps fail on trust before they fail on features.',
     desc: 'A mobile money copilot for India. Kosh links every bank account through the RBI Account Aggregator framework, explains spending automatically, and turns insights into budgets, goals, SIPs and UPI payments.',
-    meta: [ROLE, 'Product design · concept', 'iOS & Android', '28 core screens + states + dark', 'Sep 2026', TOOLS], heroShots: ['home', 'consent'],
+    meta: [ROLE, 'Self-initiated concept', 'iOS & Android', '28 core screens + states + dark', TOOLS], heroShots: ['home', 'consent'],
     popup: { tags: ['iOS & Android', 'Light + Dark', 'Consent-first'], collage: ['home', 'consent', 'receipt'], path: '~/creativity/kosh' },
     ch1: {
       intro: 'What Kosh is, who it serves, and the problem it exists to solve.',
@@ -85,7 +88,7 @@ export const stories: Story[] = [
     prototypeUrl: 'https://www.figma.com/proto/PMiYIIPhgUUbw8TkZPB0XE/Pulsewise?node-id=19-10393&p=f&t=QxqFioYSRsE42ffF-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=19%3A10393&show-proto-sidebar=1',
     hook: 'A number always has a verdict — for patients, and for the clinicians watching over them.',
     desc: 'Remote patient monitoring for chronic conditions. Patients take readings at home with connected devices; clinicians see a risk-ranked queue that tells them who needs attention first, today.',
-    meta: [ROLE, 'Product design · concept', 'Patient app + clinician console', '27 screens · large text · dark', '2026', TOOLS], heroShots: ['today', 'critical'],
+    meta: [ROLE, 'Self-initiated concept', 'Patient app + clinician console', '27 screens · large text · dark', TOOLS], heroShots: ['today', 'critical'],
     popup: { tags: ['Patient app', 'Clinician console', 'Safety-critical'], collage: ['today', 'critical', 'plan'], path: '~/creativity/pulsewise' },
     ch1: {
       intro: 'A safety-critical product with two opposite users — and one problem between them.',
@@ -143,7 +146,7 @@ export const stories: Story[] = [
     prototypeUrl: 'https://www.figma.com/proto/Hr8WnTOa049krIlHWiCqYm/Prompt-juice?node-id=12-4186&p=f&t=pm2uCZ77YtFYHo7d-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=12%3A4186&show-proto-sidebar=1',
     hook: 'Show the recipe, not the magic.',
     desc: 'A website where designers collect visual references, discover AI tools and learn how prompts actually work. Every reference comes with a colour-coded prompt recipe you can remix.',
-    meta: [ROLE, 'Product design · concept', 'Website · desktop + mobile', '12 desktop + 8 mobile pages · Studio mode', 'Sep 2026', TOOLS], heroShots: ['home', 'playground'],
+    meta: [ROLE, 'Self-initiated concept', 'Website · desktop + mobile', '12 desktop + 8 mobile pages · Studio mode', TOOLS], heroShots: ['home', 'playground'],
     popup: { tags: ['Website', 'Illustration system', 'Desktop + Mobile'], collage: ['home', 'refdetail', 'playground'], path: '~/creativity/promptjuice' },
     ch1: {
       intro: 'Why designers keep getting lucky — or unlucky — with AI tools, and what a better teacher looks like.',
@@ -200,7 +203,7 @@ export const stories: Story[] = [
     prototypeUrl: 'https://www.figma.com/proto/91k6GaPJiQAs0gsu98FFiG?node-id=0-1&t=e06FDfmlbPRYkMl2-6',
     hook: 'Show the work.',
     desc: 'Where operations teams build, run and supervise AI agent workflows — a canvas to build, a trace for every run, and human approval gates before anything risky happens.',
-    meta: [ROLE, 'Product design · concept', 'B2B web app · 1440', '29 screens · landing page · dark + light', 'Sep 2026', TOOLS], heroShots: ['canvas', 'trace'],
+    meta: [ROLE, 'Self-initiated concept', 'B2B web app · 1440', '29 screens · landing page · dark + light', TOOLS], heroShots: ['canvas', 'trace'],
     popup: { tags: ['B2B web app', 'Motion & scroll', 'Dark + Light'], collage: ['canvas', 'trace', 'approval'], path: '~/creativity/relay' },
     ch1: {
       intro: 'Agents are running real operations. When one fails at 2 a.m., someone has to understand what happened.',
@@ -258,7 +261,7 @@ export const stories: Story[] = [
     prototypeUrl: 'https://www.figma.com/proto/0wclXZu4BIreI7DBmQaA8x/HYRA-Dashboard?t=QxqFioYSRsE42ffF-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&node-id=0-1&starting-point-node-id=1%3A996&show-proto-sidebar=1&fuid=1681549788707194479',
     hook: 'Everything an HR team checks before 10 a.m., on one screen.',
     desc: 'An HR dashboard that brings people, attendance, leave, hiring, onboarding, payroll and approvals into one place — so an HR manager starts the day with what needs her, not with six tabs.',
-    meta: [ROLE, 'Product design · concept', 'Web app · 1600', '14 screens · light + dark', '2026', TOOLS], heroShots: ['dashboard', 'dashboard-dark'],
+    meta: [ROLE, 'Self-initiated concept', 'Web app · 1600', '14 screens · light + dark', TOOLS], heroShots: ['dashboard', 'dashboard-dark'],
     popup: { tags: ['Web app · 1600', '14 screens', 'Light + Dark'], collage: ['dashboard', 'directory', 'approvals'], path: '~/creativity/hyra' },
     ch1: {
       intro: 'What Hyra does, who opens it every morning, and the problem it is built around.',
@@ -312,5 +315,40 @@ export const stories: Story[] = [
   },
 ];
 
+const extras: Record<string, Pick<Story, 'secondary' | 'handoff' | 'deliverables' | 'outcome'>> = {
+  kosh: {
+    secondary: 'The product brief, a desk review of how the RBI Account Aggregator framework handles consent, and a review of investment-first and rewards-first money apps.',
+    handoff: 'Prepared as if for an engineering team: tokens with code syntax for Web, iOS and Android, a tap-by-tap user flow map and a component-usage index.',
+    deliverables: ['28 core screens, plus states, pop-ups and a full dark set', 'Information architecture and flows A–D', 'Design system: 4 variable collections, 39 components', 'Clickable prototype of flows A–D', 'User flow map with a component-usage index'],
+    outcome: { intervention: 'A consent-first onboarding that explains data, purpose and expiry on one card, and an insight-to-action pattern where every insight links to a budget, goal, SIP or payment.', result: 'A complete, handoff-ready concept. A self-run gap audit added 28 state, pop-up and error frames before handoff.' },
+  },
+  pulsewise: {
+    secondary: 'The product brief and a review of device-maker apps and hospital patient portals.',
+    handoff: 'Prepared as if for an engineering team: shared tokens with two density modes, wired flows and a FHIR data mapping.',
+    deliverables: ['27 screens across a patient app and a clinician console', '30 safety states (pairing failed, no reading, timeout…)', 'Six large-text variants and a full dark set', 'Shared design system with Comfortable and Compact density', 'Clickable prototype of flows A–D'],
+    outcome: { intervention: 'One reading, one verdict and one next step per patient screen, and an acuity-ranked queue for clinicians, with red, amber and green reserved for clinical meaning.', result: 'A complete, handoff-ready concept for two very different users. The safety-state audit added 30 states so that no failure is silent.' },
+  },
+  promptjuice: {
+    secondary: 'The product brief and a review of reference libraries, prompt marketplaces and prompt guides.',
+    handoff: 'Prepared as if for an engineering team: a sticker-and-gradient component system, six prompt-part tokens and wired flows A–C.',
+    deliverables: ['12 desktop and 8 mobile pages', '13 learning and error states', 'A complete Studio (dark) set', 'Illustration cast for the six prompt parts', 'Clickable prototype of flows A–C'],
+    outcome: { intervention: 'A colour-coded prompt anatomy on every reference, and a Playground where you swap one part at a time and see what changes.', result: 'A complete concept site with mobile and dark sets. It has not been built or tested.' },
+  },
+  relay: {
+    secondary: 'The product brief and a review of visual automation builders and code-first agent frameworks.',
+    handoff: 'Prepared as if for an engineering team: 32 documented components with a usage index, motion tokens with a Reduced mode, and scroll specs for the landing page.',
+    deliverables: ['29 product screens and a scrollytelling landing page', '19 failure and edge states', 'Complete dark and light sets', 'Design system: 24 extracted and 8 new components, motion tokens', 'Clickable prototype of flows A–E'],
+    outcome: { intervention: 'A trace view that goes from a failed span straight to its node on the canvas, and approval gates as first-class nodes with their own inbox.', result: 'A complete, handoff-ready concept. A token audit found 0 unbound colours across dark and light.' },
+  },
+  hyra: {
+    secondary: 'The product brief and a review of common HR point tools (attendance, leave, hiring and payroll).',
+    handoff: 'Prepared as if for an engineering team: a focused component set reused across all 14 screens in both themes.',
+    deliverables: ['14 screens covering the HR lifecycle', 'Dark versions of the six most-used screens', 'Reusable stat card, employee row, status chip and progress components', 'Clickable Figma file of all 14 screens'],
+    outcome: { intervention: 'A home screen that puts “Needs your approval” next to attendance and hiring, so the most common HR decisions take one click.', result: 'A consistent 14-screen concept. It has not been built or tested with HR managers.' },
+  },
+};
+
+const ORDER = ['kosh', 'relay', 'pulsewise', 'hyra', 'promptjuice'];
+export const stories: Story[] = ORDER.map((slug, i) => ({ ...raw.find((r) => r.slug === slug)!, ...extras[slug], order: i + 1 }));
+
 export const bySlug = (slug: string) => stories.find((s) => s.slug === slug)!;
-export const nextOf = (s: Story) => stories[s.order % stories.length];

@@ -1,0 +1,33 @@
+---
+// Sticky case-study header: back to all work, breadcrumb path, optional design-file link and chapter tabs.
+import Key from './Key.astro';
+import { url } from '../lib/asset';
+interface Props { path: string; chapters: [string, string][]; figmaUrl?: string; color?: string }
+const { path, chapters, figmaUrl, color = 'var(--as-system-blue)' } = Astro.props;
+const n2 = (n: number) => String(n).padStart(2, '0');
+---
+<div class="story-header" role="region" aria-label="Case study navigation" style={`--app:${color}`}>
+  <div class="story-header__top container">
+    <Key label="← All work" fn="ESC" href={url('#work')} size="sm" data-back />
+    <span class="mono faint path">{path}</span>
+    {figmaUrl && <Key label="Open in Figma ↗" fn="FIG" tone="blue" href={figmaUrl} external size="sm" class="hide-sm" />}
+  </div>
+  <nav class="chapters container" aria-label="Chapters">
+    {chapters.map(([id, label], i) => (
+      <a class="chapter-tab" href={`#${id}`} data-spy="step" data-state={i ? 'upcoming' : 'current'}><span class="chapter-tab__n">{n2(i + 1)}</span><span>{label}</span></a>
+    ))}
+  </nav>
+</div>
+
+<script>
+  // Back goes to the previous page when it was this site; Esc does the same when nothing is open.
+  const back = document.querySelector<HTMLAnchorElement>('[data-back]');
+  // Only when the visitor came from the home page, so they land back where they were in the list.
+  const ref = document.referrer ? new URL(document.referrer) : null;
+  const fromHome = !!(back && ref && ref.origin === location.origin && ref.pathname === back.pathname);
+  back?.addEventListener('click', (e) => { if (fromHome && history.length > 1) { e.preventDefault(); history.back(); } });
+  addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === 'Escape' && !document.querySelector('dialog[open]') && !t.closest('input, textarea, select')) back?.click();
+  });
+</script>

@@ -1,0 +1,39 @@
+---
+// Full-size image viewer. Any link with data-viewer="<title>" opens its href here instead of navigating.
+---
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__bar">
+    <span class="window__dots"><button class="viewer__dot" data-viewer-close aria-label="Close full view"></button><span></span><span></span></span>
+    <p id="viewer-title" class="window__path viewer__title"></p>
+    <button type="button" class="viewer__btn" data-viewer-size aria-pressed="false">Actual size</button>
+    <a class="viewer__btn hide-sm" data-viewer-open target="_blank" rel="noopener">Open image ↗</a>
+    <button type="button" class="viewer__btn viewer__x" data-viewer-close aria-label="Close full view">✕</button>
+  </div>
+  <div class="viewer__body" tabindex="0"><img alt="" decoding="async" hidden /></div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('viewer') as HTMLDialogElement | null;
+  if (dlg && typeof dlg.showModal === 'function') {
+    const big = dlg.querySelector('img')!;
+    const body = dlg.querySelector<HTMLElement>('.viewer__body')!;
+    const title = dlg.querySelector('#viewer-title')!;
+    const size = dlg.querySelector<HTMLButtonElement>('[data-viewer-size]')!;
+    const open = dlg.querySelector<HTMLAnchorElement>('[data-viewer-open]')!;
+    let opener: HTMLElement | null = null;
+    const setActual = (on: boolean) => { dlg.classList.toggle('is-actual', on); size.setAttribute('aria-pressed', String(on)); size.textContent = on ? 'Fit to width' : 'Actual size'; };
+    document.querySelectorAll<HTMLAnchorElement>('[data-viewer]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault(); opener = a;
+      const thumb = a.querySelector('img');
+      big.hidden = false; big.src = a.href; big.alt = thumb?.alt || a.getAttribute('aria-label') || '';
+      title.textContent = a.dataset.viewer || '';
+      open.href = a.href; setActual(a.dataset.viewerFit === 'actual');
+      dlg.classList.toggle('is-narrow', a.dataset.viewerFit === 'narrow');
+      dlg.showModal(); body.scrollTop = 0; body.scrollLeft = 0; body.focus();
+    }));
+    size.addEventListener('click', () => setActual(!dlg.classList.contains('is-actual')));
+    dlg.querySelectorAll('[data-viewer-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => opener?.focus());
+  }
+</script>

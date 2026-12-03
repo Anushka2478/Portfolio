@@ -1,0 +1,278 @@
+---
+import '../../styles/story.css';
+import Base from '../../layouts/Base.astro';
+import Key from '../../components/Key.astro';
+import Window from '../../components/Window.astro';
+import Screen from '../../components/Screen.astro';
+import StoryHeader from '../../components/StoryHeader.astro';
+import WorkNav from '../../components/WorkNav.astro';
+import Viewer from '../../components/Viewer.astro';
+import { PROFILE, EXPERIENCE } from '../../data/site';
+import { url } from '../../lib/asset';
+
+const A = (k: string) => `assets/habot/${k}.webp`;
+const CH: [string, string][] = [['context', 'Context & role'], ['workflow', 'Workflow to dataflow'], ['architecture', 'Architecture & journeys'], ['screens', 'Screens'], ['system', 'Design system & handoff'], ['outcomes', 'Outcomes']];
+const job = EXPERIENCE[0];
+
+// Counted from the frames in my Figma files (each named screen or state, e.g. “LV02b · Leave application · Multi day”).
+const COUNTS = { hrmsDesktop: 172, hrmsMobile: 124, tl: 360, dytl: 253, designer: 197, frontend: 178 };
+const udfTotal = COUNTS.tl + COUNTS.dytl + COUNTS.designer + COUNTS.frontend;
+
+const hrmsIA: [string, string[]][] = [
+  ['Employee management', ['Employee dashboard', 'Attendance', 'Leaves', 'Separation', 'Recruitment', 'Calendar']],
+  ['Activity', ['ZII', 'Weekly review', 'Weekly appraisal (WPA)', 'Bi-annual PA · self, boss, colleague']],
+  ['Documents & learning', ['Documents', 'Courses', 'Policies & compliance']],
+];
+const roles: [string, string, number, string[]][] = [
+  ['TL', 'Team lead', COUNTS.tl, ['Team dashboard', 'Workload & availability', 'Team board & task approvals', 'Incoming designer screens', 'QA reports & corrections', 'Component registry', 'UDF master list', 'Automation & engine monitor', 'Performance & reports']],
+  ['DYTL', 'Deputy team lead', COUNTS.dytl, ['Team dashboard', 'Designer workload', 'Create & assign task', 'Design approvals', 'Screen approval & QA tracker', 'Design system & token sync', 'UDF & components (view)']],
+  ['DS', 'Designer', COUNTS.designer, ['My dashboard', 'My work board', 'Design system & token sync', 'Handoff to frontend', 'Mentor review (guru–chela)', 'Screen approval & QA']],
+  ['FE', 'Frontend developer', COUNTS.frontend, ['My dashboard', 'My work board', 'Incoming screens & handoff', 'QA report & corrections', 'Quality & testing hub', 'Component registry & duplicate check', 'Automation monitor (view)']],
+];
+const pipeline: [string, string, string][] = [
+  ['Task', 'Created and assigned by a lead, with a due date and a reviewer.', 'Team board · Create task'],
+  ['Design', 'The designer works; a mentor (guru) can review before anything leaves the team.', 'My work board · Guru review'],
+  ['Handoff entry', 'Figma link, frame version, token-file version and a checklist. Must-have items block submission; token sync and touch targets are checked automatically.', 'New handoff · Checklist'],
+  ['Frontend review', 'The developer accepts, asks a question or requests changes. A change request sends a v2 back to the designer.', 'Incoming screens · Review'],
+  ['Build & QA', 'QA reports come back as corrections attached to the same task.', 'QA report & corrections'],
+  ['Approved', 'The decision is recorded on the task and shown to the designer; the task can then be closed.', 'Decision: Approved'],
+];
+const events: [string, string][] = [
+  ['A handoff is submitted or decided', 'The other side gets a notification and a toast; the task moves stage.'],
+  ['A task stops moving', '“Stuck” and “Overloaded” counts rise on the lead’s dashboard, with a one-tap reminder.'],
+  ['A leave overlaps a task', 'A leave-clash pop-up appears at login so work can be reassigned before it slips.'],
+  ['An automated run fails', 'The automation monitor lists it with the error and retry count; it can be retried, resolved or escalated against an SLA.'],
+  ['A new component looks like an old one', 'The duplicate check shows the closest matches with a similarity score before anything new is approved.'],
+];
+---
+<Base title={`HABOT CONNECT — enterprise HRMS case study · ${PROFILE.name}, ${PROFILE.title}`} description={`Professional work: an enterprise HRMS portal and a role-based design-to-development workspace, designed by ${PROFILE.name} as ${PROFILE.designation} at HABOT CONNECT.`} status="Professional work · HABOT CONNECT" current="work" ogImage="og.png">
+  <StoryHeader slot="header" path="~/anushka/work/professional/habot-connect" chapters={CH} color="#0B2E57" />
+
+  <article class="story container habot" style="--app:#0B2E57">
+    <!-- HERO -->
+    <section class="s-hero">
+      <div class="s-hero__copy">
+        <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li><a href={url('#work')}>Work</a></li><li aria-current="page">HABOT CONNECT</li></ol></nav>
+        <p class="kind"><span class="kind__badge kind__badge--pro">Professional work</span><span class="pixel faint">Case study 01 · {job.when}</span></p>
+        <h1 class="s-hero__title display"><span class="app-chip" aria-hidden="true"></span>HABOT CONNECT</h1>
+        <p class="s-hero__hook">An HRMS portal for every employee, and a workspace that moves design work from task to handoff to QA.</p>
+        <p class="lead">My in-house work as {PROFILE.designation}. Two internal products share one component system: the HRMS portal (desktop and mobile) and the UDF Team module, where team leads, designers and frontend developers each get their own view of the same work.</p>
+        <div class="chips">
+          <span class="chip chip--ink">My role · {PROFILE.designation}</span>
+          <span class="chip">HRMS portal · desktop 1440 + mobile 360</span>
+          <span class="chip">UDF Team module · 4 role views</span>
+          <span class="chip chip--outline">Tools · Figma (components, prototyping), Figma AI, Gemini, ChatGPT</span>
+        </div>
+        <p class="confidential"><strong>Confidentiality.</strong> Screens come from my own working Figma files. Colleagues’ names are blurred and all figures are sample data. No client data, credentials or production metrics are shown.</p>
+      </div>
+      <div class="s-hero__devices is-browser habot__hero">
+        <div class="dev dev--front"><Screen src={A('h-dashboard')} alt="HRMS employee dashboard on desktop" kind="browser" width={560} eager viewer="HOME01 · Dashboard (desktop)" /></div>
+        <div class="dev dev--back"><Screen src={A('u-teamdash')} alt="UDF team dashboard for a team lead on mobile" kind="phone" width={210} viewer="1 · Team dashboard (mobile, team lead)" /></div>
+      </div>
+    </section>
+
+    <!-- OWNERSHIP -->
+    <section class="ownership" aria-labelledby="h-own">
+      <div class="ownership__head"><h2 id="h-own" class="h2">Project ownership</h2><span class="chip chip--outline">Professional · in-house team</span><span class="chip chip--outline">Individual design work, collaborative delivery</span></div>
+      <div class="grid grid--3">
+        <div class="card"><p class="pixel c-blue">My role</p><p>I lead UI/UX for the HRMS Portal and internal workflow tools, from requirements and user research to wireframes, high-fidelity UI and developer handoff. The screens, flow maps and component boards on this page are from my own Figma files.</p></div>
+        <div class="card"><p class="pixel c-blue">Team collaboration</p><p>I plan and review the design team’s work, manage timelines and explain design decisions to stakeholders. Requirements for the UDF module live in a requirements sheet, and every flow map cites its rows (for example DS-4 “Screen submission to Frontend”).</p></div>
+        <div class="card"><p class="pixel c-blue">Engineering collaboration</p><p>I work with developers to ship the Figma design system as reusable UI components. Screen notes list the data each view needs — for example <code>GET /udf/steps</code> — and the handoff checklist covers states, breakpoints, assets, grid, touch targets and token version.</p></div>
+        <div class="card"><p class="pixel c-blue">Design decisions</p><p>One component system for both products; role-based views over one data model; a flow-map notation every screen follows. Reasons are in <a href="#architecture">chapter 03</a> and <a href="#system">chapter 05</a>.</p></div>
+        <div class="card ownership__deliverables"><p class="pixel c-blue">Deliverables</p><ul class="ticks">
+          <li>HRMS portal: {COUNTS.hrmsDesktop} desktop and {COUNTS.hrmsMobile} mobile screens and states across 10 modules</li>
+          <li>UDF Team module: {udfTotal} mobile screens and states across 4 role views</li>
+          <li>Annotated flow maps for every module</li>
+          <li>Shared component masters and a mobile component kit</li>
+          <li>Colour and type foundations</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- 01 CONTEXT -->
+    <section id="context" class="chapter" aria-labelledby="h-context">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">01</span><div><p class="pixel c-blue">Chapter 01</p><h2 id="h-context" class="h1">Context & my role</h2><p class="lead">What these products are, who uses them, and what I am responsible for.</p></div></header>
+      <div class="grid grid--2 reveal">
+        <div class="card"><p class="pixel faint">Product 1 · HRMS portal</p><p><strong>“Common for all” — the portal every employee opens.</strong> A dashboard with leave balance, hours, tasks and the latest appraisal score, then modules for attendance, leave, the calendar, weekly reviews and appraisals, documents, courses, and policies & compliance. Managers see the same modules with approval views added.</p></div>
+        <div class="card"><p class="pixel faint">Product 2 · UDF Team module</p><p><strong>A team workspace inside the same portal.</strong> It tracks design and build work from task to handoff to QA. Team leads, deputy team leads, designers and frontend developers each get their own dashboard, board and tools over the same tasks.</p></div>
+      </div>
+      <div class="card card--subtle reveal">
+        <p class="pixel c-blue">My responsibilities ({job.role}, {job.when})</p>
+        <ul class="next-list">{job.points.map((p) => <li>{p}</li>)}</ul>
+        <p class="note">The 30% figure is explained in <a href="#outcomes">Outcomes</a>.</p>
+      </div>
+    </section>
+
+    <!-- 02 WORKFLOW TO DATAFLOW -->
+    <section id="workflow" class="chapter" aria-labelledby="h-workflow">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">02</span><div><p class="pixel c-blue">Chapter 02</p><h2 id="h-workflow" class="h1">From manual workflow to a connected dataflow</h2><p class="lead">The redesign replaced manual steps with a flow in which each piece of work is a record that moves through stages. Every role reads and updates the same record instead of chasing each other.</p></div></header>
+      <div class="grid grid--2 reveal">
+        <div class="card card--paper"><p class="pixel c-red">Before</p><p>Internal workflows for HR and operations users relied on manual steps. The UDF module was designed to answer the questions those steps left open: what is stuck, who is overloaded, and is this handoff complete enough to build from?</p></div>
+        <div class="card card--blue"><p class="pixel c-blue">After — what I designed</p><p>A single pipeline where a task carries its own data — Figma link, version, token file and checklist — from stage to stage. Each change of state raises an event that the right people see. Checks that used to be done by hand (token sync, touch targets, duplicate components) became automatic.</p></div>
+      </div>
+      <h3 class="h2">The pipeline, stage by stage</h3>
+      <ol class="pipeline reveal">{pipeline.map(([st, d, where], i) => (
+        <li class="pipeline__step"><span class="pipeline__n mono">{i + 1}</span><strong>{st}</strong><span class="muted small">{d}</span><span class="mono faint tiny">Screens · {where}</span></li>
+      ))}</ol>
+      <h3 class="h2">Events, not chasing</h3>
+      <div class="table-wrap reveal"><table class="table"><thead><tr><th scope="col">When this happens</th><th scope="col">What the design does</th></tr></thead><tbody>{events.map(([w, d]) => <tr><th scope="row">{w}</th><td>{d}</td></tr>)}</tbody></table></div>
+      <div class="grid grid--2 reveal">
+        <div class="card"><p class="pixel c-blue">My design responsibilities</p><p class="muted">Structuring each stage into screens: what data a role needs, what they can do, and what they see when something fails. Designing the role views, the handoff entry and its checklist, the review and QA loops, and the monitors for failed automation.</p></div>
+        <div class="card"><p class="pixel c-blue">My coordination responsibilities</p><p class="muted">Planning and reviewing the design team’s work against the requirements sheet, keeping one component system across both products, and writing screen notes so developers know what each view does and the data it needs.</p></div>
+      </div>
+      <div class="screens-row reveal">
+        <Screen src={A('u-handoff')} alt="Designer’s new handoff entry with checklist" title="Designer · New handoff" note="Must-haves block submit; two checks run automatically" kind="phone" width={240} />
+        <Screen src={A('u-fe-review')} alt="Frontend developer reviewing a submission" title="Frontend · Review submission" note="Accept, question or request changes" kind="phone" width={240} />
+        <Screen src={A('u-duplicate')} alt="Duplicate check against the component registry" title="Frontend · Duplicate check" note="Closest matches with similarity scores" kind="phone" width={240} />
+        <Screen src={A('u-automation')} alt="Automation monitor showing failed runs" title="Lead · Automation monitor" note="Failed runs, retries and SLA escalations" kind="phone" width={240} />
+      </div>
+    </section>
+
+    <!-- 03 ARCHITECTURE -->
+    <section id="architecture" class="chapter" aria-labelledby="h-arch">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">03</span><div><p class="pixel c-blue">Chapter 03</p><h2 id="h-arch" class="h1">Portal architecture & user journeys</h2><p class="lead">Two information architectures: one built around modules for every employee, and one built around roles for the delivery team.</p></div></header>
+      <h3 class="h2">HRMS portal · module map</h3>
+      <div class="card card--subtle ia reveal">
+        <ul class="ia__tree">
+          <li><span class="ia__node ia__node--root">HRMS portal · All modules</span>
+            <ul class="ia__sections">{hrmsIA.map(([sec, leaves]) => (<li><span class="ia__node ia__node--section">{sec}</span><ul class="ia__leaves">{leaves.map((l) => <li><span class="ia__node">{l}</span></li>)}</ul></li>))}</ul>
+          </li>
+        </ul>
+        <p class="note center">Desktop: one “All modules” launcher in the top bar, with search. Mobile: three bottom tabs (Dashboard, Menu, Team) and the same groups in the menu.</p>
+      </div>
+      <h3 class="h2">UDF Team module · one task, four role views</h3>
+      <div class="roles reveal">{roles.map(([code, name, n, areas]) => (
+        <div class="card role"><div class="role__head"><span class="role__code mono">{code}</span><div><strong>{name}</strong><p class="mono faint tiny">{n} screens and states</p></div></div><ul class="role__areas">{areas.map((a) => <li>{a}</li>)}</ul></div>
+      ))}</div>
+      <p class="note">Why role views: each role works on the same tasks but needs a different first question answered. A lead needs “what is stuck?”, a designer “what is mine today?”, a developer “what is waiting for my review?”. Read-only views (for example “UDF & Components (view)” for the deputy lead) keep ownership clear.</p>
+
+      <h3 class="h2">Journey · applying for leave and getting a decision</h3>
+      <div class="card card--subtle journey reveal">
+        <ol class="steps"><li class="step step--step">Apply leave</li><li class="step step--step">Single or multi day</li><li class="step step--step">Dates + contact person</li><li class="step step--step">Request sent</li><li class="step step--decision"><span class="sr-only">Decision: </span>Manager approves?</li><li class="step step--end">Employee sees the decision</li></ol>
+        <p class="branch"><span class="mono faint">↳ at “Manager approves?”</span><span class="cond">Decline</span><span aria-hidden="true">→</span><span class="step step--step">Reason required, shown to the employee</span></p>
+      </div>
+      <h3 class="h2">Journey · designer to frontend handoff</h3>
+      <div class="card card--subtle journey reveal">
+        <ol class="steps"><li class="step step--step">New handoff entry</li><li class="step step--decision"><span class="sr-only">Decision: </span>Must-haves checked?</li><li class="step step--step">Submit to frontend</li><li class="step step--decision"><span class="sr-only">Decision: </span>Frontend decision</li><li class="step step--end">Approved</li></ol>
+        <p class="branch"><span class="mono faint">↳ at “Must-haves checked?”</span><span class="cond">No</span><span aria-hidden="true">→</span><span class="step step--step">A dialog stops submit until the must-haves are checked</span></p>
+        <p class="branch"><span class="mono faint">↳ at “Frontend decision”</span><span class="cond">Changes requested</span><span aria-hidden="true">→</span><span class="step step--step">Resubmit as v2</span></p>
+      </div>
+
+      <h3 class="h2">Flow maps — how every module is documented</h3>
+      <p class="muted">Every module has a flow map. Rows read left to right; blue arrows name the button that is clicked; dashed tags show where a row starts or ends in another row or module. The yellow note under each screen lists its purpose, every click, and the data it needs.</p>
+      <div class="grid grid--2 flowmaps">
+        <Window path="~/hrms/sign-in-to-dashboard · desktop flow map" bodyClass="flush"><a href={url(A('h-flowmap'))} class="zoom" data-viewer="HRMS · Sign in → Dashboard · desktop flow map" aria-label="Open the desktop flow map from sign-in to dashboard"><img class="flowmap flowmap--wide" src={url(A('h-flowmap'))} alt="Desktop flow map from sign-in to dashboard, with notes under every screen" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open flow map</span></a></Window>
+        <Window path="~/udf/designer/handoff-to-frontend · flow map" bodyClass="flush"><a href={url(A('u-flowmap'))} class="zoom" data-viewer="UDF · Designer · Handoff to frontend & decision · flow map" data-viewer-fit="narrow" aria-label="Open the handoff flow map"><img class="flowmap" src={url(A('u-flowmap'))} alt="Mobile flow map for a designer’s handoff to frontend, rows A to H" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open flow map</span></a></Window>
+      </div>
+    </section>
+
+    <!-- 04 SCREENS -->
+    <section id="screens" class="chapter" aria-labelledby="h-screens">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">04</span><div><p class="pixel c-blue">Chapter 04</p><h2 id="h-screens" class="h1">Screens — desktop and mobile</h2><p class="lead">Dashboards, forms and approvals, each with its error and empty states. Open any screen to see all of it.</p></div></header>
+      <h3 class="h2">HRMS portal · desktop (1440)</h3>
+      <div class="gallery is-browser">
+        <Screen src={A('h-modules')} alt="All modules launcher with search" title="NAV01 · All modules" kind="browser" width={600} />
+        <Screen src={A('h-leave-apply')} alt="Multi-day leave application side panel" title="LV02b · Leave application · multi day" kind="browser" width={600} />
+        <Screen src={A('h-leave-approvals')} alt="Manager’s leave approvals table" title="LV10 · Approvals (manager)" kind="browser" width={600} />
+        <Screen src={A('h-wpa-invalid')} alt="Weekly appraisal with an invalid score error" title="WA01c · Weekly appraisal · invalid score" note="Error state: score outside 0–10" kind="browser" width={600} />
+        <Screen src={A('h-assessment')} alt="Policy assessment question one of ten" title="PC06a · Policy assessment" kind="browser" width={600} />
+        <Screen src={A('h-documents')} alt="Documents overview with folders and recent files" title="DOC01 · Documents" kind="browser" width={600} />
+      </div>
+      <h3 class="h2">Responsive · the same modules at 360</h3>
+      <div class="screens-row">
+        <Screen src={A('h-m-home')} alt="HRMS employee dashboard on mobile" title="HOME01 · Dashboard" kind="phone" width={240} />
+        <Screen src={A('h-m-leave')} alt="Leave application on mobile" title="LV02 · Leave application" kind="phone" width={240} />
+        <Screen src={A('u-board')} alt="Team board for a team lead on mobile" title="UDF · Team board" kind="phone" width={240} />
+        <Screen src={A('u-sync-fail')} alt="Token sync result showing a failure with hardcoded values" title="UDF · Token sync failed" note="Lists hardcoded hex values to fix" kind="phone" width={240} />
+      </div>
+      <p class="note">Desktop uses a top bar with an “All modules” launcher; mobile keeps three bottom tabs and moves the launcher into Menu. Cards reflow from four columns to one; tables become lists; side panels become full-height sheets.</p>
+    </section>
+
+    <!-- 05 SYSTEM -->
+    <section id="system" class="chapter" aria-labelledby="h-system">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">05</span><div><p class="pixel c-blue">Chapter 05</p><h2 id="h-system" class="h1">Design system, documentation & handoff</h2><p class="lead">One set of masters serves both products. Change a master and every screen that uses it updates.</p></div></header>
+      <div class="grid grid--2">
+        <Window path="~/hrms/components/shared-masters" bodyClass="flush"><a href={url(A('ds-shared'))} class="zoom" data-viewer="HRMS · Shared component masters" aria-label="Open the shared component masters board"><img class="flowmap flowmap--wide" src={url(A('ds-shared'))} alt="Shared component masters: top bars, bottom navigation, buttons, status chips, inputs with error states, toasts, sheets" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+        <Window path="~/udf/components/mobile-kit" bodyClass="flush"><a href={url(A('u-kit'))} class="zoom" data-viewer="UDF · Mobile component kit" aria-label="Open the mobile component kit board"><img class="flowmap flowmap--wide" src={url(A('u-kit'))} alt="Mobile component kit: buttons, status pills, text fields with states, dialogs, banners, task cards, system states" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+      </div>
+      <div class="grid grid--3 reveal">
+        <div class="card"><p class="pixel c-blue">Masters, not copies</p><p class="muted">Components used by two or more screens live on one board and are placed as instances. The UDF kit mirrors the “Common for all” dashboard library, so both products share the same parts.</p></div>
+        <div class="card"><p class="pixel c-blue">States are part of the component</p><p class="muted">Inputs come as default, focused and error; buttons as primary, secondary, tertiary and destructive, with loading and confirm states; system states cover empty, error, offline and locked.</p></div>
+        <div class="card"><p class="pixel c-blue">Built for handoff</p><p class="muted">Token sync compares the screens against the token file and flags hardcoded values. The duplicate check stops a near-copy of an existing component from being built twice.</p></div>
+      </div>
+      <p class="more"><Key label="See the full design-systems showcase →" fn="DS" tone="yellow" href={url('design-systems/')} /></p>
+    </section>
+
+    <!-- 06 OUTCOMES -->
+    <section id="outcomes" class="chapter" aria-labelledby="h-outcomes">
+      <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">06</span><div><p class="pixel c-blue">Chapter 06</p><h2 id="h-outcomes" class="h1">Impact & outcomes</h2><p class="lead">What changed, how I know, and what I can’t share.</p></div></header>
+      <ol class="outcome reveal">
+        <li class="outcome__step"><span class="pixel c-red">Challenge</span><p>Manual steps in internal HR and operations workflows, and no single place to track design work through handoff, review and QA.</p></li>
+        <li class="outcome__step"><span class="pixel c-blue">Design intervention</span><p>A module-based HRMS portal for everyone, and a role-based workspace where each task carries its own data from design to approval.</p></li>
+        <li class="outcome__step"><span class="pixel c-folder">Implementation</span><p>Designed in Figma with annotated flow maps and shared components, and handed off to developers through the handoff process above.</p></li>
+        <li class="outcome__step"><span class="pixel c-green">Outcome</span><p>A single, documented design language across two products, desktop and mobile, with every screen coded and mapped in a flow.</p></li>
+      </ol>
+      <div class="table-wrap reveal"><table class="table">
+        <caption class="sr-only">How each outcome is known</caption>
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Type</th><th scope="col">How it is known</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Designs delivered 30% faster</th><td><span class="status status--hypothesis">Reported (internal)</span></td><td>My own internal figure, after I brought AI-assisted tools into the team’s design process and documented the workflow (below). Not an audited metric.</td></tr>
+          <tr><th scope="row">One component system across both products</th><td><span class="status status--done">Observed in the files</span></td><td>The UDF mobile kit mirrors the HRMS “Common for all” library; screens use instances of shared masters.</td></tr>
+          <tr><th scope="row">Screens traceable to requirements</th><td><span class="status status--done">Observed in the files</span></td><td>Every screen has a code (e.g. LV02b, DS-4.1), and each UDF flow map cites its requirement-sheet rows.</td></tr>
+          <tr><th scope="row">Usage, adoption or business metrics</th><td><span class="status status--none">Not shown</span></td><td>No production or usage metrics are published on this site.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid grid--2 reveal">
+        <div class="card card--blue">
+          <p class="pixel c-blue">Behind the 30% — how I use AI in the design process</p>
+          <ul class="next-list">
+            <li>Research — getting to the key points of the inputs faster.</li>
+            <li>Early ideas — exploring options before committing to one in Figma.</li>
+            <li>UI copy — first drafts that I then edit.</li>
+            <li>Design documentation — first drafts of notes and handoff text.</li>
+          </ul>
+          <p class="note">Tools: Figma AI, Gemini and ChatGPT, plus prompt writing in Claude. I documented the workflow so the team could follow it.</p>
+        </div>
+        <div class="card">
+          <p class="pixel c-blue">Proposed success metrics <span class="status status--planned">Not measured</span></p>
+          <ul class="next-list">
+            <li>Share of handoffs approved on the first submission (fewer v2 resubmissions).</li>
+            <li>Time from handoff submitted to frontend decision.</li>
+            <li>Near-duplicate components caught before build.</li>
+            <li>Time for an employee to apply for leave, and for a manager to decide.</li>
+          </ul>
+          <p class="note">Metrics I would track to judge this work. They are proposals, not results.</p>
+        </div>
+      </div>
+    </section>
+
+    <WorkNav slug="habot-connect" />
+  </article>
+  <Viewer />
+</Base>
+
+<style>
+  .confidential { padding: 12px 16px; border-left: 4px solid var(--as-folder-yellow); background: var(--as-folder-paper); border-radius: 0 12px 12px 0; font-size: 15px; color: var(--as-text-secondary); }
+  .habot__hero { height: 520px; }
+  .habot__hero .dev--front { left: 0; top: 40px; }
+  .habot__hero .dev--back { right: 0; top: 0; }
+  @media (max-width: 1100px) { .habot__hero { height: auto; } .habot__hero .dev--back { display: none; } }
+  .tiny { font-size: 12px; }
+  code { font-family: var(--font-mono); font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--as-bg-chrome); }
+  .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .pipeline__step { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; border: 1.5px solid var(--as-border-ink); border-radius: 16px; background: #fff; }
+  .pipeline__step:last-child { background: var(--as-system-blue-soft); }
+  .pipeline__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--as-folder-yellow); border: 1.5px solid var(--as-border-ink); font-size: 12px; }
+  @media (max-width: 1100px) { .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .pipeline { grid-template-columns: 1fr; } }
+  .screens-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 24px; }
+  .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1100px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .roles { grid-template-columns: 1fr; } }
+  .role__head { display: flex; gap: 12px; align-items: center; }
+  .role__code { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #0B2E57; color: #fff; font-size: 14px; }
+  .role__areas { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--as-text-secondary); }
+  .flowmaps .flowmap { max-height: 520px; }
+  .flowmap--wide { object-fit: contain !important; background: #f5f5f5; max-height: none !important; }
+  .more { display: flex; justify-content: center; }
+</style>

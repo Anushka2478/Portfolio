@@ -45,7 +45,7 @@ const happy = `${brows(144)}
 <path d="M162 234 Q200 292 238 234 Z" fill="${L}" ${O}/><path d="M168 236 Q200 254 232 236 Z" fill="${W}"/>`;
 ---
 <div class:list={['character', { 'character--live': interactive }]} data-eyes={expression} style={`--size:${size}px`}>
-  <svg viewBox="0 0 400 520" role="img" aria-label={label} focusable="false">
+  <svg viewBox="0 0 400 520" focusable="false" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" })}>
     <g class="character__breath">
       <Fragment set:html={body} />
       <g class="expr expr--follow"><Fragment set:html={follow} /></g>

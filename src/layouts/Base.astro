@@ -2,9 +2,11 @@
 import '../styles/global.css';
 import { url } from '../lib/asset';
 import Key from '../components/Key.astro';
-interface Props { title: string; description: string; status?: string; jsonld?: object }
-const { title, description, status = 'Lucknow · tour in progress', jsonld } = Astro.props;
+import { NAV, PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME } from '../data/site';
+interface Props { title: string; description: string; status?: string; jsonld?: object; current?: string; ogImage?: string }
+const { title, description, status = 'Lucknow · open to work', jsonld, current, ogImage = 'og.png' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const og = new URL(url(ogImage), Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en" class="no-js">
@@ -13,12 +15,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${PROFILE.name} · ${PROFILE.title}`} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(url('og.png'), Astro.site).toString()} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={`${PROFILE.name} — ${PROFILE.title} portfolio`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,16 +38,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="os-bar">
+    <header class="os-bar">
       <a class="brand brand--home" href={url('')} aria-label="Anushka.OS — go to the home page">ANUSHKA.OS</a>
-      <span class="menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Help</span></span>
+      <nav class="os-nav" aria-label="Main">
+        <ul>
+          {NAV.map((n) => (
+            <li><a href={url(n.href)} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
       <span class="status" aria-hidden="true">{status}</span>
-    </div>
+      <a class="os-resume" href={url(RESUME)} download={RESUME_NAME}>Resume <span aria-hidden="true">↓</span><span class="sr-only"> (PDF)</span></a>
+    </header>
     <slot name="header" />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
-      <a class="brand brand--home" href={url('')} aria-label="Anushka.OS — go to the home page">ANUSHKA.OS</a>
-      <span>Designed by Anushka Srivastava · Lucknow, India</span>
+      <div class="site-footer__row">
+        <a class="brand brand--home" href={url('')} aria-label="Anushka.OS — go to the home page">ANUSHKA.OS</a>
+        <nav aria-label="Footer">
+          <ul class="site-footer__links">
+            {NAV.slice(1).map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+            <li><a href={url(RESUME)} download={RESUME_NAME}>Resume (PDF)</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="site-footer__row">
+        <span>{PROFILE.name} · {PROFILE.title} · {PROFILE.location}</span>
+        <span class="site-footer__contact"><a href={MAILTO}>{EMAIL}</a><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></span>
+      </div>
     </footer>
     <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail__thumb"></span></div>
     <Key label="↑" fn="TOP" class="go-up" aria-label="Back to top" data-go-up />

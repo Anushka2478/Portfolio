@@ -1,0 +1,23 @@
+---
+// A real screen in a browser or phone frame. Tall screens are shown from the top;
+// the frame is a link that opens the whole screen in the viewer.
+import { url, hasAsset } from '../lib/asset';
+interface Props { src: string; alt: string; title?: string; kind: 'browser' | 'phone'; domain?: string; width?: number; eager?: boolean; viewer?: string; note?: string }
+const { src, alt, title, kind, domain = 'portal.habot · internal', width, eager = false, viewer, note } = Astro.props;
+const exists = hasAsset(src);
+const w = width ?? (kind === 'browser' ? 760 : 280);
+const label = viewer ?? title ?? alt;
+---
+<figure class="screen" style={`width:${w}px;max-width:100%`}>
+  <a class="shot-link" href={url(src)} data-viewer={label} data-viewer-fit={kind === 'phone' ? 'narrow' : undefined} aria-label={`${alt} — open full screen`}>
+    {kind === 'browser' ? (
+      <div class="browser screen__browser">
+        <div class="browser__bar" aria-hidden="true"><span class="window__dots"><span></span><span></span><span></span></span><span class="browser__url">{domain}</span></div>
+        <div class="screen__img">{exists ? <img src={url(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1600" height="1160" /> : <div class="img-missing">{src}</div>}</div>
+      </div>
+    ) : (
+      <div class="phone screen__phone"><div class="phone__screen">{exists ? <img src={url(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="720" height="1600" /> : <div class="img-missing">{src}</div>}</div></div>
+    )}
+  </a>
+  {(title || note) && <figcaption>{title}{note && <span class="screen__note">{note}</span>}</figcaption>}
+</figure>

@@ -1,0 +1,227 @@
+---
+import '../styles/story.css';
+import Base from '../layouts/Base.astro';
+import Key from '../components/Key.astro';
+import Window from '../components/Window.astro';
+import Viewer from '../components/Viewer.astro';
+import { stories } from '../data/stories';
+import { PROFILE } from '../data/site';
+import { url, hasAsset } from '../lib/asset';
+
+const H = (k: string) => `assets/habot/${k}.webp`;
+
+// HABOT CONNECT colour tokens, as named on the Figma colour board.
+const navy: [string, string, string][] = [
+  ['Primary Navy', '#0B2E57', 'Primary buttons, selected navigation'],
+  ['Navy Hover', '#123E72', 'Hover state of primary'],
+  ['Interactive / Link', '#1F5A96', 'Links and focus'],
+  ['Primary Tint', '#EAF1FA', 'Selected rows, soft buttons'],
+  ['Primary Tint Strong', '#D4E3F4', 'Pressed soft buttons'],
+];
+const trios: [string, string, string, string, string][] = [
+  ['Success', 'Present / Approved', '#E8F5EC', '#2E8B4E', '#1E6B3A'],
+  ['Warning', 'Half-day / Pending', '#FFF4E0', '#B26A00', '#8A4B00'],
+  ['Danger', 'Absent / Rejected', '#FDECEA', '#D0342C', '#A3261F'],
+];
+const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const r2 = (n: number) => n.toFixed(2);
+const contrast: [string, string, string, number][] = [
+  ['Primary Navy text on white', '#0B2E57', '#FFFFFF', 4.5],
+  ['Link on white', '#1F5A96', '#FFFFFF', 4.5],
+  ...trios.map(([n, , bg, , tx]) => [`${n} text on ${n.toLowerCase()} tint`, tx, bg, 4.5] as [string, string, string, number]),
+  ...trios.map(([n, , bg, ic]) => [`${n} icon on ${n.toLowerCase()} tint (non-text)`, ic, bg, 3] as [string, string, string, number]),
+];
+const typeScale: [string, string, string, string, string][] = [
+  ['Display Large', 'Poppins', '32 / 40', 'Bold 700', 'Hero headlines, key metrics'],
+  ['Display Medium', 'Poppins', '28 / 36', 'Bold 700', 'Major screen headlines'],
+  ['H1 — Page title', 'Poppins', '22 / 28', 'SemiBold 600', 'Screen titles'],
+  ['H2 — Section title', 'Poppins', '20 / 26', 'SemiBold 600', 'Sections, card groups'],
+  ['H3 — Subsection', 'Poppins', '18 / 24', 'SemiBold 600', 'Card titles'],
+  ['Body Large', 'Inter', '16 / 24', 'Regular 400', 'Readable paragraphs'],
+  ['Body Medium', 'Inter', '14 / 20', 'Regular 400', 'Descriptions, card content'],
+  ['Label Large', 'Inter', '14 / 20', 'Medium 500', 'Buttons, input labels, tabs'],
+  ['Label Small', 'Inter', '11 / 16', 'Medium 500', 'Badges, compact metadata'],
+  ['Caption', 'Inter', '12 / 16', 'Regular 400', 'Timestamps, helper text'],
+];
+// This site's own tokens (src/styles/tokens.css) — live, rendered from the CSS variables.
+const siteTokens: [string, string][] = [
+  ['--as-text-primary', 'Text'], ['--as-text-secondary', 'Secondary text'], ['--as-system-blue', 'Action'], ['--as-folder-yellow', 'Folder / highlight'],
+  ['--as-bg-subtle', 'Subtle surface'], ['--as-bg-chrome', 'Chrome'], ['--as-folder-ink', 'Text on paper'], ['--as-red-ink', 'Error text'],
+];
+const siteContrast: [string, number][] = [['Primary text on white', 16.49], ['Secondary text on white', 6.73], ['Tertiary text on white', 5.84], ['White on action blue', 5.17], ['Ink on folder yellow', 10.74], ['Folder ink on white', 5.65], ['Error text on white', 6.57], ['Green status on its tint', 5.02]];
+const concepts = stories.filter((s) => s.ch3.foundations && hasAsset(`assets/${s.slug}/foundations.webp`));
+const a11y: [string, string, string][] = [
+  ['Contrast', 'Every text pair below is measured with the WCAG 2.x formula; all pass AA (4.5 : 1), icons pass 3 : 1.', 'HABOT · this site'],
+  ['Focus visibility', 'Every link, key and field on this site shows a 2–3 px blue focus ring. Tab through this page to see it.', 'This site'],
+  ['Keyboard interaction', 'Dialogs open and close with the keyboard (Esc closes) and return focus to the control that opened them.', 'This site'],
+  ['Semantic HTML', 'One h1 per page, ordered headings, landmark navigation, tables with header cells, lists for lists.', 'This site'],
+  ['Accessible labels', 'Every form control below has a visible label; icon-only buttons have text labels for screen readers.', 'This site'],
+  ['Touch targets', 'Interactive elements are at least 44 px tall here; the HABOT mobile handoff checklist requires ≥ 48 dp.', 'HABOT · this site'],
+  ['Error identification', 'Errors are written in words next to the field, not shown by colour alone (HABOT inputs, the demo below).', 'HABOT · this site'],
+  ['Reduced motion', 'With “reduce motion” switched on, animations and transitions on this site are turned off.', 'This site'],
+];
+---
+<Base title={`Design systems — tokens, components & accessibility · ${PROFILE.name}`} description={`Design-system work by ${PROFILE.name}: colour and type tokens, component states and measured accessibility from HABOT CONNECT, concept projects and this site's own code.`} status="Design systems" current="design-systems">
+  <div class="ds-page container">
+    <header class="ds-hero">
+      <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li aria-current="page">Design systems</li></ol></nav>
+      <h1 class="display ds-hero__title">Design systems</h1>
+      <p class="lead">Three kinds of evidence, labelled for what they are:</p>
+      <ul class="ds-kinds">
+        <li><span class="kind__badge kind__badge--pro">Professional</span> <a href="#habot">HABOT CONNECT</a> — the system behind two internal products.</li>
+        <li><span class="kind__badge kind__badge--live">Live code</span> <a href="#this-site">This site</a> — tokens and components you are using right now.</li>
+        <li><span class="kind__badge kind__badge--concept">Concept</span> <a href="#concepts">Concept projects</a> — systems built for case studies that were not shipped.</li>
+      </ul>
+    </header>
+
+    <!-- HABOT -->
+    <section id="habot" class="chapter" aria-labelledby="h-habot">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">01</span><div><p class="pixel c-blue">Professional · HABOT CONNECT</p><h2 id="h-habot" class="h1">Colour, type and components for an HRMS portal</h2><p class="lead">From my Figma files. One navy ramp, three semantic trios, a Poppins + Inter type scale and shared component masters used by both the HRMS portal and the UDF Team module.</p></div></header>
+
+      <h3 class="h2">Colour tokens</h3>
+      <div class="swatches">{navy.map(([n, hex, use]) => (
+        <div class="swatch"><span class="swatch__chip" style={`background:${hex}`}></span><strong>{n}</strong><span class="mono small">{hex}</span><span class="muted small">{use}</span></div>
+      ))}</div>
+      <div class="trios">{trios.map(([n, use, bg, ic, tx]) => (
+        <div class="trio card" style={`background:${bg}`}>
+          <p class="pixel" style={`color:${tx}`}>{n} · {use}</p>
+          <ul class="trio__list"><li><span class="trio__dot" style={`background:${bg};border-color:${tx}`}></span>Tint background <span class="mono">{bg}</span></li><li><span class="trio__dot" style={`background:${ic}`}></span>Icon glyph <span class="mono">{ic}</span></li><li><span class="trio__dot" style={`background:${tx}`}></span>Text label <span class="mono">{tx}</span></li></ul>
+          <span class="trio__badge" style={`color:${tx};border-color:${tx}`}>{use.split(' / ')[1]}</span>
+        </div>
+      ))}</div>
+      <p class="note">Each status uses a tint, an icon and a text colour together, so meaning never depends on colour alone. Naming is descriptive (“Success text color”) rather than a strict category/role/state scheme — moving to names like <code>color/text/success</code> is a next step.</p>
+
+      <h3 class="h2">Measured contrast</h3>
+      <div class="table-wrap"><table class="table">
+        <caption class="sr-only">WCAG contrast ratios for HABOT colour pairs</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col">Colours</th><th scope="col">Ratio</th><th scope="col">Needed</th><th scope="col">Result</th></tr></thead>
+        <tbody>{contrast.map(([n, fg, bg, need]) => { const r = ratio(fg, bg); return (
+          <tr><th scope="row">{n}</th><td>{need === 3 ? <span class="pair" style={`background:${bg}`} aria-hidden="true"><span class="pair__dot" style={`background:${fg}`}></span></span> : <span class="pair" style={`color:${fg};background:${bg}`} aria-hidden="true">Aa</span>} <span class="mono small">{fg} / {bg}</span></td><td class="mono">{r2(r)} : 1</td><td class="mono">{need} : 1</td><td><span class:list={['status', r >= need ? 'status--done' : 'status--none']}>{r >= need ? (need === 3 ? 'Pass (non-text)' : r >= 7 ? 'Pass AAA' : 'Pass AA') : 'Fail'}</span></td></tr>
+        ); })}</tbody>
+      </table></div>
+      <p class="note">Ratios are calculated on this page from the hex values with the WCAG 2.x relative-luminance formula.</p>
+
+      <h3 class="h2">Type scale</h3>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Style</th><th scope="col">Font</th><th scope="col">Size / line</th><th scope="col">Weight</th><th scope="col">Used for</th></tr></thead>
+        <tbody>{typeScale.map(([n, f, s, w, u]) => <tr><th scope="row">{n}</th><td>{f}</td><td class="mono">{s} px</td><td>{w}</td><td>{u}</td></tr>)}</tbody>
+      </table></div>
+      <p class="note">An excerpt of the mobile type scale (16 styles in the file).</p>
+
+      <h3 class="h2">Components, variants and states</h3>
+      <div class="grid grid--2">
+        <Window path="~/hrms/components/shared-masters" bodyClass="flush"><a href={url(H('ds-shared'))} class="zoom" data-viewer="HABOT · Shared component masters" aria-label="Open the shared component masters board"><img class="board" src={url(H('ds-shared'))} alt="Shared component masters: top bars, bottom navigation, buttons, status chips, select and text inputs with default, filled and error states, toasts and sheets" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+        <Window path="~/udf/components/mobile-kit" bodyClass="flush"><a href={url(H('u-kit'))} class="zoom" data-viewer="HABOT · UDF mobile component kit" aria-label="Open the mobile component kit board"><img class="board" src={url(H('u-kit'))} alt="Mobile component kit: buttons, icon buttons, avatars, status pills, segmented controls, text fields with states, dialogs, banners, task cards, workload rows, system states" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+        <Window path="~/hrms/foundations/colour" bodyClass="flush"><a href={url(H('ds-colors'))} class="zoom" data-viewer="HABOT · Colour foundations" aria-label="Open the colour foundations board"><img class="board" src={url(H('ds-colors'))} alt="Colour board: navy ramp and semantic colour trios with live badge renders" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+        <Window path="~/hrms/foundations/type" bodyClass="flush"><a href={url(H('ds-type'))} class="zoom" data-viewer="HABOT · Mobile type scale" data-viewer-fit="narrow" aria-label="Open the type scale board"><img class="board board--tall" src={url(H('ds-type'))} alt="Mobile type scale table: display, headings, body and label styles" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+      </div>
+      <div class="table-wrap"><table class="table">
+        <caption class="sr-only">Component architecture in the HABOT system</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Variants</th><th scope="col">States</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Button</th><td>Primary, secondary, tertiary, destructive; with or without icon</td><td>Default, hover, focused, loading (“Saving…”), confirm (“Tap again to confirm”)</td></tr>
+          <tr><th scope="row">Select / text input</th><td>Select, single line, multi line with counter</td><td>Empty, filled, focused, error with message (“Insufficient balance”)</td></tr>
+          <tr><th scope="row">Status chip</th><td>Approved, pending, rejected, in progress, draft</td><td>Tint + text colour per status</td></tr>
+          <tr><th scope="row">Navigation</th><td>Top app bar, bottom navigation (3 tabs), segmented control, module chips</td><td>Selected, unselected, with notification dot</td></tr>
+          <tr><th scope="row">Feedback</th><td>Toast, banner, dialog, bottom sheet</td><td>Success, error with Retry, Undo; info, error, warning</td></tr>
+          <tr><th scope="row">System states</th><td>Empty, error, offline, locked</td><td>Each with title, body and one action</td></tr>
+        </tbody>
+      </table></div>
+      <p class="more"><Key label="See the HABOT CONNECT case study →" fn="→" tone="blue" href={url('work/habot-connect/')} /></p>
+    </section>
+
+    <!-- THIS SITE -->
+    <section id="this-site" class="chapter" aria-labelledby="h-site">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">02</span><div><p class="pixel c-blue">Live code · this website</p><h2 id="h-site" class="h1">A design system you can inspect</h2><p class="lead">This site is built from the token file <code>src/styles/tokens.css</code>, mirrored from the Figma variables of the portfolio design. Names follow one pattern: <code>--as-&lbrace;category&rbrace;-&lbrace;role&rbrace;</code>. Everything below is rendered live from those tokens.</p></div></header>
+      <div class="swatches">{siteTokens.map(([v, n]) => (
+        <div class="swatch"><span class="swatch__chip" style={`background:var(${v})`}></span><strong>{n}</strong><span class="mono small">{v}</span></div>
+      ))}</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <p class="pixel c-blue">Key — 4 tones × 2 sizes</p>
+          <div class="demo-row"><Key label="Neutral" fn="N" href="#this-site" /><Key label="Yellow" fn="Y" tone="yellow" href="#this-site" /><Key label="Blue" fn="B" tone="blue" href="#this-site" /><Key label="Red" fn="R" tone="red" href="#this-site" /></div>
+          <div class="demo-row"><Key label="Small" size="sm" href="#this-site" /><Key label="Small blue" size="sm" tone="blue" href="#this-site" /></div>
+          <p class="muted small">States: rest, hover (the key rises), pressed (it sinks to 1 px), focus ring. Minimum height 44 px.</p>
+        </div>
+        <div class="card">
+          <p class="pixel c-blue">Chips and status</p>
+          <div class="demo-row"><span class="chip">Default</span><span class="chip chip--outline">Outline</span><span class="chip chip--ink">Ink</span><span class="chip chip--tool">Tool</span></div>
+          <div class="demo-row"><span class="status status--done">Done</span><span class="status status--none">Not done</span><span class="status status--hypothesis">Hypothesis</span><span class="status status--planned">Planned</span></div>
+          <p class="muted small">Status always pairs colour with a word and a dot, never colour alone.</p>
+        </div>
+        <form class="card demo-form" novalidate onsubmit="return false">
+          <p class="pixel c-blue">Form field — default and error</p>
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" autocomplete="name" placeholder="e.g. Asha Verma" /></div>
+          <div class="field field--error"><label for="f-mail">Work email</label><input id="f-mail" type="email" value="asha@" aria-invalid="true" aria-describedby="f-mail-err" /><p id="f-mail-err" class="field__error"><span aria-hidden="true">!</span> Enter an email like name@company.com</p></div>
+          <p class="muted small">Visible labels tied to inputs; the error is linked with <code>aria-describedby</code> and written in words.</p>
+        </form>
+        <div class="card">
+          <p class="pixel c-blue">Measured contrast (site tokens)</p>
+          <ul class="contrast-list">{siteContrast.map(([n, r]) => <li><span>{n}</span><span class="mono">{r.toFixed(2)} : 1</span><span class={`status ${r >= 4.5 ? 'status--done' : 'status--none'}`}>{r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section id="accessibility" class="chapter" aria-labelledby="h-a11y">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">03</span><div><p class="pixel c-blue">Accessibility</p><h2 id="h-a11y" class="h1">How the systems handle accessibility</h2><p class="lead">What is built in, and where you can see it.</p></div></header>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Area</th><th scope="col">How it is handled</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>{a11y.map(([a, h, e]) => <tr><th scope="row">{a}</th><td>{h}</td><td>{e}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    <!-- CONCEPTS -->
+    <section id="concepts" class="chapter" aria-labelledby="h-concepts">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">04</span><div><p class="pixel c-blue">Concept projects · not shipped</p><h2 id="h-concepts" class="h1">Systems built for concept case studies</h2><p class="lead">Each concept has its own foundations board in Figma. They show how I structure tokens and components, but none of them is a production system.</p></div></header>
+      <div class="grid grid--2">{concepts.map((s) => (
+        <div class="concept-ds">
+          <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(`assets/${s.slug}/foundations.webp`)} class="zoom" data-viewer={`${s.name} · design-system foundations (concept)`} aria-label={`Open the ${s.name} design-system board`}><img class="board board--tall" src={url(`assets/${s.slug}/foundations.webp`)} alt={`${s.name} design-system foundations board`} loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span></a></Window>
+          <p><strong>{s.name}</strong> <span class="kind__badge kind__badge--concept">Concept</span></p>
+          <p class="muted">{s.ch3.dsNote}</p>
+          <a class="text-link" href={url(`work/${s.slug}/`)}>Read the {s.name} case study →</a>
+        </div>
+      ))}</div>
+    </section>
+  </div>
+  <Viewer />
+</Base>
+
+<style>
+  .ds-page { display: flex; flex-direction: column; gap: clamp(72px, 9vw, 120px); padding-block: 56px 120px; }
+  .ds-hero { display: flex; flex-direction: column; gap: 16px; }
+  .ds-hero__title { font-size: clamp(44px, 6vw, 80px); }
+  .ds-kinds { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ds-kinds a { font-weight: 600; }
+  .kind__badge--live { background: var(--as-system-blue-soft); color: var(--as-system-blue-shade); }
+  code { font-family: var(--font-mono); font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--as-bg-chrome); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .swatch { display: flex; flex-direction: column; gap: 4px; }
+  .swatch__chip { height: 72px; border-radius: 12px; border: 1.5px solid var(--as-border-ink); margin-bottom: 6px; }
+  .trios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 899px) { .trios { grid-template-columns: 1fr; } }
+  .trio__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .trio__list .mono { margin-left: auto; font-size: 13px; }
+  .trio__list li { display: flex; align-items: center; gap: 8px; }
+  .trio__dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid transparent; flex: none; }
+  .trio__badge { align-self: flex-start; padding: 3px 12px; border: 1.5px solid; border-radius: 999px; background: #fff; font-weight: 600; font-size: 14px; }
+  .pair__dot { width: 14px; height: 14px; border-radius: 50%; }
+  .pair { display: inline-grid; place-items: center; width: 40px; height: 28px; border-radius: 6px; font-weight: 700; border: 1px solid var(--as-border-default); }
+  .board { display: block; width: 100%; height: 340px; object-fit: contain; background: #f5f6f8; }
+  .board--tall { object-fit: cover; object-position: top; }
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .demo-form .field { display: flex; flex-direction: column; gap: 6px; }
+  .demo-form label { font-weight: 600; font-size: 15px; }
+  .demo-form input { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--as-border-ink); border-radius: 10px; font: inherit; background: #fff; }
+  .demo-form input:focus-visible { outline: 3px solid var(--as-system-blue); outline-offset: 1px; }
+  .field--error input { border-color: var(--as-red-ink); background: #fdf0ef; }
+  .field__error { display: flex; align-items: center; gap: 8px; color: var(--as-red-ink); font-size: 14px; font-weight: 500; }
+  .field__error span { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--as-red-ink); color: #fff; font-size: 12px; font-weight: 700; }
+  .contrast-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .contrast-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--as-border-default); }
+  .contrast-list li > span:first-child { flex: 1 1 180px; }
+  .concept-ds { display: flex; flex-direction: column; gap: 10px; }
+  .text-link { font-weight: 600; color: var(--as-system-blue-shade); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+  .more { display: flex; justify-content: center; }
+</style>

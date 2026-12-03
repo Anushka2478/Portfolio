@@ -2,7 +2,7 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--sticky-top, 52px) + 16px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--as-bg-desktop); color: var(--as-text-primary);
   font-family: var(--font-ui); font-size: var(--type-body); line-height: 1.55;
@@ -32,16 +32,37 @@ button { font: inherit; color: inherit; }
 .c-green { color: #157a2a; }
 
 /* ---------- OS menu bar + footer ---------- */
-.os-bar { display: flex; align-items: center; gap: 22px; padding: 10px 28px; background: var(--as-bg-chrome); font-size: 14px; color: var(--as-text-secondary); }
-.os-bar .brand { font-family: var(--font-pixel); color: var(--as-system-blue); font-size: 13px; }
+/* The OS menu bar is the site's main navigation: same place, same items, on every page. */
+.os-bar { --osbar-h: 52px; position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 20px; min-height: var(--osbar-h); padding: 0 28px; background: rgba(238,240,244,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--as-border-default); font-size: 14px; color: var(--as-text-secondary); }
+.os-bar .brand { font-family: var(--font-pixel); color: var(--as-system-blue); font-size: 13px; flex: none; }
 .brand--home { text-decoration: none; border-radius: 4px; padding: 2px 4px; margin: -2px -4px; transition: background-color 150ms ease-out, color 150ms ease-out; }
 .brand--home:hover { background: var(--as-system-blue); color: #fff; }
-.os-bar .menu { display: flex; gap: 22px; }
-.os-bar .status { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--as-text-tertiary); display: flex; align-items: center; gap: 8px; }
+.os-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.os-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--as-text-primary); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.os-nav a:hover { background: #fff; }
+.os-nav a[aria-current='page'] { background: var(--as-bg-ink); color: #fff; }
+.os-bar .status { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--as-text-tertiary); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .os-bar .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--as-traffic-green); }
-@media (max-width: 767px) { .os-bar { padding: 10px 16px; } .os-bar .menu { display: none; } }
-.site-footer { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 20px 28px; background: var(--as-bg-chrome); font-family: var(--font-mono); font-size: 13px; color: var(--as-text-tertiary); }
+.os-resume { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1.5px solid var(--as-border-ink); border-radius: 10px; background: var(--as-folder-yellow); color: var(--as-text-primary); font-weight: 600; text-decoration: none; box-shadow: 0 2px 0 var(--as-border-ink); }
+.os-resume:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--as-border-ink); }
+@media (max-width: 1100px) { .os-bar .status { display: none; } .os-resume { margin-left: auto; } }
+@media (max-width: 899px) {
+  .os-bar { position: static; flex-wrap: wrap; row-gap: 0; padding: 8px 16px 0; }
+  .os-nav { order: 3; flex-basis: 100%; margin: 4px -16px 0; overflow-x: auto; scrollbar-width: none; }
+  .os-nav::-webkit-scrollbar { display: none; }
+  .os-nav ul { padding: 0 12px 6px; }
+  .os-nav a { padding: 0 10px; }
+}
+.site-footer { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--as-bg-chrome); font-family: var(--font-mono); font-size: 13px; color: var(--as-text-secondary); }
+.site-footer__row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
 .site-footer .brand { font-family: var(--font-pixel); color: var(--as-system-blue); }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.site-footer a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--as-text-primary); }
+.site-footer__contact { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+#main:focus { outline: none; }
+/* Sticky in-page headers sit under the sticky OS bar on wide screens. */
+:root { --sticky-top: 52px; }
+@media (max-width: 899px) { :root { --sticky-top: 0px; } }
 
 /* ---------- Key (mechanical keycap) ---------- */
 .key {
@@ -166,3 +187,10 @@ button { font: inherit; color: inherit; }
   .browser__bar { padding: 7px 10px; border-bottom-width: 1px; }
   .browser__bar .window__dots span { width: 8px; height: 8px; }
 }
+
+/* Very narrow screens: long key labels wrap instead of pushing the page sideways. */
+@media (max-width: 479px) { .key__cap { white-space: normal; } .key { max-width: 100%; } }
+.grid > * { min-width: 0; }
+.window__path { min-width: 0; }
+@media (max-width: 899px) { .os-nav a { font-size: 15px; padding: 0 9px; } .os-nav li:first-child { display: none; } }
+.key--blue .key__fn { opacity: 1; }

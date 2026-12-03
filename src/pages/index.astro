@@ -5,37 +5,35 @@ import Character from '../components/Character.astro';
 import Window from '../components/Window.astro';
 import Folder from '../components/Folder.astro';
 import { stories } from '../data/stories';
+import { PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, EXPERIENCE, EDUCATION } from '../data/site';
 import { url, hasAsset } from '../lib/asset';
 
-const skills = ['Product thinking', 'UX research', 'Interaction design', 'Design systems', 'Design tokens', 'Figma Variables', 'Mobile-first', 'Accessibility (WCAG)', 'Information architecture', 'Prototyping', 'Developer handoff', 'AI-assisted design', 'UX writing'];
-const GMAIL = 'https://mail.google.com/mail/?view=cm&fs=1&to=anushkasrivastava.2478@gmail.com&su=Hello%20from%20your%20portfolio';
-const LINKEDIN = 'https://www.linkedin.com/in/anushka-srivastava-010a69297/';
+const specialisms = ['Product design', 'Enterprise UX & SaaS', 'UX architecture', 'Design systems', 'Dashboard design', 'AI-assisted design workflows', 'Developer collaboration'];
+const skills = ['UX architecture', 'Information architecture', 'Interaction design', 'Design systems', 'Design tokens', 'Figma Variables', 'Dashboard design', 'Enterprise UX', 'Accessibility (WCAG)', 'Prototyping', 'Developer handoff', 'AI-assisted design', 'UX writing'];
 const shot = (app: string, k: string) => `assets/${app}/${k}.webp`;
-const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Anushka Srivastava', jobTitle: 'User Interface Designer / User Experience Designer', address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressCountry: 'IN' }, sameAs: [LINKEDIN] };
+const n2 = (n: number) => String(n).padStart(2, '0');
+const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: PROFILE.name, jobTitle: PROFILE.title, worksFor: { '@type': 'Organization', name: PROFILE.company }, address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressCountry: 'IN' }, email: `mailto:${EMAIL}`, sameAs: [LINKEDIN] };
+const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONNECT · colour tokens and status trios'], ['kosh', 'foundations', 'Kosh · tokens and components'], ['relay', 'foundations', 'Relay · materials, motion and components']];
 ---
-<Base title="Anushka Srivastava — User Interface / User Experience Designer" description="A portfolio you explore like a desktop: five product stories, from problem to final UI." jsonld={jsonld}>
-  <header slot="header" class="site-header">
-    <nav class="keys keys--header" aria-label="Sections">
-      <Key label="Creativity" fn="F1" tone="yellow" href="#creativity" data-spy data-shortcut="F1" data-eyes-on="baby" aria-keyshortcuts="F1" />
-      <Key label="Self-Obsessed" fn="F2" tone="blue" href="#self-obsessed" data-spy data-shortcut="F2" aria-keyshortcuts="F2" />
-      <Key label="Please Click" fn="F3" tone="red" href="#please-click" data-spy data-shortcut="F3" data-eyes-on="happy" aria-keyshortcuts="F3" />
-    </nav>
-  </header>
+<Base title={`${PROFILE.name} — ${PROFILE.title} · Enterprise UX, dashboards & design systems`} description={`${PROFILE.name} is a ${PROFILE.title} (${PROFILE.experience}) and ${PROFILE.designation} at ${PROFILE.company}, designing enterprise HRMS products, dashboards and design systems.`} jsonld={jsonld} current="home">
 
   <!-- HERO -->
   <section class="hero container" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr-only">Hi! Hope you are happy. I’m Anushka, your tour guide to this portfolio.</h1>
-    <div class="hero__grid" aria-hidden="true">
-      <p class="hero__line hero__line--l display" style="--i:0">Hi! Hope</p>
-      <p class="hero__line hero__line--r display" style="--i:1">you are <span class="hl">happy</span>.</p>
-      <p class="hero__line hero__line--l display" style="--i:2">I’m Anushka,</p>
-      <p class="hero__line hero__line--r display c-blue" style="--i:3">your tour guide</p>
-      <p class="hero__line hero__line--l display" style="--i:4">to this</p>
-      <p class="hero__line hero__line--r display" style="--i:5">portfolio.</p>
-      <div class="hero__char"><Character size={400} interactive /></div>
+    <div class="hero__copy">
+      <p class="pixel c-blue">ANUSHKA.OS · Portfolio</p>
+      <h1 id="hero-title" class="hero__title display"><span>{PROFILE.name}</span> <span class="hero__role">{PROFILE.title}</span></h1>
+      <p class="hero__pitch">{PROFILE.positioning}</p>
+      <p class="hero__facts"><strong>{PROFILE.designation}</strong> at {PROFILE.company} · {PROFILE.experience} · {PROFILE.location}</p>
+      <ul class="hero__chips" aria-label="Specialisations">{specialisms.map((s) => <li class="chip chip--outline">{s}</li>)}</ul>
+      <div class="hero__ctas">
+        <Key label="View selected work" fn="↓" tone="blue" href={url('#work')} />
+        <Key label="Download resume" fn="PDF" tone="yellow" href={url(RESUME)} download={RESUME_NAME} />
+      </div>
     </div>
-    <p class="hero__sub">Let’s explore a little about me!</p>
-    <a class="scroll-cue" href="#creativity"><span class="scroll-cue__mouse" aria-hidden="true"></span><span class="pixel faint">Scroll down</span></a>
+    <div class="hero__aside">
+      <p class="hero__bubble">Hi! I’m Anushka, your tour guide. Start with my work at HABOT — it’s the real thing.</p>
+      <div class="hero__char"><Character size={340} interactive /></div>
+    </div>
   </section>
 
   <!-- SKILLS -->
@@ -46,32 +44,50 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Anu
     </div>
   </section>
 
-  <!-- CREATIVITY -->
-  <section id="creativity" class="section container" aria-labelledby="cr-title">
+  <!-- WORK -->
+  <section id="work" class="section container" aria-labelledby="work-title">
     <div class="section__head">
-      <p class="pixel c-folder">F1 · Creativity</p>
-      <h2 id="cr-title" class="h1">Things I’ve made</h2>
-      <p class="lead">Five stories, one path. Open a folder to peek inside — or read the whole story.</p>
+      <p class="pixel c-folder">~/anushka/work</p>
+      <h2 id="work-title" class="h1">Selected work</h2>
+      <p class="lead">Professional work first, then five concept case studies. Each one says what I did, what was researched and what was not.</p>
     </div>
-    <Window path="~/anushka/creativity" class="reveal">
-      <div class="path-start">
-        <Character size={92} expression="follow" label="Small illustration of Anushka" />
-        <p class="bubble">Five stories. Start anywhere — I’ll walk you through each one.</p>
-      </div>
+
+    <Window path="~/anushka/work/professional/habot-connect" class="flagship reveal">
+      <a class="flagship__link" href={url('work/habot-connect/')}>
+        <span class="flagship__copy">
+          <span class="kind-badge kind-badge--pro">Professional work · 2025 – present</span>
+          <span class="flagship__name">HABOT CONNECT</span>
+          <span class="flagship__sub">Enterprise HRMS portal and a role-based design-to-development workspace</span>
+          <span class="muted">As {PROFILE.designation}: portal architecture, dashboards, responsive desktop and mobile screens, a shared component system and the handoff process with frontend developers.</span>
+          <span class="chips"><span class="chip">Enterprise UX</span><span class="chip">Dashboards</span><span class="chip">Design system</span><span class="chip">Workflow automation</span></span>
+          <span class="key key--blue key--sm" aria-hidden="true"><span class="key__cap"><span class="key__label">View case study →</span></span></span>
+        </span>
+        <span class="flagship__peek" aria-hidden="true">
+          <img class="flagship__desk" src={url(shot('habot', 'h-dashboard'))} alt="" loading="lazy" decoding="async" width="1600" height="1160" />
+          <img class="flagship__phone" src={url(shot('habot', 'u-teamdash'))} alt="" loading="lazy" decoding="async" width="720" height="2808" />
+        </span>
+      </a>
+    </Window>
+
+    <div class="concepts-head">
+      <h3 class="h2">Concept case studies</h3>
+      <p class="muted">Self-initiated projects with the full process, from problem to prototype. Not built, and not yet tested with users — each study labels its research honestly.</p>
+    </div>
+    <Window path="~/anushka/work/concepts" class="reveal">
       <ol class="story-path">
         {stories.map((s, i) => (
           <li class:list={['stop', i % 2 && 'stop--flip']} style={`--app:${s.color}`}>
             {i > 0 && <svg class="trail" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d={i % 2 ? 'M150 0 C150 60, 850 30, 850 90' : 'M850 0 C850 60, 150 30, 150 90'} /></svg>}
             <div class="stop__folder">
-              <span class="stop__badge" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="stop__badge" aria-hidden="true">{n2(i + 1)}</span>
               <Folder name={s.name} type={s.type} color={s.color} popupId={`pop-${s.slug}`} />
             </div>
             <a class="story-card" href={url(`work/${s.slug}/`)}>
               <span class="story-card__copy">
-                <span class="pixel c-blue">Story {String(i + 1).padStart(2, '0')} · {s.type}</span>
+                <span class="pixel c-blue">Concept {n2(i + 1)} · {s.type}</span>
                 <span class="story-card__name">{s.name}</span>
                 <span class="story-card__hook">{s.hook}</span>
-                <span class="key key--blue key--sm" aria-hidden="true"><span class="key__cap"><span class="key__label">Read the story →</span></span></span>
+                <span class="key key--blue key--sm" aria-hidden="true"><span class="key__cap"><span class="key__label">View case study →</span></span></span>
               </span>
               <span class:list={['story-card__peek', s.platform === 'phone' && 'is-phone']}>
                 {hasAsset(shot(s.slug, s.heroShots[0])) ? <img src={url(shot(s.slug, s.heroShots[0]))} alt="" loading="lazy" /> : <span class="img-missing" />}
@@ -86,124 +102,176 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Anu
   {stories.map((s) => (
     <dialog id={`pop-${s.slug}`} class="popup" aria-labelledby={`pop-${s.slug}-title`} style={`--app:${s.color}`}>
       <div class="window popup__window">
-        <div class="window__bar"><span class="window__dots"><button class="popup__close" data-close aria-label="Close preview"></button><span></span><span></span></span><span class="window__path">{s.popup.path}</span></div>
+        <div class="window__bar"><span class="window__dots"><button class="popup__close" data-close aria-label="Close preview"></button><span></span><span></span></span><span class="window__path">{s.popup.path.replace('creativity', 'work/concepts')}</span></div>
         <div class="popup__body">
           <div class="popup__collage" aria-hidden="true">
             {s.popup.collage.map((k, j) => <span class={`tile tile--${j + 1}`}>{hasAsset(shot(s.slug, k)) ? <img src={url(shot(s.slug, k))} alt="" loading="lazy" /> : null}</span>)}
             <span class="tape"></span>
           </div>
           <div class="popup__info">
-            <span class="chip chip--outline"><span class="dot" style="background:var(--app)"></span>{s.type}</span>
+            <span class="chip chip--outline"><span class="dot" style="background:var(--app)"></span>Concept · {s.type}</span>
             <h3 id={`pop-${s.slug}-title`} class="display popup__title">{s.name}</h3>
             <p class="muted">{s.desc}</p>
             <div class="chips">{s.popup.tags.map((t) => <span class="chip">{t}</span>)}</div>
-            <div class="popup__actions"><Key label="Take full tour →" fn="⏎" tone="blue" href={url(`work/${s.slug}/`)} /><span class="mono faint" style="font-size:13px">esc to close</span></div>
+            <div class="popup__actions"><Key label="View case study →" fn="⏎" tone="blue" href={url(`work/${s.slug}/`)} /><span class="mono faint" style="font-size:13px">esc to close</span></div>
           </div>
         </div>
       </div>
     </dialog>
   ))}
 
-  <!-- SELF-OBSESSED -->
-  <section id="self-obsessed" class="section section--subtle" aria-labelledby="me-title">
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section section--subtle" aria-labelledby="xp-title">
     <div class="container">
       <div class="section__head">
-        <p class="pixel c-blue">F2 · Self-Obsessed</p>
-        <h2 id="me-title" class="h1">A little about me</h2>
+        <p class="pixel c-blue">~/anushka/experience</p>
+        <h2 id="xp-title" class="h1">Experience</h2>
+        <p class="lead">{PROFILE.experience} designing dashboard-heavy SaaS, HRMS tools, mobile apps and websites.</p>
       </div>
-      <Window path="~/anushka/self-obsessed/about-me.txt" class="reveal">
-        <div class="about">
-          <div class="about__portrait"><Character size={220} expression="happy" label="Illustration of Anushka laughing" /></div>
-          <div class="about__copy">
-            <p class="about__intro">I’m a User Interface / User Experience Designer from Lucknow with 3+ years of designing dashboard-heavy SaaS, HRMS tools, mobile apps and websites.</p>
-            <p class="lead">I sit right between design and engineering — I build design systems in Figma and work with developers to turn them into components that actually ship.</p>
-          </div>
-        </div>
-        <div class="grid grid--4 about__cards">
-          <div class="card card--soft"><span class="pixel c-blue">● Now</span><strong>Deputy Team Lead – UX Engineering</strong><p class="muted small">HABOT CONNECT · 2025 – present. UI/UX for the HRMS Portal and internal workflow tools; swapping manual steps for automated ones.</p></div>
-          <div class="card card--soft"><span class="pixel c-folder">● Proud of</span><strong>30% faster delivery</strong><p class="muted small">After I brought AI-assisted tools — Figma AI, Gemini, ChatGPT — into our design process. Documented.</p></div>
-          <div class="card card--soft"><span class="pixel c-red">● Before</span><strong>Team manager, freelancer, intern</strong><p class="muted small">Subtrack Owner & Team Manager (2024–25), freelance UI/UX designer (2022–24), and two design internships.</p></div>
-          <div class="card card--soft"><span class="pixel c-green">● Studied</span><strong>B.Com, Accounts & Maths</strong><p class="muted small">Lucknow University. Class 12 at City Montessori School, Lucknow.</p></div>
-        </div>
-        <div class="toolbox"><span class="mono faint">On my desktop:</span>{['Figma', 'Framer', 'WordPress', 'Figma AI', 'Gemini', 'ChatGPT'].map((t) => <span class="chip chip--tool">{t}</span>)}</div>
+      <Window path="~/anushka/experience/timeline.log" class="reveal">
+        <ol class="xp">
+          {EXPERIENCE.map((x) => (
+            <li class:list={['xp__item', x.current && 'is-current']}>
+              <span class="xp__dot" aria-hidden="true"></span>
+              <div class="xp__head"><h3 class="xp__role">{x.role}</h3>{x.org && <span class="xp__org">{x.org}</span>}{x.when && <span class="mono faint xp__when">{x.when}</span>}</div>
+              <ul class="xp__points">{x.points.map((p) => <li>{p}</li>)}</ul>
+              {x.current && <a class="xp__link" href={url('work/habot-connect/')}>See the HABOT CONNECT case study →</a>}
+            </li>
+          ))}
+        </ol>
+        <div class="edu"><p class="pixel c-green">Education</p>{EDUCATION.map(([d, s]) => <p><strong>{d}</strong> · <span class="muted">{s}</span></p>)}</div>
       </Window>
     </div>
   </section>
 
-  <!-- PLEASE CLICK -->
-  <section id="please-click" class="section container" aria-labelledby="ct-title">
-    <p class="pixel c-red center">F3 · Please Click</p>
-    <Window path="~/anushka/please-click/contact" class="contact reveal">
-      <h2 id="ct-title" class="display contact__title">Contact / Connect.</h2>
+  <!-- DESIGN SYSTEMS -->
+  <section id="design-systems" class="section container" aria-labelledby="ds-title">
+    <div class="section__head">
+      <p class="pixel c-folder">~/anushka/design-systems</p>
+      <h2 id="ds-title" class="h1">Design systems</h2>
+      <p class="lead">Tokens, components with their states, and accessibility checks — from my professional work, my concepts and this site’s own code.</p>
+    </div>
+    <ul class="ds-thumbs reveal">
+      {dsThumbs.map(([app, k, label]) => (
+        <li><a class="ds-thumb" href={url('design-systems/')}><span class="ds-thumb__img">{hasAsset(shot(app, k)) && <img src={url(shot(app, k))} alt="" loading="lazy" decoding="async" />}</span><span class="ds-thumb__label">{label}</span></a></li>
+      ))}
+    </ul>
+    <p class="center"><Key label="Open the design-systems showcase →" fn="DS" tone="yellow" href={url('design-systems/')} /></p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section--subtle" aria-labelledby="me-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="pixel c-blue">~/anushka/about</p>
+        <h2 id="me-title" class="h1">About me</h2>
+      </div>
+      <Window path="~/anushka/about/about-me.txt" class="reveal">
+        <div class="about">
+          <div class="about__portrait"><Character size={220} expression="happy" label="Illustration of Anushka laughing" /></div>
+          <div class="about__copy">
+            <p class="about__intro">I’m a {PROFILE.title} with {PROFILE.experience} of experience, currently {PROFILE.designation} at {PROFILE.company}.</p>
+            <p class="lead">I work where design meets engineering: I structure complex HR and operations workflows into clear interfaces, build the Figma design system behind them, and work with developers until the components ship. A commerce, accounts and mathematics background makes me comfortable with data-heavy screens.</p>
+          </div>
+        </div>
+        <div class="grid grid--3 about__cards">
+          <div class="card card--soft"><span class="pixel c-blue">● Portal architecture</span><p class="muted small">Module maps, navigation and role-based views for an enterprise HRMS portal.</p></div>
+          <div class="card card--soft"><span class="pixel c-blue">● Dashboard design</span><p class="muted small">Dense, scannable dashboards for employees, managers and delivery leads.</p></div>
+          <div class="card card--soft"><span class="pixel c-blue">● Component libraries</span><p class="muted small">Shared masters with states, foundations for colour and type, and token sync with code.</p></div>
+          <div class="card card--soft"><span class="pixel c-folder">● Engineering collaboration</span><p class="muted small">Handoff checklists, screen notes with data needs, and reviews with frontend developers.</p></div>
+          <div class="card card--soft"><span class="pixel c-folder">● Process improvement</span><p class="muted small">Replaced manual workflow steps with automated ones; brought AI-assisted tools into the team’s design process.</p></div>
+          <div class="card card--soft"><span class="pixel c-folder">● Team leadership</span><p class="muted small">Plan and review the design team’s work, manage timelines and explain design decisions to stakeholders.</p></div>
+        </div>
+        <div class="toolbox"><span class="mono faint">On my desktop:</span>{['Figma', 'Figma AI', 'Framer', 'WordPress', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'].map((t) => <span class="chip chip--tool">{t}</span>)}</div>
+      </Window>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container" aria-labelledby="ct-title">
+    <Window path="~/anushka/contact" class="contact reveal">
+      <h2 id="ct-title" class="display contact__title">Let’s talk.</h2>
+      <p class="lead contact__lead">Hiring for a UI/UX or product design role? Email me or connect on LinkedIn — my resume is one click away.</p>
       <div class="contact__keys">
-        <a class="key contact-key" href={GMAIL} target="_blank" rel="noopener">
-          <span class="key__cap"><span class="contact-key__icon" style="background:var(--as-traffic-red)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="key__label">Gmail</span><span class="contact-key__enter" aria-hidden="true">⏎</span><span class="sr-only"> — write to Anushka (opens in a new tab)</span></span>
+        <a class="key contact-key" href={MAILTO}>
+          <span class="key__cap"><span class="contact-key__icon" style="background:var(--as-traffic-red)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="key__label">Email me</span><span class="contact-key__enter" aria-hidden="true">⏎</span></span>
         </a>
         <a class="key contact-key" href={LINKEDIN} target="_blank" rel="noopener">
-          <span class="key__cap"><span class="contact-key__icon" style="background:var(--as-system-blue)"><b aria-hidden="true">in</b></span><span class="key__label">LinkedIn</span><span class="contact-key__enter" aria-hidden="true">⏎</span><span class="sr-only"> — Anushka’s profile (opens in a new tab)</span></span>
+          <span class="key__cap"><span class="contact-key__icon" style="background:var(--as-system-blue)"><b aria-hidden="true">in</b></span><span class="key__label">LinkedIn</span><span class="contact-key__enter" aria-hidden="true">⏎</span><span class="sr-only"> (opens in a new tab)</span></span>
+        </a>
+        <a class="key contact-key" href={url(RESUME)} download={RESUME_NAME}>
+          <span class="key__cap"><span class="contact-key__icon" style="background:var(--as-folder-yellow)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1c1f26" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></span><span class="key__label">Resume</span><span class="contact-key__enter" aria-hidden="true">PDF</span></span>
         </a>
       </div>
+      <p class="mono contact__email"><a href={MAILTO}>{EMAIL}</a></p>
       <div class="thanks">
         <span class="thanks__avatar"><Character size={128} expression="happy" label="" /></span>
-        <p class="display thanks__text">Thank you for visiting!!</p>
+        <p class="display thanks__text">Thank you for visiting!</p>
       </div>
     </Window>
   </section>
 </Base>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--as-border-default); }
-  .keys--header { display: flex; justify-content: center; gap: 24px; padding: 12px 16px 18px; }
-  @media (max-width: 767px) { .keys--header { gap: 8px; padding: 10px 8px 14px; } }
-
-  .hero { padding-top: clamp(32px, 5vw, 64px); padding-bottom: 48px; text-align: center; }
-  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: repeat(3, auto); align-items: center; column-gap: 28px; row-gap: clamp(8px, 3vw, 64px); }
-  .hero__line { font-size: clamp(30px, 3.9vw, 60px); white-space: nowrap; animation: rise 600ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
-  .hero__line--l { grid-column: 1; text-align: right; }
-  .hero__line--r { grid-column: 3; text-align: left; }
-  .hero__char { grid-column: 2; grid-row: 1 / 4; width: clamp(240px, 24vw, 360px); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: clamp(40px, 6vw, 80px); padding-bottom: 56px; }
+  .hero__copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .hero__title { display: flex; flex-direction: column; gap: 4px; font-size: clamp(40px, 5.6vw, 80px); animation: rise 600ms var(--ease-out) both; }
+  .hero__role { color: var(--as-system-blue); font-size: .62em; }
+  .hero__pitch { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; max-width: 34ch; }
+  .hero__facts { color: var(--as-text-secondary); }
+  .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 6px; }
+  .hero__aside { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .hero__bubble { max-width: 320px; padding: 14px 18px; border: 1.5px solid var(--as-border-ink); border-radius: 20px 20px 20px 4px; background: var(--as-folder-paper); font-weight: 500; font-size: 15px; align-self: flex-start; }
+  .hero__char { width: clamp(220px, 26vw, 340px); }
   .hero__char :global(.character) { width: 100%; }
-  .hl { background: linear-gradient(var(--as-folder-yellow), var(--as-folder-yellow)) no-repeat 0 85% / 100% 0.28em; animation: draw 500ms 400ms var(--ease-out) both; }
-  .hero__sub { margin-top: 24px; font-size: 24px; font-weight: 600; color: var(--as-text-secondary); }
-  .scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 16px; text-decoration: none; }
-  .scroll-cue__mouse { width: 24px; height: 38px; border: 2px solid var(--as-text-primary); border-radius: 12px; position: relative; }
-  .scroll-cue__mouse::after { content: ''; position: absolute; left: 50%; top: 8px; width: 2.4px; height: 7px; margin-left: -1.2px; border-radius: 2px; background: var(--as-text-primary); animation: nudge 1.6s ease-in-out 2; }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-  @keyframes draw { from { background-size: 0 0.28em; } }
-  @keyframes nudge { 50% { transform: translateY(6px); } }
   @media (max-width: 899px) {
-    .hero__grid { grid-template-columns: 1fr; row-gap: 4px; }
-    .hero__line--l, .hero__line--r { grid-column: 1; text-align: center; white-space: normal; }
-    .hero__char { grid-column: 1; grid-row: 3; width: min(280px, 70vw); margin: 12px auto; }
-    .hero__line:nth-of-type(1) { grid-row: 1; } .hero__line:nth-of-type(2) { grid-row: 2; }
-    .hero__line:nth-of-type(3) { grid-row: 4; } .hero__line:nth-of-type(4) { grid-row: 5; }
-    .hero__line:nth-of-type(5) { grid-row: 6; } .hero__line:nth-of-type(6) { grid-row: 7; }
-    .hero__sub { font-size: 18px; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+    .hero__aside { flex-direction: row; align-items: flex-end; }
+    .hero__char { width: 120px; flex: none; }
+    .hero__bubble { font-size: 14px; }
   }
 
-  .marquee { background: var(--as-system-blue); border-block: 1.5px solid var(--as-border-ink); overflow: hidden; padding: 26px 0; }
+  .marquee { background: var(--as-system-blue); border-block: 1.5px solid var(--as-border-ink); overflow: hidden; padding: 22px 0; }
   .marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
   .marquee:hover .marquee__track { animation-play-state: paused; }
   .marquee__group { display: flex; gap: 28px; padding-right: 28px; }
-  .marquee__item { display: inline-flex; align-items: center; gap: 28px; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); color: #fff; white-space: nowrap; }
+  .marquee__item { display: inline-flex; align-items: center; gap: 28px; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 28px); color: #fff; white-space: nowrap; }
   .marquee__star { color: var(--as-folder-yellow); font-size: 0.8em; }
   @keyframes marquee { to { transform: translateX(-50%); } }
 
-  .section { padding-block: clamp(64px, 8vw, 120px); }
+  .section { padding-block: clamp(64px, 8vw, 112px); scroll-margin-top: 40px; }
   .section--subtle { background: var(--as-bg-subtle); }
   .section__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 32px; }
-  .center { text-align: center; margin-bottom: 24px; }
+  .section__head .lead { max-width: 60ch; }
+  .center { text-align: center; display: flex; justify-content: center; margin-top: 28px; }
   .small { font-size: 15px; }
 
-  .path-start { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
-  .bubble { max-width: 300px; padding: 14px 18px; border: 1.5px solid var(--as-border-ink); border-radius: 20px 20px 20px 4px; background: #fff; font-weight: 500; font-size: 15px; }
+  :global(.flagship) { margin-bottom: 56px; }
+  :global(.flagship .window__body) { padding: 0; }
+  .flagship__link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; padding: clamp(20px, 3vw, 40px); text-decoration: none; color: inherit; }
+  .flagship__link:hover .flagship__desk { transform: translateY(-4px); }
+  .flagship__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .kind-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--as-border-ink); font-weight: 600; font-size: 13px; }
+  .kind-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .kind-badge--pro { background: #e7f5ea; color: #157a2a; }
+  .flagship__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1.02; }
+  .flagship__sub { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; }
+  .flagship__peek { position: relative; display: block; padding: 0 60px 40px 0; }
+  .flagship__desk { display: block; width: 100%; height: auto; border: 1.5px solid var(--as-border-ink); border-radius: 12px; box-shadow: 0 16px 32px rgba(28,31,38,.14); transition: transform 200ms var(--ease-out); }
+  .flagship__phone { position: absolute; right: 0; bottom: 0; width: 26%; height: auto; aspect-ratio: 280 / 520; object-fit: cover; object-position: top; border: 5px solid var(--as-bg-ink); border-radius: 22px; background: #fff; box-shadow: 0 16px 32px rgba(28,31,38,.2); }
+  @media (max-width: 899px) { .flagship__link { grid-template-columns: 1fr; } .flagship__peek { padding: 0 40px 30px 0; } }
+
+  .concepts-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
   .story-path { list-style: none; margin: 0; padding: 0; }
   .stop { position: relative; display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; padding-top: 24px; }
   .stop--flip { grid-template-columns: 1fr 300px; }
   .stop--flip .stop__folder { order: 2; }
   .stop__folder { position: relative; display: flex; justify-content: center; padding-top: 28px; }
   .stop__badge { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--app); border: 2px solid var(--as-border-ink); font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: #fff; z-index: 3; }
-  .stop:nth-child(3) .stop__badge, .stop:nth-child(5) .stop__badge { color: var(--as-text-primary); }
+  .stop:nth-child(4) .stop__badge, .stop:nth-child(5) .stop__badge { color: var(--as-text-primary); }
+  .stop:nth-child(2) .stop__badge { background: var(--as-system-blue); }
   .trail { display: block; width: 100%; height: 72px; margin-bottom: -16px; }
   .trail path { fill: none; stroke: var(--as-folder-shade); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .stop .trail { grid-column: 1 / -1; }
@@ -245,22 +313,45 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Anu
   .popup__actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
   @media (max-width: 899px) { .popup__body { grid-template-columns: 1fr; padding: 20px; gap: 20px; } .popup__collage { height: 240px; } .popup__title { font-size: 36px; } }
 
+  .xp { list-style: none; margin: 0; padding: 0 0 0 28px; border-left: 2px solid var(--as-border-ink); display: flex; flex-direction: column; gap: 32px; }
+  .xp__item { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .xp__dot { position: absolute; left: -38px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--as-border-ink); }
+  .is-current .xp__dot { background: var(--as-traffic-green); }
+  .xp__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .xp__role { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; }
+  .xp__org { font-weight: 600; }
+  .xp__when { font-size: 14px; }
+  .xp__points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--as-text-secondary); }
+  .xp__link { align-self: flex-start; font-weight: 600; color: var(--as-system-blue-shade); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+  .edu { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--as-border-default); display: flex; flex-direction: column; gap: 6px; }
+
+  .ds-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 899px) { .ds-thumbs { grid-template-columns: 1fr; } }
+  .ds-thumb { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; }
+  .ds-thumb__img { display: block; aspect-ratio: 16 / 10; border: 1.5px solid var(--as-border-ink); border-radius: 14px; overflow: hidden; background: var(--as-bg-subtle); transition: transform 200ms var(--ease-out); }
+  .ds-thumb:hover .ds-thumb__img { transform: translateY(-4px); }
+  .ds-thumb__img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .ds-thumb__label { font-weight: 600; font-size: 15px; }
+
   .about { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
   .about__portrait { width: 220px; height: 286px; border: 1.5px solid var(--as-border-ink); border-radius: 20px; background: var(--as-folder-paper); overflow: hidden; }
   .about__intro { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2vw, 28px); line-height: 1.25; margin-bottom: 16px; }
   .about__cards { margin-top: 32px; }
   .toolbox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; font-size: 14px; }
-  @media (max-width: 767px) { .about { grid-template-columns: 1fr; gap: 20px; } .about__portrait { margin-inline: auto; } }
+  @media (max-width: 767px) { .about { grid-template-columns: 1fr; gap: 20px; } .about__portrait { margin-inline: auto; width: 160px; height: 200px; } }
 
-  .contact { max-width: 1000px; margin-inline: auto; }
-  .contact :global(.window__body) { display: flex; flex-direction: column; align-items: center; gap: 32px; padding-block: 56px; text-align: center; }
+  :global(.contact) { max-width: 1000px; margin-inline: auto; }
+  :global(.contact .window__body) { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-block: 56px; text-align: center; }
   .contact__title { font-size: clamp(36px, 5vw, 64px); }
-  .contact__keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+  .contact__lead { max-width: 52ch; }
+  .contact__keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
   .contact-key .key__cap { gap: 14px; padding-left: 16px; padding-right: 18px; }
   .contact-key .key__label { font-size: 20px; }
   .contact-key__icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; border: 1.5px solid var(--as-border-ink); color: #fff; font-weight: 600; }
-  .contact-key__enter { margin-left: 24px; font-family: var(--font-mono); color: var(--as-text-tertiary); }
+  .contact-key__enter { margin-left: 18px; font-family: var(--font-mono); color: var(--as-text-tertiary); font-size: 13px; }
+  .contact__email a { color: var(--as-text-primary); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .thanks { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
   .thanks__avatar { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; background: var(--as-folder-yellow); border: 1.5px solid var(--as-border-ink); }
   .thanks__text { font-size: clamp(28px, 3.4vw, 44px); }
+  @media (max-width: 767px) { .thanks__avatar { width: 88px; height: 88px; } }
 </style>
