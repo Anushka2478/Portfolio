@@ -306,7 +306,7 @@ const navyRatio = ((1 + 0.05) / (lum('#0B2E57') + 0.05)).toFixed(2);
   .flagship__sub { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; }
   .flagship__peek { position: relative; display: block; padding: 0 60px 40px 0; }
   .flagship__desk { display: block; width: 100%; height: auto; border: 1.5px solid var(--as-border-ink); border-radius: 12px; box-shadow: 0 16px 32px rgba(28,31,38,.14); transition: transform 200ms var(--ease-out); }
-  .flagship__phone { position: absolute; right: 0; bottom: 0; width: 26%; height: auto; aspect-ratio: 280 / 520; object-fit: cover; object-position: top; border: 5px solid var(--as-bg-ink); border-radius: 22px; background: #fff; box-shadow: 0 16px 32px rgba(28,31,38,.2); }
+  .flagship__phone { position: absolute; right: 0; bottom: 0; width: 26%; height: auto; aspect-ratio: 280 / 520; object-fit: cover; object-position: top; border: 3px solid var(--as-device-frame); border-radius: 10px; background: #fff; box-shadow: 0 16px 32px rgba(28,31,38,.2); }
   @media (max-width: 899px) { .flagship__link { grid-template-columns: 1fr; } .flagship__peek { padding: 0 40px 30px 0; } }
 
   .concepts-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
@@ -327,7 +327,7 @@ const navyRatio = ((1 + 0.05) / (lum('#0B2E57') + 0.05)).toFixed(2);
   .story-card__name { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1.05; }
   .story-card__hook { color: var(--as-text-secondary); }
   .story-card__peek { width: 220px; height: 140px; border: 1.5px solid var(--as-border-ink); border-radius: 10px; overflow: hidden; background: var(--as-bg-subtle); }
-  .story-card__peek.is-phone { width: 120px; height: 200px; border-radius: 18px; }
+  .story-card__peek.is-phone { width: 120px; height: 200px; border: 3px solid var(--as-device-frame); border-radius: 10px; }
   .story-card__peek img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   @media (max-width: 899px) {
     .stop, .stop--flip { grid-template-columns: 1fr; gap: 16px; }
@@ -336,7 +336,7 @@ const navyRatio = ((1 + 0.05) / (lum('#0B2E57') + 0.05)).toFixed(2);
     .trail { display: none; }
     .story-card { grid-template-columns: 1fr auto; padding: 18px; }
     .story-card__name { font-size: 28px; }
-    .story-card__peek { width: 104px; height: 66px; } .story-card__peek.is-phone { width: 70px; height: 120px; border-radius: 12px; }
+    .story-card__peek { width: 104px; height: 66px; } .story-card__peek.is-phone { width: 70px; height: 120px; border-radius: 10px; }
   }
 
   .popup { border: 0; padding: 16px; background: transparent; max-width: min(1080px, 100%); width: 100%; }
@@ -398,7 +398,7 @@ const navyRatio = ((1 + 0.05) / (lum('#0B2E57') + 0.05)).toFixed(2);
   .demo-apps { position: relative; display: block; height: 96px; }
   .demo-apps img { position: absolute; border: 1.5px solid var(--as-border-ink); background: #fff; object-fit: cover; object-position: top; }
   .demo-apps__desk { left: 0; top: 0; width: 78%; height: 92px; border-radius: 8px; }
-  .demo-apps__phone { right: 0; top: 4px; width: 44px; height: 92px; border-radius: 8px; }
+  .demo-apps .demo-apps__phone { right: 0; top: 4px; width: 44px; height: 92px; border: 2px solid var(--as-device-frame); border-radius: 10px; }
   .demo-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; font-weight: 500; }
   .demo-check li::before { content: '✓' / ''; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px; border-radius: 4px; background: #157a2a; color: #fff; font-size: 11px; font-weight: 700; }
   .ds-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; text-align: center; }

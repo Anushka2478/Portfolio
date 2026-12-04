@@ -115,8 +115,8 @@
   .evolution { display: flex; align-items: center; justify-content: center; gap: 20px; }
   .evolution figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .evo-frame { position: relative; border: 1.5px solid var(--as-border-ink); overflow: hidden; background: #fff; }
-  @media (max-width: 767px) { .evo-frame { border-width: 1px; } .is-phone .evo-frame { border-radius: 24px; } }
-  .is-phone .evo-frame { width: 260px; aspect-ratio: 260 / 562; border-radius: 32px; }
+  @media (max-width: 767px) { .evo-frame { border-width: 1px; } .is-phone .evo-frame { border-width: 3px; border-radius: 10px; } }
+  .is-phone .evo-frame { width: 260px; aspect-ratio: 260 / 562; border: 3px solid var(--as-device-frame); border-radius: 10px; }
   .is-browser .evo-frame { width: 360px; aspect-ratio: 16 / 10; border-radius: 12px; }
   .evo-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .evo-arrow { font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--as-text-tertiary); }
