@@ -5,7 +5,7 @@ import Character from '../components/Character.astro';
 import Window from '../components/Window.astro';
 import Folder from '../components/Folder.astro';
 import { stories } from '../data/stories';
-import { PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, EXPERIENCE, EDUCATION, RELATED_TITLES, SKILLS, PROFILES } from '../data/site';
+import { PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, EXPERIENCE, EDUCATION, RELATED_TITLES, SKILLS, PROFILES, DS_LAYERS } from '../data/site';
 import { url, hasAsset, srcsetFor, webpSize } from '../lib/asset';
 
 const specialisms = ['Product design', 'Enterprise UX & SaaS', 'UX architecture', 'Design systems', 'Dashboard design', 'AI-assisted design workflows', 'Developer collaboration'];
@@ -26,7 +26,11 @@ const jsonld = [
     knowsAbout: SKILLS, email: `mailto:${EMAIL}`, sameAs: PROFILES,
   },
 ];
-const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONNECT · colour tokens and status trios'], ['kosh', 'foundations', 'Kosh · tokens and components'], ['relay', 'foundations', 'Relay · materials, motion and components']];
+// HABOT CONNECT values shown in the design-system layers (same hex values as the design-systems page).
+const navyRamp = ['#0B2E57', '#123E72', '#1F5A96', '#D4E3F4', '#EAF1FA'];
+const statusTrios: [string, string, string][] = [['Approved', '#E8F5EC', '#1E6B3A'], ['Pending', '#FFF4E0', '#8A4B00'], ['Rejected', '#FDECEA', '#A3261F']];
+const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const navyRatio = ((1 + 0.05) / (lum('#0B2E57') + 0.05)).toFixed(2);
 ---
 <Base title={`${PROFILE.name} — UI/UX & Product Designer Portfolio`} description={`${PROFILE.name}, UI/UX Designer in Lucknow, India (${PROFILE.experience}): SaaS dashboards, enterprise HRMS products and design systems in Figma, with AI-assisted design.`} jsonld={jsonld} current="home" ogType="profile" ogImageAlt={`${PROFILE.name}, UI/UX Designer — portfolio home`}>
 
@@ -161,15 +165,43 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
   <section id="design-systems" class="section container" aria-labelledby="ds-title">
     <div class="section__head">
       <p class="pixel c-folder">~/anushka/design-systems</p>
-      <h2 id="ds-title" class="h1">Design systems</h2>
-      <p class="lead">Tokens, components with their states, and accessibility checks — from my professional work, my concepts and this site’s own code.</p>
+      <h2 id="ds-title" class="h1">How I structure a design system</h2>
+      <p class="lead">Six layers, from raw values to the handoff developers build from. Shown with HABOT CONNECT, the system I work on in-house, and the code of this site.</p>
     </div>
-    <ul class="ds-thumbs reveal">
-      {dsThumbs.map(([app, k, label]) => (
-        <li><a class="ds-thumb" href={url('design-systems/')}><span class="ds-thumb__img">{hasAsset(shot(app, k)) && <img src={url(shot(app, k))} srcset={srcsetFor(shot(app, k))} sizes="(max-width: 899px) 90vw, 400px" alt="" loading="lazy" decoding="async" width={webpSize(shot(app, k))?.[0]} height={webpSize(shot(app, k))?.[1]} />}</span><span class="ds-thumb__label">{label}</span></a></li>
-      ))}
-    </ul>
-    <p class="center"><Key label="Open the design-systems showcase →" fn="DS" tone="yellow" href={url('design-systems/')} /></p>
+    <Window path="~/anushka/design-systems/structure" class="reveal">
+      <ol class="layers">
+        {DS_LAYERS.map((l, i) => (
+          <li class="layer">
+            <span class="layer__num" aria-hidden="true">{n2(i + 1)}</span>
+            <h3 class="layer__name"><span class="sr-only">Layer {i + 1}: </span>{l.name}</h3>
+            <p class="layer__what">{l.what}</p>
+            <div class="layer__demo" aria-hidden="true">
+              {l.id === 'foundations' && <>
+                <span class="demo-ramp">{navyRamp.map((c) => <span style={`background:${c}`}></span>)}</span>
+                <span class="demo-trios">{statusTrios.map(([w, bg, tx]) => <span class="demo-pill" style={`background:${bg};color:${tx};border-color:${tx}`}>{w}</span>)}</span>
+                <span class="demo-type"><b>Aa</b> Poppins <i>+</i> Inter</span>
+              </>}
+              {l.id === 'tokens' && <code class="demo-code"><span>--as-text-primary</span><span>--as-system-blue</span><span>--as-&lbrace;category&rbrace;-&lbrace;role&rbrace;</span></code>}
+              {l.id === 'components' && <>
+                <span class="demo-btns"><span class="demo-btn demo-btn--primary">Save</span><span class="demo-btn">Cancel</span><span class="demo-btn demo-btn--danger">Delete</span></span>
+                <span class="demo-input">Insufficient balance</span>
+              </>}
+              {l.id === 'accessibility' && <span class="demo-contrast"><span class="demo-aa">Aa</span><span class="mono">{navyRatio} : 1</span><span class="demo-pass">AAA</span></span>}
+              {l.id === 'applications' && <span class="demo-apps">
+                <img class="demo-apps__desk" src={url(shot('habot', 'h-dashboard'))} srcset={srcsetFor(shot('habot', 'h-dashboard'))} sizes="240px" alt="" loading="lazy" decoding="async" width="1600" height="1160" />
+                <img class="demo-apps__phone" src={url(shot('habot', 'u-teamdash'))} alt="" loading="lazy" decoding="async" width="720" height="2808" />
+              </span>}
+              {l.id === 'handoff' && <ul class="demo-check">{['States', 'Breakpoints', 'Assets', 'Token version'].map((c) => <li>{c}</li>)}</ul>}
+            </div>
+            <p class="layer__src mono">{l.source}</p>
+          </li>
+        ))}
+      </ol>
+    </Window>
+    <div class="ds-cta">
+      <Key label="See how I structure and apply it →" fn="DS" tone="yellow" href={url('design-systems/')} />
+      <p class="muted">Every token, component state and contrast check, the screens each system is used in, and the concept systems from my case studies.</p>
+    </div>
   </section>
 
   <!-- ABOUT -->
@@ -339,13 +371,52 @@ const dsThumbs: [string, string, string][] = [['habot', 'ds-colors', 'HABOT CONN
   .xp__link { align-self: flex-start; font-weight: 600; color: var(--as-system-blue-shade); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
   .edu { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--as-border-default); display: flex; flex-direction: column; gap: 6px; }
 
-  .ds-thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  @media (max-width: 899px) { .ds-thumbs { grid-template-columns: 1fr; } }
-  .ds-thumb { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; }
-  .ds-thumb__img { display: block; aspect-ratio: 16 / 10; border: 1.5px solid var(--as-border-ink); border-radius: 14px; overflow: hidden; background: var(--as-bg-subtle); transition: transform 200ms var(--ease-out); }
-  .ds-thumb:hover .ds-thumb__img { transform: translateY(-4px); }
-  .ds-thumb__img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  .ds-thumb__label { font-weight: 600; font-size: 15px; }
+  .layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 44px; }
+  .layer { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1.5px solid var(--as-border-ink); border-radius: 18px; background: var(--as-bg-window); min-width: 0; }
+  .layer:not(:nth-child(3n))::after { content: '→' / ''; position: absolute; right: -34px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 700; color: var(--as-text-tertiary); }
+  .layer__num { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: .9; color: var(--as-folder-yellow); -webkit-text-stroke: 1.5px var(--as-border-ink); }
+  .layer__name { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; }
+  .layer__what { margin: 0; color: var(--as-text-secondary); font-size: 15px; }
+  .layer__demo { margin-top: auto; min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 14px; border-radius: 12px; background: var(--as-bg-subtle); border: 1px solid var(--as-border-default); }
+  .layer__src { margin: 0; font-size: 12px; color: var(--as-text-tertiary); }
+  .demo-ramp { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--as-border-default); }
+  .demo-ramp span { flex: 1; }
+  .demo-trios, .demo-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .demo-pill { padding: 2px 10px; border: 1px solid; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .demo-type { font-size: 14px; color: var(--as-text-secondary); }
+  .demo-type b { font-size: 20px; color: #0B2E57; margin-right: 4px; }
+  .demo-type i { font-style: normal; color: var(--as-text-tertiary); }
+  .demo-code { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-mono); font-size: 13px; color: var(--as-text-primary); overflow-wrap: anywhere; }
+  .demo-code span:last-child { color: var(--as-system-blue-shade); }
+  .demo-btn { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid #0B2E57; color: #0B2E57; background: #fff; }
+  .demo-btn--primary { background: #0B2E57; color: #fff; }
+  .demo-btn--danger { border-color: #A3261F; color: #A3261F; }
+  .demo-input { padding: 6px 10px; border-radius: 8px; border: 1.5px solid #D0342C; background: #FDECEA; color: #A3261F; font-size: 13px; font-weight: 500; }
+  .demo-contrast { display: flex; align-items: center; gap: 12px; }
+  .demo-aa { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: #fff; border: 1px solid var(--as-border-default); color: #0B2E57; font-weight: 700; font-size: 26px; }
+  .demo-pass { padding: 2px 10px; border-radius: 999px; border: 1px solid #157a2a; color: #157a2a; background: #eef8f0; font-family: var(--font-mono); font-size: 12px; }
+  .demo-apps { position: relative; display: block; height: 96px; }
+  .demo-apps img { position: absolute; border: 1.5px solid var(--as-border-ink); background: #fff; object-fit: cover; object-position: top; }
+  .demo-apps__desk { left: 0; top: 0; width: 78%; height: 92px; border-radius: 8px; }
+  .demo-apps__phone { right: 0; top: 4px; width: 44px; height: 92px; border-radius: 8px; }
+  .demo-check { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; font-weight: 500; }
+  .demo-check li::before { content: '✓' / ''; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px; border-radius: 4px; background: #157a2a; color: #fff; font-size: 11px; font-weight: 700; }
+  .ds-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; text-align: center; }
+  .ds-cta p { max-width: 56ch; margin: 0; font-size: 15px; }
+  @media (max-width: 1099px) and (min-width: 700px) {
+    .layers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .layer:not(:nth-child(3n))::after { content: none; }
+    .layer:not(:nth-child(2n))::after { content: '→' / ''; position: absolute; right: -34px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 700; color: var(--as-text-tertiary); }
+  }
+  @media (max-width: 699px) {
+    .layers { grid-template-columns: 1fr; gap: 36px; }
+    .layer { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; padding: 18px; }
+    .layer > :not(.layer__num, .layer__name) { grid-column: 1 / -1; }
+    .layer__num { font-size: 34px; }
+    .layer__demo { min-height: 0; padding: 12px; }
+    .layer:not(:nth-child(3n))::after { content: none; }
+    .layer:not(:last-child)::after { content: '↓' / ''; position: absolute; right: auto; left: 50%; top: auto; bottom: -34px; transform: translateX(-50%); font-size: 22px; font-weight: 700; color: var(--as-text-tertiary); }
+  }
 
   .about { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
   .about__portrait { width: 220px; height: 286px; border: 1.5px solid var(--as-border-ink); border-radius: 20px; background: var(--as-folder-paper); overflow: hidden; }

@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import Key from '../components/Key.astro';
 import Window from '../components/Window.astro';
 import Viewer from '../components/Viewer.astro';
+import Screen from '../components/Screen.astro';
 import { stories } from '../data/stories';
-import { PROFILE } from '../data/site';
+import { PROFILE, DS_LAYERS } from '../data/site';
 import { url, hasAsset } from '../lib/asset';
 
 const H = (k: string) => `assets/habot/${k}.webp`;
@@ -50,39 +51,54 @@ const siteTokens: [string, string][] = [
   ['--as-bg-subtle', 'Subtle surface'], ['--as-bg-chrome', 'Chrome'], ['--as-folder-ink', 'Text on paper'], ['--as-red-ink', 'Error text'],
 ];
 const siteContrast: [string, number][] = [['Primary text on white', 16.49], ['Secondary text on white', 6.73], ['Tertiary text on white', 5.84], ['White on action blue', 5.17], ['Ink on folder yellow', 10.74], ['Folder ink on white', 5.65], ['Error text on white', 6.57], ['Green status on its tint', 5.02]];
+const tokenTiers: [string, string][] = [
+  ['Kosh', 'Primitives → semantic → component variables, with Light and Dark modes. Screens bind only to semantic tokens.'],
+  ['Pulsewise', 'One token set with Comfortable and Compact density modes, plus a Large-text type mode.'],
+  ['Relay', 'A Motion collection whose Reduced mode turns every animation off with one switch.'],
+];
+const handoffChecks = ['Every state of every component', 'Breakpoints', 'Exported assets', 'Grid', 'Touch targets', 'Token-file version'];
+const layerNum = (id: string) => String(DS_LAYERS.findIndex((l) => l.id === id) + 1).padStart(2, '0');
 const concepts = stories.filter((s) => s.ch3.foundations && hasAsset(`assets/${s.slug}/foundations.webp`));
 const a11y: [string, string, string][] = [
-  ['Contrast', 'Every text pair below is measured with the WCAG 2.x formula; all pass AA (4.5 : 1), icons pass 3 : 1.', 'HABOT · this site'],
+  ['Contrast', 'Every text pair in the tables is measured with the WCAG 2.x formula; all pass AA (4.5 : 1), icons pass 3 : 1.', 'HABOT · this site'],
   ['Focus visibility', 'Every link, key and field on this site shows a 2–3 px blue focus ring. Tab through this page to see it.', 'This site'],
   ['Keyboard interaction', 'Dialogs open and close with the keyboard (Esc closes) and return focus to the control that opened them.', 'This site'],
   ['Semantic HTML', 'One h1 per page, ordered headings, landmark navigation, tables with header cells, lists for lists.', 'This site'],
-  ['Accessible labels', 'Every form control below has a visible label; icon-only buttons have text labels for screen readers.', 'This site'],
+  ['Accessible labels', 'Every form control has a visible label (see the form demo in layer 03); icon-only buttons have text labels for screen readers.', 'This site'],
   ['Touch targets', 'Interactive elements are at least 44 px tall here; the HABOT mobile handoff checklist requires ≥ 48 dp.', 'HABOT · this site'],
-  ['Error identification', 'Errors are written in words next to the field, not shown by colour alone (HABOT inputs, the demo below).', 'HABOT · this site'],
+  ['Error identification', 'Errors are written in words next to the field, not shown by colour alone (HABOT inputs, the form demo in layer 03).', 'HABOT · this site'],
   ['Reduced motion', 'With “reduce motion” switched on, animations and transitions on this site are turned off.', 'This site'],
 ];
 ---
-<Base title={`Design Systems & Tokens | ${PROFILE.name}, UI/UX Designer`} description={`Design-system work by ${PROFILE.name}: colour and type tokens, component states and measured WCAG contrast from HABOT CONNECT and concept projects.`} status="Design systems" current="design-systems" ogImage="og/design-systems.png" ogImageAlt="Design systems showcase by Anushka Srivastava" crumbs={[{ name: 'Design systems', path: 'design-systems/' }]} jsonld={{ '@type': 'CollectionPage', name: 'Design systems — tokens, components and accessibility', url: new URL(url('design-systems/'), Astro.site).toString(), author: { '@id': `${new URL(url(''), Astro.site).toString()}#person` } }}>
+<Base title={`Design Systems: Structure & Applications | ${PROFILE.name}`} description={`How ${PROFILE.name} structures a design system: foundations, tokens, components and states, accessibility, the products it is applied to, and handoff.`} status="Design systems" ogImage="og/design-systems.png" ogImageAlt="How Anushka Srivastava structures design systems" crumbs={[{ name: 'Design systems', path: 'design-systems/' }]} jsonld={{ '@type': 'CollectionPage', name: 'How I structure a design system — foundations, tokens, components, accessibility, applications and handoff', url: new URL(url('design-systems/'), Astro.site).toString(), author: { '@id': `${new URL(url(''), Astro.site).toString()}#person` } }}>
   <div class="ds-page container">
     <header class="ds-hero">
-      <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li aria-current="page">Design systems</li></ol></nav>
-      <h1 class="display ds-hero__title">Design systems</h1>
-      <p class="lead">Three kinds of evidence, labelled for what they are:</p>
+      <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li><a href={url('#design-systems')}>Design systems</a></li><li aria-current="page">Structure & applications</li></ol></nav>
+      <p class="pixel c-blue">Design systems</p>
+      <h1 class="display ds-hero__title">How I structure a design system</h1>
+      <p class="lead">Six layers, each built on the one before it. Each chapter shows the layer with real material, labelled for where it comes from:</p>
       <ul class="ds-kinds">
-        <li><span class="kind__badge kind__badge--pro">Professional</span> <a href="#habot">HABOT CONNECT</a> — the system behind two internal products.</li>
-        <li><span class="kind__badge kind__badge--live">Live code</span> <a href="#this-site">This site</a> — tokens and components you are using right now.</li>
-        <li><span class="kind__badge kind__badge--concept">Concept</span> <a href="#concepts">Concept projects</a> — systems built for case studies that were not shipped.</li>
+        <li><span class="kind__badge kind__badge--pro">Professional</span> HABOT CONNECT — the system behind two internal products, from my Figma files.</li>
+        <li><span class="kind__badge kind__badge--live">Live code</span> This site — tokens and components you are using right now.</li>
+        <li><span class="kind__badge kind__badge--concept">Concept</span> Concept projects — systems built for case studies that were not shipped.</li>
       </ul>
+      <nav aria-label="Layers on this page">
+        <ol class="layer-map">{DS_LAYERS.map((l, i) => (
+          <li><a href={`#${l.id}`}><span class="layer-map__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span class="layer-map__name">{l.name}</span></a></li>
+        ))}</ol>
+      </nav>
     </header>
 
-    <!-- HABOT -->
-    <section id="habot" class="chapter" aria-labelledby="h-habot">
-      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">01</span><div><p class="pixel c-blue">Professional · HABOT CONNECT</p><h2 id="h-habot" class="h1">Colour, type and components for an HRMS portal</h2><p class="lead">From my Figma files. One navy ramp, three semantic trios, a Poppins + Inter type scale and shared component masters used by both the HRMS portal and the UDF Team module.</p></div></header>
+    <!-- 01 FOUNDATIONS -->
+    <section id="foundations" class="chapter" aria-labelledby="h-foundations">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('foundations')}</span><div><p class="pixel c-blue">Layer · Foundations · <span class="kind__badge kind__badge--pro">Professional</span></p><h2 id="h-foundations" class="h1">Colour and type for an HRMS portal</h2><p class="lead">The HABOT CONNECT foundations: one navy ramp, three semantic status trios and a Poppins + Inter type scale.</p></div></header>
 
-      <h3 class="h2">Colour tokens</h3>
+      <h3 class="h2">Colour ramp</h3>
       <div class="swatches">{navy.map(([n, hex, use]) => (
         <div class="swatch"><span class="swatch__chip" style={`background:${hex}`}></span><strong>{n}</strong><span class="mono small">{hex}</span><span class="muted small">{use}</span></div>
       ))}</div>
+
+      <h3 class="h2">Status trios</h3>
       <div class="trios">{trios.map(([n, use, bg, ic, tx]) => (
         <div class="trio card" style={`background:${bg}`}>
           <p class="pixel" style={`color:${tx}`}>{n} · {use}</p>
@@ -90,31 +106,58 @@ const a11y: [string, string, string][] = [
           <span class="trio__badge" style={`color:${tx};border-color:${tx}`}>{use.split(' / ')[1]}</span>
         </div>
       ))}</div>
-      <p class="note">Each status uses a tint, an icon and a text colour together, so meaning never depends on colour alone. Naming is descriptive (“Success text color”) rather than a strict category/role/state scheme — moving to names like <code>color/text/success</code> is a next step.</p>
-
-      <h3 class="h2">Measured contrast</h3>
-      <div class="table-wrap"><table class="table">
-        <caption class="sr-only">WCAG contrast ratios for HABOT colour pairs</caption>
-        <thead><tr><th scope="col">Pair</th><th scope="col">Colours</th><th scope="col">Ratio</th><th scope="col">Needed</th><th scope="col">Result</th></tr></thead>
-        <tbody>{contrast.map(([n, fg, bg, need]) => { const r = ratio(fg, bg); return (
-          <tr><th scope="row">{n}</th><td>{need === 3 ? <span class="pair" style={`background:${bg}`} aria-hidden="true"><span class="pair__dot" style={`background:${fg}`}></span></span> : <span class="pair" style={`color:${fg};background:${bg}`} aria-hidden="true">Aa</span>} <span class="mono small">{fg} / {bg}</span></td><td class="mono">{r2(r)} : 1</td><td class="mono">{need} : 1</td><td><span class:list={['status', r >= need ? 'status--done' : 'status--none']}>{r >= need ? (need === 3 ? 'Pass (non-text)' : r >= 7 ? 'Pass AAA' : 'Pass AA') : 'Fail'}</span></td></tr>
-        ); })}</tbody>
-      </table></div>
-      <p class="note">Ratios are calculated on this page from the hex values with the WCAG 2.x relative-luminance formula.</p>
+      <p class="note">Each status uses a tint, an icon and a text colour together, so meaning never depends on colour alone.</p>
 
       <h3 class="h2">Type scale</h3>
       <div class="table-wrap"><table class="table">
         <thead><tr><th scope="col">Style</th><th scope="col">Font</th><th scope="col">Size / line</th><th scope="col">Weight</th><th scope="col">Used for</th></tr></thead>
-        <tbody>{typeScale.map(([n, f, s, w, u]) => <tr><th scope="row">{n}</th><td>{f}</td><td class="mono">{s} px</td><td>{w}</td><td>{u}</td></tr>)}</tbody>
+        <tbody>{typeScale.map(([n, f, sz, w, u]) => <tr><th scope="row">{n}</th><td>{f}</td><td class="mono">{sz} px</td><td>{w}</td><td>{u}</td></tr>)}</tbody>
       </table></div>
       <p class="note">An excerpt of the mobile type scale (16 styles in the file).</p>
 
-      <h3 class="h2">Components, variants and states</h3>
+      <div class="grid grid--2">
+        <Window path="~/hrms/foundations/colour" bodyClass="flush"><a href={url(H('ds-colors'))} class="zoom" data-viewer="HABOT · Colour foundations"><img class="board" src={url(H('ds-colors'))} alt="Colour board: navy ramp and semantic colour trios with live badge renders" width="1482" height="977" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the colour foundations board</span></a></Window>
+        <Window path="~/hrms/foundations/type" bodyClass="flush"><a href={url(H('ds-type'))} class="zoom" data-viewer="HABOT · Mobile type scale" data-viewer-fit="narrow"><img class="board board--tall" src={url(H('ds-type'))} alt="Mobile type scale table: display, headings, body and label styles" width="967" height="2140" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the type scale board</span></a></Window>
+      </div>
+    </section>
+
+    <!-- 02 TOKENS -->
+    <section id="tokens" class="chapter" aria-labelledby="h-tokens">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('tokens')}</span><div><p class="pixel c-blue">Layer · Tokens</p><h2 id="h-tokens" class="h1">Named values instead of raw codes</h2><p class="lead">Screens and components use token names, not hex codes, so a colour or size changes in one place.</p></div></header>
+
+      <div class="card">
+        <p class="pixel c-blue">This site <span class="kind__badge kind__badge--live">Live code</span></p>
+        <p>This site is built from the token file <code>src/styles/tokens.css</code>, mirrored from the Figma variables of the portfolio design. Every name follows one pattern: <code>--as-&lbrace;category&rbrace;-&lbrace;role&rbrace;</code>. The swatches below are drawn live from those tokens.</p>
+        <div class="swatches">{siteTokens.map(([v, n]) => (
+          <div class="swatch"><span class="swatch__chip" style={`background:var(${v})`}></span><strong>{n}</strong><span class="mono small">{v}</span></div>
+        ))}</div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <p class="pixel c-blue">HABOT CONNECT <span class="kind__badge kind__badge--pro">Professional</span></p>
+          <p>Tokens are named by what they describe, for example “Success text color”. Components and screens use them through the shared masters.</p>
+          <p class="muted small">Moving to a strict category / role / state scheme, such as <code>color/text/success</code>, is a next step.</p>
+        </div>
+        <div class="card">
+          <p class="pixel c-blue">Layered token sets <span class="kind__badge kind__badge--concept">Concept</span></p>
+          <ul class="tier-list">{tokenTiers.map(([n, t]) => <li><strong>{n}</strong> <span class="muted">{t}</span></li>)}</ul>
+        </div>
+      </div>
+      <p class="note">How the layers stack in the Kosh concept:</p>
+      <ol class="tiers" aria-label="How layered token sets are structured in the Kosh concept">
+        <li><span class="pixel">Primitive</span><span>Raw values: every colour, size and radius in the palette</span></li>
+        <li><span class="pixel">Semantic</span><span>Meaning: text, surface, success, danger — mapped per Light and Dark mode</span></li>
+        <li><span class="pixel">Component</span><span>Parts of a component, such as a button’s fill, pointing at semantic tokens</span></li>
+      </ol>
+    </section>
+
+    <!-- 03 COMPONENTS -->
+    <section id="components" class="chapter" aria-labelledby="h-components">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('components')}</span><div><p class="pixel c-blue">Layer · Components & states · <span class="kind__badge kind__badge--pro">Professional</span></p><h2 id="h-components" class="h1">Shared masters, with every state designed</h2><p class="lead">One set of masters with variants and states. Change a master and every screen that uses it updates.</p></div></header>
       <div class="grid grid--2">
         <Window path="~/hrms/components/shared-masters" bodyClass="flush"><a href={url(H('ds-shared'))} class="zoom" data-viewer="HABOT · Shared component masters"><img class="board" src={url(H('ds-shared'))} alt="Shared component masters: top bars, bottom navigation, buttons, status chips, select and text inputs with default, filled and error states, toasts and sheets" width="2400" height="1341" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the shared component masters board</span></a></Window>
         <Window path="~/udf/components/mobile-kit" bodyClass="flush"><a href={url(H('u-kit'))} class="zoom" data-viewer="HABOT · UDF mobile component kit"><img class="board" src={url(H('u-kit'))} alt="Mobile component kit: buttons, icon buttons, avatars, status pills, segmented controls, text fields with states, dialogs, banners, task cards, workload rows, system states" width="2400" height="1346" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the mobile component kit board</span></a></Window>
-        <Window path="~/hrms/foundations/colour" bodyClass="flush"><a href={url(H('ds-colors'))} class="zoom" data-viewer="HABOT · Colour foundations"><img class="board" src={url(H('ds-colors'))} alt="Colour board: navy ramp and semantic colour trios with live badge renders" width="1482" height="977" loading="lazy" decoding="async" /><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the colour foundations board</span></a></Window>
-        <Window path="~/hrms/foundations/type" bodyClass="flush"><a href={url(H('ds-type'))} class="zoom" data-viewer="HABOT · Mobile type scale" data-viewer-fit="narrow"><img class="board board--tall" src={url(H('ds-type'))} alt="Mobile type scale table: display, headings, body and label styles" width="967" height="2140" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">Open the type scale board</span></a></Window>
       </div>
       <div class="table-wrap"><table class="table">
         <caption class="sr-only">Component architecture in the HABOT system</caption>
@@ -128,20 +171,13 @@ const a11y: [string, string, string][] = [
           <tr><th scope="row">System states</th><td>Empty, error, offline, locked</td><td>Each with title, body and one action</td></tr>
         </tbody>
       </table></div>
-      <p class="more"><Key label="See the HABOT CONNECT case study →" fn="→" tone="blue" href={url('work/habot-connect/')} /></p>
-    </section>
 
-    <!-- THIS SITE -->
-    <section id="this-site" class="chapter" aria-labelledby="h-site">
-      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">02</span><div><p class="pixel c-blue">Live code · this website</p><h2 id="h-site" class="h1">A design system you can inspect</h2><p class="lead">This site is built from the token file <code>src/styles/tokens.css</code>, mirrored from the Figma variables of the portfolio design. Names follow one pattern: <code>--as-&lbrace;category&rbrace;-&lbrace;role&rbrace;</code>. Everything below is rendered live from those tokens.</p></div></header>
-      <div class="swatches">{siteTokens.map(([v, n]) => (
-        <div class="swatch"><span class="swatch__chip" style={`background:var(${v})`}></span><strong>{n}</strong><span class="mono small">{v}</span></div>
-      ))}</div>
+      <h3 class="h2">The same approach in this site’s code <span class="kind__badge kind__badge--live">Live code</span></h3>
       <div class="grid grid--2">
         <div class="card">
           <p class="pixel c-blue">Key — 4 tones × 2 sizes</p>
-          <div class="demo-row"><Key label="Neutral" fn="N" href="#this-site" /><Key label="Yellow" fn="Y" tone="yellow" href="#this-site" /><Key label="Blue" fn="B" tone="blue" href="#this-site" /><Key label="Red" fn="R" tone="red" href="#this-site" /></div>
-          <div class="demo-row"><Key label="Small" size="sm" href="#this-site" /><Key label="Small blue" size="sm" tone="blue" href="#this-site" /></div>
+          <div class="demo-row"><Key label="Neutral" fn="N" href="#components" /><Key label="Yellow" fn="Y" tone="yellow" href="#components" /><Key label="Blue" fn="B" tone="blue" href="#components" /><Key label="Red" fn="R" tone="red" href="#components" /></div>
+          <div class="demo-row"><Key label="Small" size="sm" href="#components" /><Key label="Small blue" size="sm" tone="blue" href="#components" /></div>
           <p class="muted small">States: rest, hover (the key rises), pressed (it sinks to 1 px), focus ring. Minimum height 44 px.</p>
         </div>
         <div class="card">
@@ -156,33 +192,105 @@ const a11y: [string, string, string][] = [
           <div class="field field--error"><label for="f-mail">Work email</label><input id="f-mail" type="email" value="asha@" aria-invalid="true" aria-describedby="f-mail-err" /><p id="f-mail-err" class="field__error"><span aria-hidden="true">!</span> Enter an email like name@company.com</p></div>
           <p class="muted small">Visible labels tied to inputs; the error is linked with <code>aria-describedby</code> and written in words.</p>
         </form>
-        <div class="card">
-          <p class="pixel c-blue">Measured contrast (site tokens)</p>
-          <ul class="contrast-list">{siteContrast.map(([n, r]) => <li><span>{n}</span><span class="mono">{r.toFixed(2)} : 1</span><span class={`status ${r >= 4.5 ? 'status--done' : 'status--none'}`}>{r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</span></li>)}</ul>
-        </div>
       </div>
     </section>
 
-    <!-- ACCESSIBILITY -->
+    <!-- 04 ACCESSIBILITY -->
     <section id="accessibility" class="chapter" aria-labelledby="h-a11y">
-      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">03</span><div><p class="pixel c-blue">Accessibility</p><h2 id="h-a11y" class="h1">How the systems handle accessibility</h2><p class="lead">What is built in, and where you can see it.</p></div></header>
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('accessibility')}</span><div><p class="pixel c-blue">Layer · Accessibility</p><h2 id="h-a11y" class="h1">Checked, not assumed</h2><p class="lead">Contrast is measured for every pair, and accessibility rules are part of the components rather than added at the end.</p></div></header>
+
+      <h3 class="h2">Measured contrast · HABOT CONNECT</h3>
+      <div class="table-wrap"><table class="table">
+        <caption class="sr-only">WCAG contrast ratios for HABOT colour pairs</caption>
+        <thead><tr><th scope="col">Pair</th><th scope="col">Colours</th><th scope="col">Ratio</th><th scope="col">Needed</th><th scope="col">Result</th></tr></thead>
+        <tbody>{contrast.map(([n, fg, bg, need]) => { const r = ratio(fg, bg); return (
+          <tr><th scope="row">{n}</th><td>{need === 3 ? <span class="pair" style={`background:${bg}`} aria-hidden="true"><span class="pair__dot" style={`background:${fg}`}></span></span> : <span class="pair" style={`color:${fg};background:${bg}`} aria-hidden="true">Aa</span>} <span class="mono small">{fg} / {bg}</span></td><td class="mono">{r2(r)} : 1</td><td class="mono">{need} : 1</td><td><span class:list={['status', r >= need ? 'status--done' : 'status--none']}>{r >= need ? (need === 3 ? 'Pass (non-text)' : r >= 7 ? 'Pass AAA' : 'Pass AA') : 'Fail'}</span></td></tr>
+        ); })}</tbody>
+      </table></div>
+      <p class="note">Ratios are calculated on this page from the hex values with the WCAG 2.x relative-luminance formula.</p>
+
+      <div class="card">
+        <p class="pixel c-blue">Measured contrast · this site <span class="kind__badge kind__badge--live">Live code</span></p>
+        <ul class="contrast-list contrast-list--cols">{siteContrast.map(([n, r]) => <li><span>{n}</span><span class="mono">{r.toFixed(2)} : 1</span><span class={`status ${r >= 4.5 ? 'status--done' : 'status--none'}`}>{r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</span></li>)}</ul>
+      </div>
+
+      <h3 class="h2">Built into the system</h3>
       <div class="table-wrap"><table class="table">
         <thead><tr><th scope="col">Area</th><th scope="col">How it is handled</th><th scope="col">Evidence</th></tr></thead>
         <tbody>{a11y.map(([a, h, e]) => <tr><th scope="row">{a}</th><td>{h}</td><td>{e}</td></tr>)}</tbody>
       </table></div>
     </section>
 
-    <!-- CONCEPTS -->
-    <section id="concepts" class="chapter" aria-labelledby="h-concepts">
-      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">04</span><div><p class="pixel c-blue">Concept projects · not shipped</p><h2 id="h-concepts" class="h1">Systems built for concept case studies</h2><p class="lead">Each concept has its own foundations board in Figma. They show how I structure tokens and components, but none of them is a production system.</p></div></header>
-      <div class="grid grid--2">{concepts.map((s) => (
+    <!-- 05 APPLICATIONS -->
+    <section id="applications" class="chapter" aria-labelledby="h-apps">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('applications')}</span><div><p class="pixel c-blue">Layer · Applications</p><h2 id="h-apps" class="h1">Where the system is applied</h2><p class="lead">The same foundations, tokens and masters, used across products, platforms and roles.</p></div></header>
+
+      <div class="app-block">
+        <div class="app-block__copy">
+          <p class="pixel c-blue">Product 1 <span class="kind__badge kind__badge--pro">Professional</span></p>
+          <h3 class="h2">HABOT CONNECT HRMS portal</h3>
+          <p class="muted">An HRMS portal for every employee, designed for desktop at 1440 and mobile at 360 — 172 desktop and 124 mobile screens in the file.</p>
+        </div>
+        <div class="screens-row">
+          <Screen src={H('h-dashboard')} alt="HRMS employee dashboard on desktop" title="Desktop · Dashboard" kind="browser" width={560} />
+          <Screen src={H('h-m-home')} alt="HRMS employee dashboard on mobile" title="Mobile · Dashboard" kind="phone" width={200} />
+        </div>
+      </div>
+
+      <div class="app-block">
+        <div class="app-block__copy">
+          <p class="pixel c-blue">Product 2 <span class="kind__badge kind__badge--pro">Professional</span></p>
+          <h3 class="h2">UDF Team module</h3>
+          <p class="muted">A workspace for the UX Design & Frontend team inside the same portal, with views for team leads, deputy team leads, designers and frontend developers. Its mobile kit mirrors the HRMS “Common for all” library, and its screens use instances of the shared masters.</p>
+        </div>
+        <div class="screens-row">
+          <Screen src={H('u-teamdash')} alt="Team dashboard for a team lead on mobile" title="UDF · Team dashboard" kind="phone" width={200} />
+          <Screen src={H('u-board')} alt="Team board for a team lead on mobile" title="UDF · Team board" kind="phone" width={200} />
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="pixel c-blue">This website <span class="kind__badge kind__badge--live">Live code</span></p>
+        <p>Every colour, radius and type size on this site comes from <code>tokens.css</code>, and pages are assembled from shared components like the ones in layer 03.</p>
+      </div>
+
+      <h3 class="h2">Concept systems <span class="kind__badge kind__badge--concept">Concept · not shipped</span></h3>
+      <p class="muted">Each concept case study has its own foundations board in Figma, applied to every screen of that study. None of them is a production system.</p>
+      <div class="grid grid--2">{concepts.map((st) => (
         <div class="concept-ds">
-          <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(`assets/${s.slug}/foundations.webp`)} class="zoom" data-viewer={`${s.name} · design-system foundations (concept)`}><img class="board board--tall" src={url(`assets/${s.slug}/foundations.webp`)} alt={`${s.name} design-system foundations board`} width="1400" height="3000" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">{`Open the ${s.name} design-system board`}</span></a></Window>
-          <p><strong>{s.name}</strong> <span class="kind__badge kind__badge--concept">Concept</span></p>
-          <p class="muted">{s.ch3.dsNote}</p>
-          <a class="text-link" href={url(`work/${s.slug}/`)}>Read the {s.name} case study →</a>
+          <Window path={`~/${st.slug}/design-system/foundations`} bodyClass="flush"><a href={url(`assets/${st.slug}/foundations.webp`)} class="zoom" data-viewer={`${st.name} · design-system foundations (concept)`}><img class="board board--tall" src={url(`assets/${st.slug}/foundations.webp`)} alt={`${st.name} design-system foundations board`} width="1400" height="3000" loading="lazy" decoding="async" /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> Open board</span><span class="sr-only">{`Open the ${st.name} design-system board`}</span></a></Window>
+          <p><strong>{st.name}</strong> <span class="muted small">· {st.type}</span></p>
+          <p class="muted">{st.ch3.dsNote}</p>
+          <a class="text-link" href={url(`work/${st.slug}/`)}>See it applied in the {st.name} case study →</a>
         </div>
       ))}</div>
+    </section>
+
+    <!-- 06 HANDOFF -->
+    <section id="handoff" class="chapter" aria-labelledby="h-handoff">
+      <header class="chapter__head"><span class="chapter__num" aria-hidden="true">{layerNum('handoff')}</span><div><p class="pixel c-blue">Layer · Handoff · <span class="kind__badge kind__badge--pro">Professional</span></p><h2 id="h-handoff" class="h1">From the system to developers</h2><p class="lead">The last layer is what developers receive. In the UDF module I designed the handoff itself, so the system arrives complete enough to build from.</p></div></header>
+      <div class="grid grid--2">
+        <div class="card">
+          <p class="pixel c-blue">The handoff checklist</p>
+          <p class="muted">Each handoff entry carries the Figma link, frame version and token-file version. Must-have items block submission.</p>
+          <ul class="checks">{handoffChecks.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div class="card">
+          <p class="pixel c-blue">Checks I designed into the flow</p>
+          <ul class="tier-list">
+            <li><strong>Token sync</strong> <span class="muted">Compares the screens against the token file and lists hardcoded values to fix.</span></li>
+            <li><strong>Duplicate check</strong> <span class="muted">Shows the closest existing components, so a near-copy is not built twice.</span></li>
+            <li><strong>Screen notes</strong> <span class="muted">Say what each view does and the data it needs, for example <code>GET /udf/steps</code>.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="screens-row">
+        <Screen src={H('u-handoff')} alt="Designer’s new handoff entry with checklist" title="Designer · New handoff" note="Must-haves block submit" kind="phone" width={200} />
+        <Screen src={H('u-sync-fail')} alt="Token sync result showing a failure with hardcoded values" title="Token sync failed" note="Lists hardcoded hex values to fix" kind="phone" width={200} />
+        <Screen src={H('u-duplicate')} alt="Duplicate check against the component registry" title="Duplicate check" note="Closest matches with similarity scores" kind="phone" width={200} />
+      </div>
+      <p class="note">These screens are part of the UDF module design, handed off to developers. They show the process as designed.</p>
+      <p class="more"><Key label="See the HABOT CONNECT case study →" fn="→" tone="blue" href={url('work/habot-connect/')} /></p>
     </section>
   </div>
   <Viewer />
@@ -221,7 +329,32 @@ const a11y: [string, string, string][] = [
   .contrast-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
   .contrast-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--as-border-default); }
   .contrast-list li > span:first-child { flex: 1 1 180px; }
+  .contrast-list--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  @media (max-width: 767px) { .contrast-list--cols { grid-template-columns: 1fr; } }
   .concept-ds { display: flex; flex-direction: column; gap: 10px; }
   .text-link { font-weight: 600; color: var(--as-system-blue-shade); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
   .more { display: flex; justify-content: center; }
+  .layer-map { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; counter-reset: none; }
+  .layer-map a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 12px 14px; border: 1.5px solid var(--as-border-ink); border-radius: 14px; background: var(--as-bg-window); color: inherit; text-decoration: none; transition: transform 160ms var(--ease-out), background 160ms; }
+  .layer-map a:hover { transform: translateY(-2px); background: var(--as-folder-paper); }
+  .layer-map a:focus-visible { outline: 3px solid var(--as-system-blue); outline-offset: 2px; }
+  .layer-map__num { font-family: var(--font-mono); font-size: 12px; color: var(--as-text-tertiary); }
+  .layer-map__name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+  @media (max-width: 1099px) { .layer-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .layer-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .chapter { scroll-margin-top: 120px; }
+  .tier-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  .tier-list li { display: flex; flex-direction: column; gap: 2px; }
+  .tiers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .tiers li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1.5px dashed var(--as-border-ink); border-radius: 14px; background: var(--as-folder-paper); font-size: 15px; }
+  .tiers li .pixel { color: var(--as-folder-ink); }
+  .tiers li:not(:last-child)::after { content: '→' / ''; position: absolute; right: -25px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--as-text-tertiary); }
+  @media (max-width: 767px) { .tiers { grid-template-columns: 1fr; } .tiers li:not(:last-child)::after { content: '↓' / ''; right: auto; left: 50%; top: auto; bottom: -27px; transform: translateX(-50%); } }
+  .app-block { display: flex; flex-direction: column; gap: 20px; padding-bottom: 32px; border-bottom: 1px solid var(--as-border-default); }
+  .app-block__copy { display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+  .screens-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 32px 24px; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 15px; }
+  @media (max-width: 479px) { .checks { grid-template-columns: 1fr; } }
+  .checks li { display: flex; align-items: center; gap: 8px; }
+  .checks li::before { content: '✓' / ''; flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: #157a2a; color: #fff; font-size: 12px; font-weight: 700; }
 </style>

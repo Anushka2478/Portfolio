@@ -35,7 +35,7 @@ export const NAV = [
   { id: 'home', label: 'Home', href: '' },
   { id: 'work', label: 'Work', href: '#work' },
   { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'design-systems', label: 'Design systems', href: 'design-systems/' },
+  { id: 'design-systems', label: 'Design systems', href: '#design-systems' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
@@ -80,4 +80,16 @@ export const EXPERIENCE = [
 export const EDUCATION = [
   ['Bachelor of Commerce (B.Com), Accounts & Mathematics', 'University of Lucknow'],
   ['Class XII', 'City Montessori School, Lucknow'],
+];
+
+/** How Anushka structures a design system — the six layers shown on the home page
+ *  and used as the chapters of the design-systems page. Every line is backed by
+ *  material already on the site (HABOT CONNECT files, this site's tokens, concept studies). */
+export const DS_LAYERS: { id: string; name: string; what: string; source: string }[] = [
+  { id: 'foundations', name: 'Foundations', what: 'A colour ramp, status colours that pair a tint, an icon and a text colour, and one type scale.', source: 'HABOT CONNECT' },
+  { id: 'tokens', name: 'Tokens', what: 'Named values that screens use instead of raw hex codes, so a change happens in one place.', source: 'This site · concept systems' },
+  { id: 'components', name: 'Components & states', what: 'Shared masters with variants, and every state designed: default, focused, error, loading, empty.', source: 'HABOT CONNECT' },
+  { id: 'accessibility', name: 'Accessibility', what: 'Contrast measured for every text pair, status never shown by colour alone, large touch targets.', source: 'HABOT CONNECT · this site' },
+  { id: 'applications', name: 'Applications', what: 'One set of masters used across two products: the HRMS portal and the UDF Team module.', source: 'HABOT CONNECT' },
+  { id: 'handoff', name: 'Handoff', what: 'A checklist for states, breakpoints, assets, grid, touch targets and token version before developers build.', source: 'HABOT CONNECT' },
 ];
