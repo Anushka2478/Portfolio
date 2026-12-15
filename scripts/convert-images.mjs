@@ -31,10 +31,11 @@ const exif = { IFD0: { Artist: OWNER, Copyright: RIGHTS } };
 
 /** Small, semi-transparent ownership mark for the bottom-right corner. */
 const mark = (w) => {
-  const fs_ = Math.max(14, Math.round(w * 0.011));
-  const text = `© ${OWNER} · anushka2478.github.io/Portfolio`;
+  // Small and low-contrast: a credit, not a stamp. Narrow (phone) screens get the short form.
+  const fs_ = Math.max(11, Math.round(w * 0.009));
+  const text = w < 1000 ? `© ${OWNER}` : `© ${OWNER} · anushka2478.github.io/Portfolio`;
   const tw = Math.round(text.length * fs_ * 0.56) + fs_ * 2, th = Math.round(fs_ * 2.1);
-  return { tw, th, svg: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}"><rect width="100%" height="100%" rx="${th / 2}" fill="#1c1f26" fill-opacity="0.55"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="${fs_}" fill="#ffffff" fill-opacity="0.92">${text}</text></svg>`) };
+  return { tw, th, svg: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${tw}" height="${th}"><rect width="100%" height="100%" rx="${th / 2}" fill="#1c1f26" fill-opacity="0.38"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="${fs_}" fill="#ffffff" fill-opacity="0.92">${text}</text></svg>`) };
 };
 
 const write = (img, out) => img.withExif(exif).withXmp(xmp).webp({ quality: 82, effort: 6 }).toFile(out);
@@ -48,7 +49,8 @@ for (const app of fs.existsSync(SRC) ? fs.readdirSync(SRC) : []) {
     if (!/\.(png|jpe?g)$/i.test(f)) continue;
     const key = f.replace(/(\.full)?\.(png|jpe?g)$/i, '');
     const full = /\.full\.(png|jpe?g)$/i.test(f);
-    const marked = full || key === 'foundations' || key === 'flow';
+    // Every published image carries a small corner credit, so a saved copy still says whose work it is.
+    const marked = true;
     const max = full ? 2400 : 1600;
     let buf = await sharp(path.join(dir, f)).resize({ width: max, withoutEnlargement: true }).png().toBuffer();
     const { width, height } = await sharp(buf).metadata();
@@ -62,6 +64,10 @@ for (const app of fs.existsSync(SRC) ? fs.readdirSync(SRC) : []) {
     const small = path.join(OUT, app, `${key}.w800.webp`);
     if (width > 1000) { await write(sharp(buf).resize({ width: 800 }), small); n++; }
     else if (fs.existsSync(small)) fs.rmSync(small);
+    // 400 px copy for thumbnails and small cards, so a 120–200 px slot never downloads an 800+ px file.
+    const tiny = path.join(OUT, app, `${key}.w400.webp`);
+    if (width > 600) { await write(sharp(buf).resize({ width: 400 }), tiny); n++; }
+    else if (fs.existsSync(tiny)) fs.rmSync(tiny);
   }
 }
 // The avatar is kept as two hand-picked sizes; refresh its metadata from the source.

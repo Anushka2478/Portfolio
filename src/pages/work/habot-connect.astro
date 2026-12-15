@@ -48,15 +48,15 @@ const events: [string, string][] = [
 ];
 ---
 <Base title={`HABOT CONNECT HRMS & Dashboard UX Case Study | ${PROFILE.name}`} description={`Professional UI/UX case study: an enterprise HRMS portal, dashboards and a design-to-frontend workspace, by ${PROFILE.name} at HABOT CONNECT.`} status="Professional work · HABOT CONNECT" current="work" ogType="article" ogImage="og/habot-connect.png" ogImageAlt="HABOT CONNECT HRMS dashboard case study by Anushka Srivastava" crumbs={[{ name: 'Work', path: '#work' }, { name: 'HABOT CONNECT', path: 'work/habot-connect/' }]} jsonld={jsonld}>
-  <StoryHeader slot="header" path="~/anushka/work/professional/habot-connect" chapters={CH} color="#0B2E57" />
+  <StoryHeader slot="header" path="Work · Professional · HABOT CONNECT" chapters={CH} color="#0B2E57" />
 
   <article class="story container habot" style="--app:#0B2E57">
     <!-- HERO -->
     <section class="s-hero">
       <div class="s-hero__copy">
         <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li><a href={url('#work')}>Work</a></li><li aria-current="page">HABOT CONNECT</li></ol></nav>
-        <p class="kind"><span class="kind__badge kind__badge--pro">Professional work</span><span class="pixel faint">Case study 01 · {job.when}</span></p>
-        <h1 class="s-hero__title display"><span class="app-chip" aria-hidden="true"></span>HABOT CONNECT</h1>
+        <p class="kind"><span class="kind__badge kind__badge--pro">Professional work</span><span class="pixel faint">{job.when}</span></p>
+        <h1 class="s-hero__title display">HABOT CONNECT</h1>
         <p class="s-hero__hook">An HRMS portal for every employee, and a workspace that moves design work from task to handoff to QA.</p>
         <p class="lead">My in-house work as {PROFILE.designation}. Two internal products share one component system: the HRMS portal (desktop and mobile) and the UDF (UX Design & Frontend) Team module, where team leads, designers and frontend developers each get their own view of the same work.</p>
         <div class="chips">
@@ -68,9 +68,25 @@ const events: [string, string][] = [
         <p class="confidential"><strong>Confidentiality.</strong> Screens come from my own working Figma files. Colleagues’ names are blurred and all figures are sample data. No client data, credentials or production metrics are shown.</p>
       </div>
       <div class="s-hero__devices is-browser habot__hero">
-        <div class="dev dev--front"><Screen src={A('h-dashboard')} alt="HRMS employee dashboard on desktop" kind="browser" width={560} eager viewer="HOME01 · Dashboard (desktop)" /></div>
+        <div class="dev dev--front"><Screen src={A('h-dashboard')} alt="HRMS employee dashboard on desktop" kind="browser" width={560} eager viewer="Dashboard (desktop)" /></div>
         <div class="dev dev--back"><Screen src={A('u-teamdash')} alt="UDF team dashboard for a team lead on mobile" kind="phone" width={210} viewer="1 · Team dashboard (mobile, team lead)" /></div>
       </div>
+    </section>
+
+    <!-- 30-SECOND SUMMARY -->
+    <section class="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary" class="h2">In 30 seconds</h2>
+      <dl class="summary__grid">
+        <div><dt>Problem</dt><dd>Internal HR and operations workflows relied on manual steps, and there was no single place to track design work through handoff, review and QA.</dd></div>
+        <div><dt>My role</dt><dd>{PROFILE.designation}. I lead UI/UX for both products, from requirements to developer handoff, and design in my own Figma files.</dd></div>
+        <div class="summary__wide"><dt>Three key decisions</dt><dd><ol>
+          <li><strong>Every piece of work is one record that moves through stages.</strong> Leads, designers and developers read and update the same task instead of chasing each other for status.</li>
+          <li><strong>Four role views over the same data.</strong> Team lead, deputy team lead, designer and frontend developer each get their own dashboard and board, so nobody wades through screens meant for someone else.</li>
+          <li><strong>A handoff cannot be incomplete.</strong> Each entry carries the Figma link, frame version and token-file version, and must-have checklist items block submission.</li>
+        </ol></dd></div>
+        <div class="summary__wide"><dt>Status</dt><dd>Designed and handed off to developers. Reported (internal): design delivery 30% faster after I brought an AI-assisted workflow into the team. No usage metrics are published here.</dd></div>
+      </dl>
+      <nav class="summary__jump" aria-label="Jump to"><a href="#workflow">Workflow to dataflow</a><a href="#screens">Screens</a><a href="#outcomes">Outcomes</a></nav>
     </section>
 
     <!-- OWNERSHIP -->
@@ -79,15 +95,15 @@ const events: [string, string][] = [
       <div class="grid grid--3">
         <div class="card"><p class="pixel c-blue">My role</p><p>I lead UI/UX for the HRMS Portal and internal workflow tools, from requirements and user research to wireframes, high-fidelity UI and developer handoff. The screens, flow maps and component boards on this page are from my own Figma files.</p></div>
         <div class="card"><p class="pixel c-blue">Team collaboration</p><p>I plan and review the design team’s work, manage timelines and explain design decisions to stakeholders. Requirements for the UDF module live in a requirements sheet, and every flow map cites its rows (for example DS-4 “Screen submission to Frontend”).</p></div>
-        <div class="card"><p class="pixel c-blue">Engineering collaboration</p><p>I work with developers to ship the Figma design system as reusable UI components. Screen notes list the data each view needs — for example <code>GET /udf/steps</code> — and the handoff checklist covers states, breakpoints, assets, grid, touch targets and token version.</p></div>
+        <div class="card"><p class="pixel c-blue">Engineering collaboration</p><p>I work with developers to ship the Figma design system as reusable UI components. Screen notes list the data each view needs, and the handoff checklist covers states, breakpoints, assets, grid, touch targets and token version.</p></div>
         <div class="card"><p class="pixel c-blue">Design decisions</p><p>One component system for both products; role-based views over one data model; a flow-map notation every screen follows. Reasons are in <a href="#architecture">chapter 03</a> and <a href="#system">chapter 05</a>.</p></div>
         <div class="card ownership__deliverables"><p class="pixel c-blue">Deliverables</p><ul class="ticks">
-          <li>HRMS portal: {COUNTS.hrmsDesktop} desktop and {COUNTS.hrmsMobile} mobile screens and states across 10 modules</li>
-          <li>UDF Team module: {udfTotal} mobile screens and states across 4 role views</li>
+          <li>HRMS portal screens and states across 10 modules, desktop and mobile<sup>*</sup></li>
+          <li>UDF Team module screens and states across 4 role views<sup>*</sup></li>
           <li>Annotated flow maps for every module</li>
           <li>Shared component masters and a mobile component kit</li>
           <li>Colour and type foundations</li>
-        </ul></div>
+        </ul><p class="note small">* For scale: {COUNTS.hrmsDesktop} desktop and {COUNTS.hrmsMobile} mobile frames in the HRMS file, and {udfTotal} mobile frames in the UDF file, counted from my Figma files.</p></div>
       </div>
     </section>
 
@@ -173,17 +189,17 @@ const events: [string, string][] = [
       <header class="chapter__head reveal"><span class="chapter__num" aria-hidden="true">04</span><div><p class="pixel c-blue">Chapter 04</p><h2 id="h-screens" class="h1">Screens — desktop and mobile</h2><p class="lead">Dashboards, forms and approvals, each with its error and empty states. Open any screen to see all of it.</p></div></header>
       <h3 class="h2">HRMS portal · desktop (1440)</h3>
       <div class="gallery is-browser">
-        <Screen src={A('h-modules')} alt="All modules launcher with search" title="NAV01 · All modules" kind="browser" width={600} />
-        <Screen src={A('h-leave-apply')} alt="Multi-day leave application side panel" title="LV02b · Leave application · multi day" kind="browser" width={600} />
-        <Screen src={A('h-leave-approvals')} alt="Manager’s leave approvals table" title="LV10 · Approvals (manager)" kind="browser" width={600} />
-        <Screen src={A('h-wpa-invalid')} alt="Weekly appraisal with an invalid score error" title="WA01c · Weekly appraisal · invalid score" note="Error state: score outside 0–10" kind="browser" width={600} />
-        <Screen src={A('h-assessment')} alt="Policy assessment question one of ten" title="PC06a · Policy assessment" kind="browser" width={600} />
-        <Screen src={A('h-documents')} alt="Documents overview with folders and recent files" title="DOC01 · Documents" kind="browser" width={600} />
+        <Screen src={A('h-modules')} alt="All modules launcher with search" title="All modules" kind="browser" width={600} />
+        <Screen src={A('h-leave-apply')} alt="Multi-day leave application side panel" title="Leave application · multi day" kind="browser" width={600} />
+        <Screen src={A('h-leave-approvals')} alt="Manager’s leave approvals table" title="Approvals (manager)" kind="browser" width={600} />
+        <Screen src={A('h-wpa-invalid')} alt="Weekly appraisal with an invalid score error" title="Weekly appraisal · invalid score" note="Error state: score outside 0–10" kind="browser" width={600} />
+        <Screen src={A('h-assessment')} alt="Policy assessment question one of ten" title="Policy assessment" kind="browser" width={600} />
+        <Screen src={A('h-documents')} alt="Documents overview with folders and recent files" title="Documents" kind="browser" width={600} />
       </div>
       <h3 class="h2">Responsive · the same modules at 360</h3>
       <div class="screens-row">
-        <Screen src={A('h-m-home')} alt="HRMS employee dashboard on mobile" title="HOME01 · Dashboard" kind="phone" width={240} />
-        <Screen src={A('h-m-leave')} alt="Leave application on mobile" title="LV02 · Leave application" kind="phone" width={240} />
+        <Screen src={A('h-m-home')} alt="HRMS employee dashboard on mobile" title="Dashboard" kind="phone" width={240} />
+        <Screen src={A('h-m-leave')} alt="Leave application on mobile" title="Leave application" kind="phone" width={240} />
         <Screen src={A('u-board')} alt="Team board for a team lead on mobile" title="UDF · Team board" kind="phone" width={240} />
         <Screen src={A('u-sync-fail')} alt="Token sync result showing a failure with hardcoded values" title="UDF · Token sync failed" note="Lists hardcoded hex values to fix" kind="phone" width={240} />
       </div>
@@ -220,7 +236,7 @@ const events: [string, string][] = [
         <tbody>
           <tr><th scope="row">Designs delivered 30% faster</th><td><span class="status status--hypothesis">Reported (internal)</span></td><td>My own internal figure, after I brought AI-assisted tools into the team’s design process and documented the workflow (below). Not an audited metric.</td></tr>
           <tr><th scope="row">One component system across both products</th><td><span class="status status--done">Observed in the files</span></td><td>The UDF mobile kit mirrors the HRMS “Common for all” library; screens use instances of shared masters.</td></tr>
-          <tr><th scope="row">Screens traceable to requirements</th><td><span class="status status--done">Observed in the files</span></td><td>Every screen has a code (e.g. LV02b, DS-4.1), and each UDF flow map cites its requirement-sheet rows.</td></tr>
+          <tr><th scope="row">Screens traceable to requirements</th><td><span class="status status--done">Observed in the files</span></td><td>Every screen has a reference code, and each UDF flow map cites the requirement it implements.</td></tr>
           <tr><th scope="row">Usage, adoption or business metrics</th><td><span class="status status--none">Not shown</span></td><td>No production or usage metrics are published on this site.</td></tr>
         </tbody>
       </table></div>

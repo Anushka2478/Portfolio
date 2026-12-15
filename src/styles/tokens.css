@@ -45,8 +45,9 @@
   /* type */
   --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --font-ui: 'Geist', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
-  --font-pixel: 'Silkscreen', var(--font-mono);
+  /* Two font families only: Bricolage for display, Geist for everything else. Code uses the system monospace (no download). */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-pixel: var(--font-ui);
 
   --type-display: clamp(44px, 5.3vw, 76px);
   --type-h1: clamp(34px, 3.6vw, 52px);
@@ -58,7 +59,7 @@
   --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
   --space-xl: 32px; --space-2xl: 56px; --space-3xl: 96px;
   --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px;
-  --key-depth: 6px;
+  --key-depth: 4px;
   --container: 1240px;
   --gutter: 100px;
 
@@ -74,6 +75,6 @@
 @media (max-width: 767px) {
   :root {
     --space-lg: 20px; --space-xl: 24px; --space-2xl: 40px; --space-3xl: 64px;
-    --key-depth: 5px; --gutter: 16px;
+    --key-depth: 3px; --gutter: 16px;
   }
 }

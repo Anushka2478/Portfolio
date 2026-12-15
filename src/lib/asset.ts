@@ -32,7 +32,9 @@ export const webpWidth = (p: string) => webpSize(p)?.[0] ?? null;
 /** srcset for an image that has an 800 px sibling (<key>.w800.webp), else undefined. */
 export const srcsetFor = (p: string): string | undefined => {
   const small = p.replace(/\.webp$/, '.w800.webp');
-  if (!hasAsset(small)) return undefined;
+  const tiny = p.replace(/\.webp$/, '.w400.webp');
   const w = webpWidth(p) ?? 1600;
-  return `${url(small)} 800w, ${url(p)} ${w}w`;
+  const parts = [hasAsset(tiny) && `${url(tiny)} 400w`, hasAsset(small) && `${url(small)} 800w`].filter(Boolean) as string[];
+  if (!parts.length) return undefined;
+  return [...parts, `${url(p)} ${w}w`].join(', ');
 };

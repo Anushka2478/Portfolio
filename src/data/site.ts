@@ -32,7 +32,6 @@ export const PROFILES = [LINKEDIN];
 
 /** Global navigation. Hrefs are relative to the site base. */
 export const NAV = [
-  { id: 'home', label: 'Home', href: '' },
   { id: 'work', label: 'Work', href: '#work' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'design-systems', label: 'Design systems', href: '#design-systems' },
@@ -45,13 +44,14 @@ export const WORK_ORDER = [
   { slug: 'habot-connect', name: 'HABOT CONNECT', kind: 'Professional' as const, type: 'Enterprise HRMS & team workspace' },
   { slug: 'kosh', name: 'Kosh', kind: 'Concept' as const, type: 'Mobile app · Fintech' },
   { slug: 'relay', name: 'Relay', kind: 'Concept' as const, type: 'Web app · AI workflows' },
-  { slug: 'pulsewise', name: 'Pulsewise', kind: 'Concept' as const, type: 'Health · App + console' },
-  { slug: 'hyra', name: 'Hyra', kind: 'Concept' as const, type: 'Web app · HR dashboard' },
   { slug: 'promptjuice', name: 'Promptjuice', kind: 'Concept' as const, type: 'Website · Learning' },
 ];
+/** Concepts kept online for reference but taken out of the selected work, the sitemap and search (noindex). */
+export const ARCHIVED = ['pulsewise', 'hyra'];
 export const neighbours = (slug: string) => {
   const i = WORK_ORDER.findIndex((w) => w.slug === slug);
   const n = WORK_ORDER.length;
+  if (i < 0) return { prev: WORK_ORDER[n - 1], next: WORK_ORDER[0] };
   return { prev: WORK_ORDER[(i - 1 + n) % n], next: WORK_ORDER[(i + 1) % n] };
 };
 
@@ -79,7 +79,6 @@ export const EXPERIENCE = [
 
 export const EDUCATION = [
   ['Bachelor of Commerce (B.Com), Accounts & Mathematics', 'University of Lucknow'],
-  ['Class XII', 'City Montessori School, Lucknow'],
 ];
 
 /** How Anushka structures a design system — the six layers shown on the home page

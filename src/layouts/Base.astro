@@ -3,6 +3,9 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import { url } from '../lib/asset';
 import Key from '../components/Key.astro';
+// Preload the two fonts the first screen uses, so text doesn't reflow when they arrive (layout shift on phones).
+import fontDisplay from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import fontBody from '@fontsource/geist/files/geist-latin-400-normal.woff2?url';
 import { NAV, PROFILE, EMAIL, MAILTO, LINKEDIN, RESUME, RESUME_NAME, SITE_NAME, GOOGLE_SITE_VERIFICATION, PROFILES } from '../data/site';
 interface Crumb { name: string; path: string }
 interface Props {
@@ -57,6 +60,8 @@ const year = new Date().getFullYear();
     <meta name="twitter:image" content={og} />
     <meta name="twitter:image:alt" content={ogImageAlt ?? `${PROFILE.name} — ${PROFILE.title} portfolio`} />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={url('favicon-96.png')} type="image/png" sizes="96x96" />
     <link rel="icon" href={url('favicon-48.png')} type="image/png" sizes="48x48" />
@@ -68,25 +73,25 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="os-bar">
-      <a class="brand brand--home" href={url('')} aria-label="Anushka.OS — go to the home page">ANUSHKA.OS</a>
-      <nav class="os-nav" aria-label="Main">
+      <a class="brand brand--home" href={url('')}>{PROFILE.name}<span class="sr-only"> — home</span></a>
+      <nav class="os-nav" id="site-nav" aria-label="Main">
         <ul>
           {NAV.map((n) => (
-            <li><a href={url(n.href)} aria-current={current === n.id ? 'page' : undefined}>{n.label}</a></li>
+            <li><a href={url(n.href)} aria-current={current === n.id ? 'page' : undefined} data-spy={current === 'home' && n.href.startsWith('#') ? 'section' : undefined}>{n.label}</a></li>
           ))}
         </ul>
       </nav>
-      <span class="status" aria-hidden="true">{status}</span>
       <a class="os-resume" href={url(RESUME)} download={RESUME_NAME}>Resume <span aria-hidden="true">↓</span><span class="sr-only"> (PDF)</span></a>
+      <button class="os-menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
     </header>
     <slot name="header" />
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="site-footer__row">
-        <a class="brand brand--home" href={url('')} aria-label="Anushka.OS — go to the home page">ANUSHKA.OS</a>
+        <a class="brand brand--home" href={url('')}>{PROFILE.name}<span class="sr-only"> — home</span></a>
         <nav aria-label="Footer">
           <ul class="site-footer__links">
-            {NAV.slice(1).map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+            {NAV.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
             <li><a href={url(RESUME)} download={RESUME_NAME}>Resume (PDF)</a></li>
           </ul>
         </nav>
@@ -97,7 +102,6 @@ const year = new Date().getFullYear();
       </div>
       <p class="site-footer__legal">© {year} {PROFILE.name}. All rights reserved. Designs, case studies and images on this site are my original work (HABOT CONNECT screens shown with permission) and are shared for portfolio review only — please don’t copy or reuse them without asking.</p>
     </footer>
-    <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail__thumb"></span></div>
     <Key label="↑" fn="TOP" class="go-up" aria-label="Back to top" data-go-up />
     <script src="../scripts/site.ts"></script>
   </body>

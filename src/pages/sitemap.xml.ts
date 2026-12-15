@@ -2,6 +2,7 @@
 // Submit https://anushka2478.github.io/Portfolio/sitemap.xml in Google Search Console.
 import type { APIRoute } from 'astro';
 import { stories } from '../data/stories';
+import { ARCHIVED } from '../data/site';
 import { url, hasAsset } from '../lib/asset';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -11,14 +12,14 @@ export const GET: APIRoute = ({ site }) => {
   const today = new Date().toISOString().slice(0, 10);
   const img = (p: string, title: string) => (hasAsset(p) ? [{ loc: abs(p), title }] : []);
   const pages: { path: string; priority: string; images: { loc: string; title: string }[] }[] = [
-    { path: '', priority: '1.0', images: [...img('assets/character/anushka-3d-800.webp', 'Anushka Srivastava, UI/UX Designer'), ...img('assets/habot/h-dashboard.webp', 'HRMS employee dashboard designed by Anushka Srivastava')] },
+    { path: '', priority: '1.0', images: [...img('assets/photo/anushka-640.webp', 'Anushka Srivastava, UI/UX Designer'), ...img('assets/habot/h-dashboard.webp', 'HRMS employee dashboard designed by Anushka Srivastava')] },
     { path: 'work/habot-connect/', priority: '0.9', images: [
       ...img('assets/habot/h-dashboard.webp', 'HABOT CONNECT HRMS dashboard — desktop'),
       ...img('assets/habot/h-m-home.webp', 'HABOT CONNECT HRMS dashboard — mobile'),
       ...img('assets/habot/u-teamdash.webp', 'UDF team dashboard for a team lead'),
       ...img('assets/habot/u-kit.webp', 'UDF mobile component kit'),
     ] },
-    ...stories.map((s) => {
+    ...stories.filter((s) => !ARCHIVED.includes(s.slug)).map((s) => {
       const hero = s.heroShots[0].replace(/^[@%]/, '');
       return { path: `work/${s.slug}/`, priority: '0.8', images: [...img(`assets/${s.slug}/${hero}.webp`, `${s.name} — ${s.type} concept by Anushka Srivastava`), ...img(`assets/${s.slug}/foundations.webp`, `${s.name} design-system foundations`)] };
     }),

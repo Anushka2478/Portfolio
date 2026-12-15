@@ -9,7 +9,7 @@ const n2 = (n: number) => String(n).padStart(2, '0');
 <div class="story-header" role="region" aria-label="Case study navigation" style={`--app:${color}`}>
   <div class="story-header__top container">
     <Key label="← All work" fn="ESC" href={url('#work')} size="sm" data-back />
-    <span class="mono faint path">{path}</span>
+    <span class="faint path">{path}</span>
     {figmaUrl && <Key label="Open in Figma ↗" fn="FIG" tone="blue" href={figmaUrl} external size="sm" class="hide-sm" />}
   </div>
   <nav class="chapters container" aria-label="Chapters">

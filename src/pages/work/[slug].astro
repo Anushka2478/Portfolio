@@ -4,12 +4,11 @@ import Base from '../../layouts/Base.astro';
 import Key from '../../components/Key.astro';
 import Window from '../../components/Window.astro';
 import Shot from '../../components/Shot.astro';
-import Character from '../../components/Character.astro';
 import StoryHeader from '../../components/StoryHeader.astro';
 import WorkNav from '../../components/WorkNav.astro';
 import Viewer from '../../components/Viewer.astro';
 import { stories, type Story } from '../../data/stories';
-import { PROFILE } from '../../data/site';
+import { PROFILE, ARCHIVED } from '../../data/site';
 import { url, hasAsset, webpSize, srcsetFor } from '../../lib/asset';
 
 export function getStaticPaths() { return stories.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
@@ -40,21 +39,26 @@ const evidence: [string, 'done' | 'none' | 'hypothesis' | 'planned', string][] =
 const LABEL = { done: 'Done', none: 'Not done', hypothesis: 'Hypothesis', planned: 'Planned' };
 const SEO_TYPE: Record<string, string> = { kosh: 'Fintech App UX/UI Case Study', relay: 'AI Workflow Platform UX Case Study', pulsewise: 'Healthcare App UX Case Study', hyra: 'HR Dashboard UI/UX Case Study', promptjuice: 'Learning Website UX Case Study' };
 const seoTitle = `${s.name} — ${SEO_TYPE[s.slug] ?? 'UX Case Study'} | ${PROFILE.name}`;
-const seoDesc = (() => { const d = `${s.hook} A concept UX case study by ${PROFILE.name}, UI/UX Designer: research plan, IA, design system and prototype.`; return d.length > 160 ? `${s.hook} Concept case study by ${PROFILE.name}, UI/UX Designer.`.slice(0, 160) : d; })();
+const archived = ARCHIVED.includes(s.slug);
+// Descriptions lead with what the page is and whose it is; the tagline comes after.
+const seoDesc = (() => { const d = `${SEO_TYPE[s.slug] ?? 'UX case study'} (concept) by ${PROFILE.name}, UI/UX Designer: ${s.desc}`; return d.length > 158 ? d.slice(0, d.lastIndexOf(' ', 155)) + '…' : d; })();
+const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
+// Kosh: lead with the consent card instead of the colour rule (one chart series still breaks that rule — flagged for a Figma fix).
+const keyDecisions = s.slug === 'kosh' ? [0, 1, 5].map((i) => s.ch5.decisions[i]) : s.ch5.decisions.slice(0, 3);
 const heroKey = s.heroShots[0].replace(/^[@%]/, '');
 const site = Astro.site!; const abs = (p: string) => new URL(url(p), site).toString();
 const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case-study`, name: `${s.name} — ${SEO_TYPE[s.slug] ?? 'UX case study'}`, headline: s.hook, description: s.desc, url: abs(`work/${s.slug}/`), image: abs(`assets/${s.slug}/${heroKey}.webp`), genre: 'UX case study (concept project)', inLanguage: 'en', author: { '@id': `${abs('')}#person` }, creator: { '@id': `${abs('')}#person` }, copyrightHolder: { '@id': `${abs('')}#person` }, isPartOf: { '@id': `${abs('')}#website` }, keywords: ['UX case study', 'UI/UX design', s.type, 'Figma', 'design system', 'prototype'].join(', ') };
 ---
-<Base title={seoTitle} description={seoDesc} status={`Concept ${n2(s.order)} of ${n2(total)}`} jsonld={jsonld} current="work" ogType="article" ogImage={`og/${s.slug}.png`} ogImageAlt={`${s.name} concept case study by ${PROFILE.name}`} crumbs={[{ name: 'Work', path: '#work' }, { name: s.name, path: `work/${s.slug}/` }]}>
-  <StoryHeader slot="header" path={`~/anushka/work/concepts/${s.slug}`} chapters={CH} figmaUrl={s.figmaUrl} color={s.color} />
+<Base title={seoTitle} description={seoDesc} noindex={archived} jsonld={jsonld} current="work" ogType="article" ogImage={`og/${s.slug}.png`} ogImageAlt={`${s.name} concept case study by ${PROFILE.name}`} crumbs={[{ name: 'Work', path: '#work' }, { name: s.name, path: `work/${s.slug}/` }]}>
+  <StoryHeader slot="header" path={`Work · Concept · ${s.name}`} chapters={CH} figmaUrl={s.figmaUrl} color={s.color} />
 
   <article class="story container" style={`--app:${s.color}`}>
     <!-- HERO -->
     <section class="s-hero">
       <div class="s-hero__copy">
         <nav aria-label="Breadcrumb" class="crumbs"><ol><li><a href={url('')}>Home</a></li><li><a href={url('#work')}>Work</a></li><li aria-current="page">{s.name}</li></ol></nav>
-        <p class="kind"><span class="kind__badge kind__badge--concept">Concept project</span><span class="pixel faint">Concept {n2(s.order)} / {n2(total)} · {s.type}</span></p>
-        <h1 class="s-hero__title display"><span class="app-chip" aria-hidden="true"></span>{s.name}</h1>
+        <p class="kind"><span class="kind__badge kind__badge--concept">{archived ? 'Archived concept' : 'Concept project'}</span><span class="pixel faint">{s.type}</span></p>
+        <h1 class="s-hero__title display">{s.name}</h1>
         <p class="s-hero__hook">{s.hook}</p>
         <p class="lead">{s.desc}</p>
         <div class="chips">{s.meta.map((m, i) => <span class:list={['chip', i === 0 && 'chip--ink', m.startsWith('Tools') && 'chip--outline']}>{m}</span>)}</div>
@@ -67,6 +71,20 @@ const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case
         <div class="dev dev--back"><Shot app={s.slug} shot={s.heroShots[1]} platform={s.platform} domain={s.domain} caption={false} width={phone ? 270 : 500} /></div>
         <div class="dev dev--front"><Shot app={s.slug} shot={s.heroShots[0]} platform={s.platform} domain={s.domain} caption={false} width={phone ? 290 : 560} eager /></div>
       </div>
+    </section>
+
+    {archived && <p class="archived-note" role="note"><strong>Archived concept.</strong> Kept online for reference. It is not part of my current selected work, which is <a href={url('work/habot-connect/')}>HABOT CONNECT</a>, <a href={url('work/kosh/')}>Kosh</a> and <a href={url('work/relay/')}>Relay</a>.</p>}
+
+    <!-- 30-SECOND SUMMARY -->
+    <section class="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary" class="h2">In 30 seconds</h2>
+      <dl class="summary__grid">
+        <div><dt>Problem</dt><dd>{firstSentence(s.ch1.problem)}</dd></div>
+        <div><dt>My role</dt><dd>Solo, self-initiated concept: brief, research plan, IA, flows, design system, UI and prototype.</dd></div>
+        <div class="summary__wide"><dt>Three key decisions</dt><dd><ol>{keyDecisions.map(([, what, why]) => <li><strong>{what}.</strong> {why}</li>)}</ol></dd></div>
+        <div class="summary__wide"><dt>Status</dt><dd>Not built and not yet tested with users. Research is labelled honestly below: personas are hypotheses, and usability testing is planned, not done.</dd></div>
+      </dl>
+      <nav class="summary__jump" aria-label="Jump to"><a href="#research">Research & evidence</a><a href="#final-ui">Final UI</a><a href="#outcomes">Decisions & outcomes</a></nav>
     </section>
 
     <!-- OWNERSHIP -->
@@ -90,7 +108,7 @@ const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case
       </div>
       <div class="grid grid--2 reveal">
         <div class="card card--blue"><p class="pixel c-blue">Objectives</p><ol class="objectives">{s.ch1.objectives.map((o) => <li>{o}</li>)}</ol></div>
-        <div class="why"><div class="why__copy"><p class="pixel c-blue">Why I designed it this way</p><p class="bubble">{s.ch1.why}</p></div><Character size={150} label="" /></div>
+        <div class="why"><div class="why__copy"><p class="pixel c-blue">Why I designed it this way</p><p class="bubble">{s.ch1.why}</p></div></div>
       </div>
     </section>
 
@@ -142,7 +160,7 @@ const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case
       <div class="grid grid--2 reveal">{s.ch2.interactions.map(([h, d]) => <div class="card"><strong>{h}</strong><p class="muted">{d}</p></div>)}</div>
       {s.ch2.flowMap && hasAsset(A('flow')) && (
         <Fragment><h3 class="h2">The full user flow map</h3>
-        <Window path={`~/${s.slug}/user-flow-map`} bodyClass="flush"><a href={url(A('flow'))} class="zoom" data-viewer={`~/${s.slug}/user-flow-map`}><Fragment set:html={img('flow', `${s.name} user flow map`, 'flowmap')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full flow map</span><span class="sr-only">View the full user flow map</span></a></Window>
+        <Window path={`~/${s.slug}/user-flow-map`} bodyClass="flush"><a href={url(A('flow'))} class="zoom" data-viewer={`${s.name} · User flow map`}><Fragment set:html={img('flow', `${s.name} user flow map`, 'flowmap')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full flow map</span><span class="sr-only">View the full user flow map</span></a></Window>
         <p class="note">Every path from launch to task complete, with the tap that moves you to each screen. Open the map to see all of it.</p></Fragment>
       )}
     </section>
@@ -169,7 +187,7 @@ const jsonld = { '@type': 'CreativeWork', '@id': `${abs(`work/${s.slug}/`)}#case
       ))}</div>
       {s.ch3.foundations && hasAsset(A('foundations')) && (
         <Fragment><h3 class="h2">The design system underneath</h3>
-        <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(A('foundations'))} class="zoom" data-viewer={`~/${s.slug}/design-system/foundations`}><Fragment set:html={img('foundations', `${s.name} design-system foundations`, 'foundations')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full design system</span><span class="sr-only">View the full design system</span></a></Window></Fragment>
+        <Window path={`~/${s.slug}/design-system/foundations`} bodyClass="flush"><a href={url(A('foundations'))} class="zoom" data-viewer={`${s.name} · Design-system foundations`}><Fragment set:html={img('foundations', `${s.name} design-system foundations`, 'foundations')} /><span class="zoom__fade" aria-hidden="true"></span><span class="zoom__pill" aria-hidden="true"><span class="zoom__icon">⤢</span> View full design system</span><span class="sr-only">View the full design system</span></a></Window></Fragment>
       )}
       <p class="lead">{s.ch3.dsNote}</p>
     </section>
