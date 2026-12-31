@@ -57,7 +57,8 @@ const pjImg = shot('promptjuice', 'home');
 
   <!-- WORK -->
   <section id="work" class="section section--work container" aria-labelledby="work-title">
-    <h2 id="work-title" class="h1 section__title">Selected work</h2>
+    <h2 id="work-title" class="h1 section__title">Professional work</h2>
+    <p class="section__sub">Real work for my employer, HABOT CONNECT.</p>
 
     <article class="work work--pro">
       <a class="work__link" href={url('work/habot-connect/')} aria-labelledby="w-habot">
@@ -77,6 +78,8 @@ const pjImg = shot('promptjuice', 'home');
       </a>
     </article>
 
+    <h2 id="practice-title" class="h1 section__title section__title--next">Practice projects</h2>
+    <p class="section__sub">Self-initiated concepts that show my process end to end. Not client work, and not built.</p>
     <div class="work-grid">
       {concepts.map((c) => (
         <article class="work work--concept" style={`--app:${c.s.color}`}>
@@ -195,6 +198,9 @@ const pjImg = shot('promptjuice', 'home');
   .section--work { padding-top: clamp(16px, 2vw, 32px); }
   .section--subtle { background: var(--as-bg-subtle); }
   .section__title { margin-bottom: 20px; }
+  .section--work .section__title { margin-bottom: 8px; }
+  .section__title--next { margin-top: clamp(48px, 6vw, 72px); }
+  .section__sub { margin: 0 0 24px; color: var(--as-text-secondary); max-width: 60ch; }
   .small { font-size: 15px; }
 
   .kind-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: .02em; }
@@ -216,7 +222,7 @@ const pjImg = shot('promptjuice', 'home');
   .work__link:hover .work__cta { text-decoration: underline; text-underline-offset: 3px; }
   .work__media { display: block; min-width: 0; }
   .work__media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--as-border-default); }
-  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .work--feature { margin-top: 24px; }
   .work--concept .work__link { grid-template-rows: auto 1fr; height: 100%; }
   .work--concept .work__media { display: flex; justify-content: center; align-items: center; min-height: 200px; height: 272px; overflow: hidden; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--app) 10%, white); }
