@@ -17,6 +17,32 @@ const site = Astro.site!; const abs = (p: string) => new URL(url(p), site).toStr
 const jsonld = { '@type': 'CreativeWork', '@id': `${abs('work/habot-connect/')}#case-study`, name: 'HABOT CONNECT — Enterprise HRMS & Dashboard UX Case Study', headline: 'An HRMS portal for every employee, and a workspace that moves design work from task to handoff to QA.', url: abs('work/habot-connect/'), image: abs('assets/habot/h-dashboard.webp'), genre: 'UX case study (professional work)', inLanguage: 'en', author: { '@id': `${abs('')}#person` }, creator: { '@id': `${abs('')}#person` }, copyrightHolder: { '@id': `${abs('')}#person` }, isPartOf: { '@id': `${abs('')}#website` }, about: ['Enterprise UX', 'HRMS', 'Dashboard design', 'Design systems', 'Developer handoff'], keywords: 'enterprise UX, HRMS dashboard, SaaS dashboard design, design system, Figma, UX case study' };
 
 // Counted from the frames in my Figma files (each named screen or state, e.g. “LV02b · Leave application · Multi day”).
+// Leave-flow feedback from colleagues, shared by Anushka (unnamed; grouped by department). Times are what each person reported, not measured.
+const FEEDBACK: { dept: string; full: string; items: [string, string, string][] }[] = [
+  { dept: 'ADFA', full: 'Architecture & Data Flow', items: [
+    ['Positive', 'Fast approval', 'Applying for a single day off took me under two minutes on my phone, and my Team Lead approved it in about 25 minutes. Way better than digging through email threads.'],
+    ['Mixed', 'Handover friction', 'The form itself is clean, but since I needed 5 days off, adding all my handover tasks and links stretched the application time to almost 10 minutes. It also took nearly a day for my lead to review the links and hit Approve.'],
+  ] },
+  { dept: 'DEA', full: 'Data Engineering & Analytics', items: [
+    ['Positive', 'Clear status', 'I submitted a half-day request before my shift and got the approval notification before I finished my morning coffee. Being able to see the exact status without pinging my manager is a huge time-saver.'],
+    ['Negative', 'Pending delay', 'It only took me 90 seconds to submit my leave request, which was great — but it’s been sitting on “Pending” for over 24 hours now. The app makes applying fast, not getting a decision.'],
+  ] },
+  { dept: 'HR', full: 'Human Resources', items: [
+    ['Positive', 'Easier tracking', 'From an HR side, having the leave dates, days count, and manager decision all in one place cut down our manual follow-up emails drastically. We can finally see approvals in real time.'],
+    ['Mixed', 'Missing context on rejections', 'Decisions are faster now, usually within a couple of hours, but when a manager declines a leave request, employees still reach out to HR asking why because the decline reason box feels too cramped.'],
+  ] },
+  { dept: 'GACL', full: 'Governance, Audit, Compliance & Legal', items: [
+    ['Positive', 'Audit trail', 'Submitting my full-day leave took about 2 minutes and was approved in under 2 hours. More importantly, having both the submission and approval timestamps logged automatically makes compliance checks effortless.'],
+    ['Negative', 'Multi-day confusion', 'I tried requesting 4 days off and got stuck on the task-handover section because I wasn’t sure which fields were mandatory. It took me three tries and over 12 minutes just to get it submitted.'],
+  ] },
+  { dept: 'CAL', full: 'Customer Acquisition & Leadership', items: [
+    ['Positive', 'Mobile convenience', 'As someone always switching between calls, I loved being able to tap Approve on a team member’s leave request straight from mobile in under a minute. Zero friction.'],
+  ] },
+  { dept: 'UDF', full: 'UX Design & Frontend', items: [
+    ['Mixed', 'Touch-target friction', 'The flow from opening the form to hitting Submit is really quick — around 1.5 to 2 minutes for a single day. However, on the Manager Approvals screen, the “Approve” and “Decline” buttons sit a little too close together, so I had to slow down to make sure I didn’t tap the wrong one.'],
+  ] },
+];
+const tone = (t: string) => (t === 'Positive' ? 'done' : t === 'Negative' ? 'none' : 'hypothesis');
 const COUNTS = { hrmsDesktop: 172, hrmsMobile: 124, tl: 360, dytl: 253, designer: 197, frontend: 178 };
 const udfTotal = COUNTS.tl + COUNTS.dytl + COUNTS.designer + COUNTS.frontend;
 
@@ -84,7 +110,7 @@ const events: [string, string][] = [
           <li><strong>Four role views over the same data.</strong> Team lead, deputy team lead, designer and frontend developer each get their own dashboard and board, so nobody wades through screens meant for someone else.</li>
           <li><strong>A handoff cannot be incomplete.</strong> Each entry carries the Figma link, frame version and token-file version, and must-have checklist items block submission.</li>
         </ol></dd></div>
-        <div class="summary__wide"><dt>Status</dt><dd>Designed and handed off to developers. Reported (internal): design delivery 30% faster after I brought an AI-assisted workflow into the team. No usage metrics are published here.</dd></div>
+        <div class="summary__wide"><dt>Status</dt><dd>Designed and handed off to developers; the leave module is live and in use across departments. <a href="#feedback">10 pieces of colleague feedback</a> on the leave flow are below. Reported (internal): design delivery 30% faster after I brought an AI-assisted workflow into the team.</dd></div>
       </dl>
       <nav class="summary__jump" aria-label="Jump to"><a href="#workflow">Workflow to dataflow</a><a href="#screens">Screens</a><a href="#outcomes">Outcomes</a></nav>
     </section>
@@ -227,7 +253,7 @@ const events: [string, string][] = [
       <ol class="outcome reveal">
         <li class="outcome__step"><span class="pixel c-red">Challenge</span><p>Manual steps in internal HR and operations workflows, and no single place to track design work through handoff, review and QA.</p></li>
         <li class="outcome__step"><span class="pixel c-blue">Design intervention</span><p>A module-based HRMS portal for everyone, and a role-based workspace where each task carries its own data from design to approval.</p></li>
-        <li class="outcome__step"><span class="pixel c-folder">Implementation</span><p>Designed in Figma with annotated flow maps and shared components, and handed off to developers through the handoff process above.</p></li>
+        <li class="outcome__step"><span class="pixel c-folder">Implementation</span><p>Designed in Figma with annotated flow maps and shared components, and handed off to developers through the handoff process above. The leave module is now live and in use.</p></li>
         <li class="outcome__step"><span class="pixel c-green">Outcome</span><p>A single, documented design language across two products, desktop and mobile, with every screen coded and mapped in a flow.</p></li>
       </ol>
       <div class="table-wrap reveal"><table class="table">
@@ -237,9 +263,53 @@ const events: [string, string][] = [
           <tr><th scope="row">Designs delivered 30% faster</th><td><span class="status status--hypothesis">Reported (internal)</span></td><td>My own internal figure, after I brought AI-assisted tools into the team’s design process and documented the workflow (below). Not an audited metric.</td></tr>
           <tr><th scope="row">One component system across both products</th><td><span class="status status--done">Observed in the files</span></td><td>The UDF mobile kit mirrors the HRMS “Common for all” library; screens use instances of shared masters.</td></tr>
           <tr><th scope="row">Screens traceable to requirements</th><td><span class="status status--done">Observed in the files</span></td><td>Every screen has a reference code, and each UDF flow map cites the requirement it implements.</td></tr>
-          <tr><th scope="row">Usage, adoption or business metrics</th><td><span class="status status--none">Not shown</span></td><td>No production or usage metrics are published on this site.</td></tr>
+          <tr><th scope="row">Leave flow in use across six departments</th><td><span class="status status--done">Colleague feedback</span></td><td>10 pieces of unnamed feedback from colleagues in six departments (below). Times quoted are what each person reported, not measured.</td></tr>
+          <tr><th scope="row">Usage, adoption or business metrics</th><td><span class="status status--none">Not shown</span></td><td>No measured production or usage metrics are published on this site.</td></tr>
         </tbody>
       </table></div>
+
+      <section id="feedback" class="feedback" aria-labelledby="h-feedback">
+        <h3 id="h-feedback" class="h2">What colleagues say about the leave flow</h3>
+        <p class="lead">Unnamed feedback from colleagues in six departments, now that the leave module is live: 5 positive, 3 mixed, 2 negative. Times are what each person reported, not measured.</p>
+        <div class="feedback__grid">
+          {FEEDBACK.map((d) => (
+            <div class="feedback__dept card">
+              <p class="feedback__head"><strong>{d.dept}</strong> <span class="muted">{d.full}</span></p>
+              {d.items.map(([t, theme, quote]) => (
+                <figure class="feedback__item">
+                  <p class="feedback__tag"><span class={`status status--${tone(t)}`}>{t}</span> <span class="muted">{theme}</span></p>
+                  <blockquote><p>“{quote}”</p></blockquote>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <p class="pixel c-blue">What the feedback shows</p>
+            <ul class="next-list">
+              <li><strong>Applying is fast for short leave.</strong> A single or half day takes about 90 seconds to 2 minutes, on phone or desktop.</li>
+              <li><strong>Multi-day handover slows people down.</strong> Adding handover tasks took 10 to 12+ minutes, and one person needed three tries because required fields weren’t clear.</li>
+              <li><strong>Decisions vary widely.</strong> From about 25 minutes to more than a day; the app speeds up applying more than deciding.</li>
+              <li><strong>Declines lack context.</strong> The reason box is too small, so employees still ask HR why.</li>
+              <li><strong>Approve and Decline sit too close</strong> on the mobile approvals screen.</li>
+              <li><strong>What works:</strong> visible status, everything in one place for HR, automatic timestamps for audit, and approving from mobile.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="pixel c-blue">What I’d change next <span class="status status--planned">Proposed</span></p>
+            <ul class="next-list">
+              <li>Mark required handover fields clearly, and let people save a draft of a multi-day request.</li>
+              <li>Remind the approver when a request has waited too long, and show the employee who it is waiting on.</li>
+              <li>Give the decline reason a larger field, with common reasons as quick picks, shown to the employee.</li>
+              <li>Space Approve and Decline further apart, with 48 dp touch targets, and confirm before declining.</li>
+            </ul>
+            <p class="note">Next design changes based on this feedback. Not designed or shipped yet.</p>
+          </div>
+        </div>
+      </section>
+
       <div class="grid grid--2 reveal">
         <div class="card card--blue">
           <p class="pixel c-blue">Behind the 30% — how I use AI in the design process</p>
@@ -257,7 +327,7 @@ const events: [string, string][] = [
             <li>Share of handoffs approved on the first submission (fewer v2 resubmissions).</li>
             <li>Time from handoff submitted to frontend decision.</li>
             <li>Near-duplicate components caught before build.</li>
-            <li>Time for an employee to apply for leave, and for a manager to decide.</li>
+            <li>Measured time for an employee to apply for leave, and for a manager to decide (today these are colleagues’ own estimates).</li>
           </ul>
           <p class="note">Metrics I would track to judge this work. They are proposals, not results.</p>
         </div>
@@ -270,6 +340,16 @@ const events: [string, string][] = [
 </Base>
 
 <style>
+  .feedback { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; scroll-margin-top: 140px; }
+  .feedback__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 899px) { .feedback__grid { grid-template-columns: 1fr; } }
+  .feedback__dept { display: flex; flex-direction: column; gap: 16px; }
+  .feedback__head { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .feedback__head strong { font-family: var(--font-display); font-size: 20px; }
+  .feedback__item { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .feedback__tag { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+  .feedback__item blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--as-border-default); }
+  .feedback__item blockquote p { margin: 0; }
   .confidential { padding: 12px 16px; border-left: 4px solid var(--as-folder-yellow); background: var(--as-folder-paper); border-radius: 0 12px 12px 0; font-size: 15px; color: var(--as-text-secondary); }
   .habot__hero { height: 520px; }
   .habot__hero .dev--front { left: 0; top: 40px; }
