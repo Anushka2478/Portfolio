@@ -95,12 +95,23 @@ const pjImg = shot('promptjuice', 'home');
       ))}
     </div>
 
-    <div class="work-more">
-      <a class="range" href={url(`work/${pj.slug}/`)}>
-        <img src={url(pjImg)} srcset={srcsetFor(pjImg)} sizes="120px" alt="" loading="lazy" decoding="async" width={webpSize(pjImg)?.[0]} height={webpSize(pjImg)?.[1]} />
-        <span><span class="pixel">Visual range</span><strong>Promptjuice</strong><span class="muted">A playful learning website for prompt design — a different visual voice from my enterprise work.</span></span>
+    <article class="work work--pro work--feature" style={`--app:${pj.color}`}>
+      <a class="work__link" href={url(`work/${pj.slug}/`)} aria-labelledby="w-promptjuice">
+        <div class="work__copy">
+          <p class="work__kind"><span class="kind-badge kind-badge--concept">Concept</span> Learning website · desktop + mobile</p>
+          <h3 id="w-promptjuice" class="work__name">Promptjuice</h3>
+          <p class="work__what">A playful learning website for prompt design that shows the recipe, not the magic — and a different visual voice from my enterprise work.</p>
+          <ul class="work__status">
+            <li><strong>Scope:</strong> 12 desktop and 8 mobile pages, including a Studio mode</li>
+            <li><strong>Status:</strong> not built · not yet tested with users</li>
+          </ul>
+          <span class="work__cta">Read the case study →</span>
+        </div>
+        <span class="work__media">
+          <img src={url(pjImg)} srcset={srcsetFor(pjImg)} sizes="(max-width: 899px) 92vw, 640px" alt="Promptjuice home page: a colourful hero reading “Learn how prompts think” with playful illustrations" loading="lazy" decoding="async" width={webpSize(pjImg)?.[0]} height={webpSize(pjImg)?.[1]} />
+        </span>
       </a>
-    </div>
+    </article>
 
     <ul class="proof" aria-label="At a glance">
       {proof.map(([k, v]) => <li><strong>{k}</strong><span>{v}</span></li>)}
@@ -195,18 +206,12 @@ const pjImg = shot('promptjuice', 'home');
   .work__media { display: block; min-width: 0; }
   .work__media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--as-border-default); }
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+  .work--feature { margin-top: 24px; }
   .work--concept .work__link { grid-template-rows: auto 1fr; height: 100%; }
   .work--concept .work__media { display: flex; justify-content: center; align-items: center; min-height: 200px; height: 272px; overflow: hidden; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--app) 10%, white); }
   .work--concept .work__media:not(.is-phone) img { max-height: 240px; object-fit: cover; object-position: top left; }
   .work--concept .work__media.is-phone img { width: 132px; aspect-ratio: 780 / 1300; object-fit: cover; object-position: top; border: 3px solid var(--as-device-frame); border-radius: 10px; }
 
-  .work-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 24px; }
-  .range { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; border: 1px solid var(--as-border-default); border-radius: 16px; background: #fff; color: inherit; text-decoration: none; max-width: 640px; }
-  .range:hover { border-color: var(--as-border-ink); }
-  .range img { width: 120px; height: 76px; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid var(--as-border-default); flex: none; }
-  .range > span { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
-  .range strong { font-family: var(--font-display); font-size: 20px; }
-  .archive a { color: var(--as-text-primary); }
 
   .proof { list-style: none; margin: 40px 0 0; padding: 20px 0 0; border-top: 1px solid var(--as-border-default); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; }
   .proof li { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--as-text-secondary); }
