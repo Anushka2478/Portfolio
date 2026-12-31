@@ -46,6 +46,7 @@ const pjImg = shot('promptjuice', 'home');
   <!-- HERO: who, what, where — and the way to the work -->
   <section class="hero container" aria-labelledby="hero-title">
     <h1 id="hero-title" class="hero__title display"><span>{PROFILE.name}</span> <span class="hero__role">{PROFILE.title}</span></h1>
+    <div class="hero__photo"><Character size={260} eager /></div>
     <p class="hero__pitch">I design enterprise dashboards and the design systems behind them — and work with developers until they ship.</p>
     <p class="hero__facts"><strong>{PROFILE.designation}</strong> at {PROFILE.company} · {PROFILE.experience} · {PROFILE.location}</p>
     <div class="hero__ctas">
@@ -171,7 +172,17 @@ const pjImg = shot('promptjuice', 'home');
 
 <style>
   .narrow { max-width: 880px; }
-  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(24px, 3vw, 40px); }
+  /* Hero: text on the left, photo on the right; on phones the photo sits beside the name. */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-areas: 'title photo' 'pitch photo' 'facts photo' 'ctas photo'; align-content: start; align-items: start; column-gap: clamp(24px, 5vw, 80px); row-gap: 16px; padding-top: clamp(32px, 5vw, 72px); padding-bottom: clamp(24px, 3vw, 40px); }
+  .hero__title { grid-area: title; }
+  .hero__photo { grid-area: photo; align-self: center; }
+  .hero__pitch { grid-area: pitch; }
+  .hero__facts { grid-area: facts; }
+  .hero__ctas { grid-area: ctas; }
+  @media (max-width: 767px) {
+    .hero { grid-template-columns: minmax(0, 1fr) 96px; grid-template-areas: 'title photo' 'pitch pitch' 'facts facts' 'ctas ctas'; column-gap: 16px; }
+    .hero__photo { align-self: start; width: 96px; }
+  }
   .hero__title { display: flex; flex-direction: column; gap: 2px; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.02; }
   .hero__role { color: var(--as-system-blue-shade); font-size: .6em; }
   .hero__pitch { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.3; max-width: 40ch; margin: 0; }
