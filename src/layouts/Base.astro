@@ -81,7 +81,7 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </nav>
-      <a class="os-resume" href={url(RESUME)} download={RESUME_NAME}>Resume <span aria-hidden="true">↓</span><span class="sr-only"> (PDF)</span></a>
+      <a class="os-resume" href={url(RESUME)} target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
       <button class="os-menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
     </header>
     <slot name="header" />
@@ -92,7 +92,7 @@ const year = new Date().getFullYear();
         <nav aria-label="Footer">
           <ul class="site-footer__links">
             {NAV.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
-            <li><a href={url(RESUME)} download={RESUME_NAME}>Resume (PDF)</a></li>
+            <li><a href={url(RESUME)} target="_blank" rel="noopener">Resume (PDF)</a></li>
           </ul>
         </nav>
       </div>

@@ -23,11 +23,15 @@ const jsonld = [
 ];
 const kosh = bySlug('kosh');
 const relay = bySlug('relay');
+const pulsewise = bySlug('pulsewise');
+const hyra = bySlug('hyra');
 const pj = bySlug('promptjuice');
 // Concept cards: one line on what is worth looking at, one honest status line. Nothing here claims research or results.
 const concepts = [
   { s: kosh, kind: 'Fintech mobile app', look: 'A consent-first way to link bank accounts, where saying “no” still leads somewhere useful.', status: 'Not built · usability test planned', img: shot('kosh', 'consent'), alt: 'Kosh consent card listing the data shared, purpose, frequency and expiry', phone: true },
   { s: relay, kind: 'AI workflow web app', look: 'A run trace that jumps from a failed step straight to its node, and human approval gates before anything risky.', status: 'Not built · token audit: 0 unbound colours', img: shot('relay', 'trace'), alt: 'Relay run trace with a failed step highlighted', phone: false },
+  { s: pulsewise, kind: 'Health app + clinician console', look: 'A number always has a verdict — for patients, and for the clinicians watching over them.', status: 'Not built · not yet tested with users', img: shot('pulsewise', 'critical'), alt: 'Pulsewise critical blood-pressure reading with a Call care team button', phone: true },
+  { s: hyra, kind: 'HR dashboard web app', look: 'Everything an HR team checks before 10 a.m., on one screen.', status: 'Not built · not yet tested with users', img: shot('hyra', 'dashboard'), alt: 'Hyra HR dashboard with headcount, attendance, pending approvals and who is out today', phone: false },
 ];
 const proof: [string, string][] = [
   [PROFILE.experience, 'designing SaaS dashboards, HRMS tools, mobile apps and websites'],
@@ -37,7 +41,7 @@ const proof: [string, string][] = [
 ];
 const pjImg = shot('promptjuice', 'home');
 ---
-<Base title={`${PROFILE.name} — ${PROFILE.title} Portfolio`} description={`${PROFILE.name}, ${PROFILE.title} in Lucknow, India (${PROFILE.experience}): enterprise HRMS dashboards, design systems and developer handoff, plus two concept case studies.`} jsonld={jsonld} current="home" ogType="profile" ogImageAlt={`${PROFILE.name}, ${PROFILE.title} — portfolio home`}>
+<Base title={`${PROFILE.name} — ${PROFILE.title} Portfolio`} description={`${PROFILE.name}, ${PROFILE.title} in Lucknow, India (${PROFILE.experience}): enterprise HRMS dashboards, design systems and developer handoff, plus four concept case studies.`} jsonld={jsonld} current="home" ogType="profile" ogImageAlt={`${PROFILE.name}, ${PROFILE.title} — portfolio home`}>
 
   <!-- HERO: who, what, where — and the way to the work -->
   <section class="hero container" aria-labelledby="hero-title">
@@ -46,7 +50,7 @@ const pjImg = shot('promptjuice', 'home');
     <p class="hero__facts"><strong>{PROFILE.designation}</strong> at {PROFILE.company} · {PROFILE.experience} · {PROFILE.location}</p>
     <div class="hero__ctas">
       <Key label="See my work ↓" tone="blue" href={url('#work')} />
-      <Key label="Download resume" href={url(RESUME)} download={RESUME_NAME} />
+      <Key label="View resume (PDF)" href={url(RESUME)} target="_blank" rel="noopener" />
     </div>
   </section>
 
@@ -96,7 +100,6 @@ const pjImg = shot('promptjuice', 'home');
         <img src={url(pjImg)} srcset={srcsetFor(pjImg)} sizes="120px" alt="" loading="lazy" decoding="async" width={webpSize(pjImg)?.[0]} height={webpSize(pjImg)?.[1]} />
         <span><span class="pixel">Visual range</span><strong>Promptjuice</strong><span class="muted">A playful learning website for prompt design — a different visual voice from my enterprise work.</span></span>
       </a>
-      <p class="muted small archive">Archived concepts: <a href={url('work/pulsewise/')}>Pulsewise</a> · <a href={url('work/hyra/')}>Hyra</a></p>
     </div>
 
     <ul class="proof" aria-label="At a glance">
@@ -117,7 +120,7 @@ const pjImg = shot('promptjuice', 'home');
         ))}
       </ol>
       <p class="xp__edu"><strong>{EDUCATION[0][0]}</strong> · <span class="muted">{EDUCATION[0][1]}</span></p>
-      <p class="xp__more"><a href={url(RESUME)} download={RESUME_NAME}>Full details in my resume (PDF)</a></p>
+      <p class="xp__more"><a href={url(RESUME)} target="_blank" rel="noopener">Full details in my resume (PDF)</a></p>
     </div>
   </section>
 
@@ -149,7 +152,7 @@ const pjImg = shot('promptjuice', 'home');
     <div class="contact__keys">
       <Key label="Email me" tone="blue" href={MAILTO} />
       <Key label="LinkedIn ↗" href={LINKEDIN} external />
-      <Key label="Resume (PDF)" href={url(RESUME)} download={RESUME_NAME} />
+      <Key label="Resume (PDF)" href={url(RESUME)} target="_blank" rel="noopener" />
     </div>
     <p class="contact__email"><a href={MAILTO}>{EMAIL}</a></p>
   </section>
@@ -193,7 +196,7 @@ const pjImg = shot('promptjuice', 'home');
   .work__media img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--as-border-default); }
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
   .work--concept .work__link { grid-template-rows: auto 1fr; height: 100%; }
-  .work--concept .work__media { display: flex; justify-content: center; align-items: center; min-height: 200px; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--app) 10%, white); }
+  .work--concept .work__media { display: flex; justify-content: center; align-items: center; min-height: 200px; height: 272px; overflow: hidden; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--app) 10%, white); }
   .work--concept .work__media:not(.is-phone) img { max-height: 240px; object-fit: cover; object-position: top left; }
   .work--concept .work__media.is-phone img { width: 132px; aspect-ratio: 780 / 1300; object-fit: cover; object-position: top; border: 3px solid var(--as-device-frame); border-radius: 10px; }
 
@@ -214,7 +217,7 @@ const pjImg = shot('promptjuice', 'home');
     .work--pro .work__media { order: -1; }
     .work-grid { grid-template-columns: 1fr; }
     .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .work--concept .work__media { min-height: 0; }
+    .work--concept .work__media { min-height: 0; height: auto; max-height: 300px; }
   }
 
   .xp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }

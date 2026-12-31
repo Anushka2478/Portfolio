@@ -44,10 +44,12 @@ export const WORK_ORDER = [
   { slug: 'habot-connect', name: 'HABOT CONNECT', kind: 'Professional' as const, type: 'Enterprise HRMS & team workspace' },
   { slug: 'kosh', name: 'Kosh', kind: 'Concept' as const, type: 'Mobile app · Fintech' },
   { slug: 'relay', name: 'Relay', kind: 'Concept' as const, type: 'Web app · AI workflows' },
+  { slug: 'pulsewise', name: 'Pulsewise', kind: 'Concept' as const, type: 'Health · App + console' },
+  { slug: 'hyra', name: 'Hyra', kind: 'Concept' as const, type: 'Web app · HR dashboard' },
   { slug: 'promptjuice', name: 'Promptjuice', kind: 'Concept' as const, type: 'Website · Learning' },
 ];
-/** Concepts kept online for reference but taken out of the selected work, the sitemap and search (noindex). */
-export const ARCHIVED = ['pulsewise', 'hyra'];
+/** Concepts kept online but taken out of the selected work, the sitemap and search (noindex). Empty: every concept is shown. */
+export const ARCHIVED: string[] = [];
 export const neighbours = (slug: string) => {
   const i = WORK_ORDER.findIndex((w) => w.slug === slug);
   const n = WORK_ORDER.length;
